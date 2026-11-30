@@ -701,7 +701,7 @@ Copy the following structure and **append the completed entry at the very bottom
 - Live reduced motion: with `prefers-reduced-motion: reduce` emulated in Chrome, the plane and progress-fill transition durations are `0s`. Until now this was verified only by the CSS guard.
 - Live dark mode (390×844): the course bar switches theme, and the panel and diagram remain readable.
 - Self-contained delivery: loading the page makes one network request (the HTML), and the source has no `fetch`, `XMLHttpRequest`, external scripts, stylesheets, or imports. After loading, practice needs no network. A true offline reload was not tested: offline emulation reloads the page.
-- Links: the course link target `/courses/math130.html#sections-7-1-and-8-4` returns 200 and has that anchor. The course page links to `/SkyhawkTrig.html`.
+- Links: the course link target `/courses/math130.html#section-7-1` returns 200 and has that anchor (the 7.1 and 8.4 row was split on 2026-11-30). The course page links to `/SkyhawkTrig.html`.
 - Shared engine (SH-011): the live `130Test3.html` loads `math130-test3-skills.js?v=20261120-sh011`. The live file matches `main`, and the 190, 210, and 230 kn / 1.5 h / S 30° W cases give 143, 158, and 173.
 - SH-013: the live engine prints "for 1.0 hours" and "North for 1.0 hours", with 0 untenthed times or altitudes across 6,000 generated problems.
 - Decision: closing tasks whose remaining criterion was the post-deployment check. They are now Done:

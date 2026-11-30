@@ -364,13 +364,13 @@ const math130FallSchedule = [
     ['Break', 'Nov 23', 'Mon', 'Thanksgiving Break'],
     ['Break', 'Nov 25', 'Wed', 'Thanksgiving Break'],
     ['Break', 'Nov 27', 'Fri', 'Thanksgiving Break'],
-    ['Week 14', 'Nov 30', 'Mon', '8.4; ALEKS 7.1 due at 2:10 PM'],
-    ['Week 14', 'Dec 2', 'Wed', '8.4; ALEKS 8.4 due; Quiz 12 on paper (Canvas master date 2:10 PM)'],
-    ['Week 14', 'Dec 4', 'Fri', 'Applications'],
-    ['Week 15', 'Dec 7', 'Mon', 'Cumulative Test 3 readiness check; Quiz 13 on paper (Canvas master date 2:10 PM)'],
-    ['Week 15', 'Dec 9', 'Wed', 'Test 3 on paper (Canvas master date 2:10 PM)'],
-    ['Week 15', 'Dec 11', 'Fri', 'Review'],
-    ['Finals', 'Dec 14', 'Mon', 'Final Exam on paper (Canvas master date 1:00 PM)']
+    ['Week 14', 'Nov 30', 'Mon', '7.1: climb, descent, and bearings; start 8.4: vectors, addition, scalar multiples, component form (ALEKS 7.1 extended to Dec 2)'],
+    ['Week 14', 'Dec 2', 'Wed', 'Quiz 12 (Section 7.1) on paper at 3:15 PM, then 8.4: components from magnitude and direction; ALEKS 7.1 due at 2:10 PM'],
+    ['Week 14', 'Dec 4', 'Fri', 'No in-person class: virtual lesson on adding vectors by magnitude and direction (8.4); take-home Quiz 13 posted'],
+    ['Week 15', 'Dec 7', 'Mon', 'Test 3 review; take-home Quiz 13 due at 3:15 PM; ALEKS 8.4 due at 2:10 PM'],
+    ['Week 15', 'Dec 9', 'Wed', 'Test 3 in class, full period (3:15-4:05 PM)'],
+    ['Week 15', 'Dec 11', 'Fri', 'Final exam review in class'],
+    ['Finals', 'Dec 14', 'Mon', 'Final Exam in class, full period (3:15-4:05 PM)']
 ];
 
 const math130CanvasDueDates = [
@@ -391,11 +391,15 @@ const math130CanvasDueDates = [
     ['2026-10-30T14:10:00', 'Oct 30 at 2:10 PM', 'ALEKS Geometry; Test 2 on paper'],
     ['2026-11-11T14:10:00', 'Nov 11 at 2:10 PM', 'ALEKS 5.1/5.2; Quiz 10 (5.1-5.2) on paper'],
     ['2026-11-18T14:10:00', 'Nov 18 at 2:10 PM', 'ALEKS 5.3/5.7; Quiz 11 on paper'],
-    ['2026-11-30T14:10:00', 'Nov 30 at 2:10 PM', 'ALEKS 7.1'],
-    ['2026-12-02T14:10:00', 'Dec 2 at 2:10 PM', 'ALEKS 8.4; Quiz 12 on paper'],
-    ['2026-12-07T14:10:00', 'Dec 7 at 2:10 PM', 'Quiz 13 cumulative Test 3 readiness check on paper'],
-    ['2026-12-09T14:10:00', 'Dec 9 at 2:10 PM', 'Test 3 on paper'],
-    ['2026-12-14T13:00:00', 'Dec 14 at 1:00 PM', 'Final Exam on paper']
+    ['2026-12-02T14:10:00', 'Dec 2 at 2:10 PM', 'ALEKS 7.1 (extended)'],
+    ['2026-12-02T15:15:00', 'Dec 2 at 3:15 PM', 'Quiz 12 (Section 7.1) on paper at the start of class'],
+    // Information row: no deadline, but students need to know class is virtual.
+    ['2026-12-04T15:15:00', 'Friday, Dec 4', 'No in-person class: virtual lesson on vectors; take-home Quiz 13 posted'],
+    ['2026-12-07T14:10:00', 'Dec 7 at 2:10 PM', 'ALEKS 8.4'],
+    ['2026-12-07T15:15:00', 'Dec 7 at 3:15 PM', 'Take-home Quiz 13 (Test 3 readiness) due at the start of class'],
+    ['2026-12-09T15:15:00', 'Dec 9 at 3:15 PM', 'Test 3 in class, full period'],
+    ['2026-12-11T15:15:00', 'Friday, Dec 11 in class', 'Final exam review'],
+    ['2026-12-14T15:15:00', 'Dec 14 at 3:15 PM', 'Final Exam in class, full period']
 ];
 
 const math130FallUnits = [
@@ -431,11 +435,11 @@ const math130FallUnits = [
         ends: '2026-12-09T23:59:59',
         label: 'Unit 3 / Test 3',
         dates: 'Nov 2-Dec 9',
-        assessment: 'Test 3: Dec 9 at 2:10 PM',
+        assessment: 'Test 3: Dec 9 at 3:15 PM, in class, full period',
         href: '/130Test3.html',
         title: 'Trigonometry, applications, and vectors',
         topics: '5.1; 5.2; 5.3; 5.7; 7.1; Thanksgiving break; 8.4; applications; Quizzes 10-13; review.',
-        coverage: 'An optional right-triangle-trig bridge opens this unit. Quiz 13 is planned as a cumulative Test 3 readiness check rather than a new-content checkpoint.',
+        coverage: 'An optional right-triangle-trig bridge opens this unit. Quiz 12 (Dec 2) covers Section 7.1 applications. Quiz 13 is a take-home cumulative Test 3 readiness check, posted Dec 4 and due at the start of class Dec 7.',
         range: [30, 46]
     },
     {
@@ -444,7 +448,7 @@ const math130FallUnits = [
         ends: '2026-12-14T23:59:59',
         label: 'Final Exam Review',
         dates: 'Dec 11-Dec 14',
-        assessment: 'Final Exam: Dec 14 at 1:00 PM',
+        assessment: 'Final Exam: Dec 14 at 3:15 PM, in class, full period',
         href: '/130Test4.html',
         secondaryHref: '/math130_final_lecture.html',
         secondaryLabel: 'Open Guided Final Review',
