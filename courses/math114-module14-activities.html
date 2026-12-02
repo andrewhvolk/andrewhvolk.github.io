@@ -75,7 +75,10 @@
     .gd-choices { display: grid; gap: 0.35rem; }
     .gd-choices label { display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer; line-height: 1.5; }
     .gd-choices input { margin-top: 0.3rem; accent-color: var(--primary-main); }
-    .gd-card > h3.gd-sub { margin: 0 0 0.8rem; }
+    .gd-card > h3.gd-sub, details.gd-card > h3.gd-sub { margin: 0 0 0.8rem; }
+    details.gd-more { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 1px dashed var(--border-subtle); }
+    details.gd-more > summary, details.gd-card > summary { cursor: pointer; font-weight: 700; color: var(--primary-main); }
+    details.gd-more[open] > summary, details.gd-card[open] > summary { margin-bottom: 0.9rem; }
     .gd-fb { font-size: 0.92rem; }
     .gd-fb.is-ok { color: var(--emerald-main); }
     .gd-fb.is-no { color: var(--danger-main); }
@@ -130,9 +133,10 @@
       <ol class="gd-plan">
         <li><a href="#viral">1. Going Viral</a><small>Exponential growth, doubling, and why growth stops. Whole class, about 15 minutes.</small></li>
         <li><a href="#candy">2. Candy Carbon Dating</a><small>Exponential decay, half-life, and radiocarbon dating. Groups of 3 or 4, about 20 minutes.</small></li>
-        <li><a href="#caffeine">3. Caffeine Countdown</a><small>Half-lives that are not whole numbers, using your own day. Pairs, about 15 minutes.</small></li>
-        <li><a href="#practice">4. Mixed practice</a><small>Seventeen problems matched to the Module 14 homework and quiz and the final. Problems 1 to 6 in class, about 15 minutes; the rest before the quiz.</small></li>
+        <li><a href="#caffeine">3. Caffeine Countdown</a><small>Half-life applied to your own day. Pairs, about 15 minutes.</small></li>
+        <li><a href="#practice">4. Mixed practice</a><small>Six problems in class, about 15 minutes. Eleven more, matched to the homework and quiz, are for review.</small></li>
       </ol>
+      <p style="margin:0 0 0.6rem">Each activity has four core questions. The optional <strong>Going further</strong> questions are for groups that finish early.</p>
       <p style="margin:0"><strong>What you need:</strong> a calculator (Desmos, Excel, or a phone). For Activity 2, each group needs a cup, a paper plate, and about 50 candies with a letter printed on one side, such as M&amp;Ms or Skittles. Coins work too. Every activity also has a simulator, so the lab works without supplies.</p>
     </section>
 
@@ -140,12 +144,18 @@
       <h2 id="formulas-title">The formulas for today</h2>
       <div class="gd-math">
         Rate r per period: &nbsp;Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, with r &gt; 0 for growth and r &lt; 0 for decay<br>
-        Doubling time or half-life: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup><br>
-        Rule of 70: &nbsp;T<sub>double</sub> ≈ 70 ÷ P and T<sub>half</sub> ≈ 70 ÷ P, reliable below about 15%<br>
-        Exact: &nbsp;T<sub>double</sub> = log 2 ÷ log(1 + r) &nbsp;·&nbsp; T<sub>half</sub> = −log 2 ÷ log(1 + r)<br>
-        Solve for time: &nbsp;t = log(Q/Q<sub>0</sub>) ÷ log(1 + r) &nbsp;·&nbsp; Monthly rate to yearly: &nbsp;yearly factor = (1 + r)<sup>12</sup>
+        Doubling time or half-life: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>
       </div>
-      <p class="gd-note" style="margin:0.4rem 0 0">Q is the amount at time t and Q<sub>0</sub> is the starting amount, at t = 0. Write r as a decimal and P as a percent without its sign: a 30% loss each year is r = −0.30 and P = 30, so the yearly factor is 1 + r = 0.70. Put t and T<sub>double</sub> or T<sub>half</sub> in the same units before you divide. The final exam formula sheet abbreviates T<sub>double</sub> as T<sub>dbl</sub>.</p>
+      <p class="gd-note" style="margin:0.4rem 0 0">Q is the amount at time t, and Q<sub>0</sub> is the starting amount. Write r as a decimal: a 30% loss each year is r = −0.30, so the yearly factor is 1 + r = 0.70.</p>
+      <details class="gd-more">
+        <summary>More formulas for the practice set</summary>
+        <div class="gd-math">
+          Rule of 70: &nbsp;T<sub>double</sub> ≈ 70 ÷ P and T<sub>half</sub> ≈ 70 ÷ P, reliable below about 15%<br>
+          Exact: &nbsp;T<sub>double</sub> = log 2 ÷ log(1 + r) &nbsp;·&nbsp; T<sub>half</sub> = −log 2 ÷ log(1 + r)<br>
+          Solve for time: &nbsp;t = log(Q/Q<sub>0</sub>) ÷ log(1 + r) &nbsp;·&nbsp; Monthly rate to yearly: &nbsp;yearly factor = (1 + r)<sup>12</sup>
+        </div>
+        <p class="gd-note" style="margin:0.4rem 0 0">P is the percent rate without its sign. Put t and T<sub>double</sub> or T<sub>half</sub> in the same units before you divide. The final exam formula sheet writes T<sub>double</sub> as T<sub>dbl</sub>.</p>
+      </details>
     </section>
 
     <!-- Activity 1 -->
@@ -214,6 +224,10 @@
       <div class="gd-card" aria-labelledby="viral-q-title">
         <h3 id="viral-q-title">Think it through</h3>
         <div id="viral-q"></div>
+        <details class="gd-more">
+          <summary>Going further (optional, for groups that finish early)</summary>
+          <div id="viral-more"></div>
+        </details>
       </div>
     </section>
 
@@ -239,7 +253,7 @@
             <tbody></tbody>
           </table>
         </div>
-        <p class="gd-note" style="margin:0.5rem 0 0">Here T<sub>half</sub> = 1 shake, so Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> becomes Q = Q<sub>0</sub> × (1/2)<sup>t</sup>, where Q<sub>0</sub> is your shake-0 count. The model and ratio columns fill in as you type. A ratio near 0.5 on every row is the signature of exponential decay.</p>
+        <p class="gd-note" style="margin:0.5rem 0 0">Type your counts as you go. The model column shows what Q = Q<sub>0</sub> × (1/2)<sup>t</sup> predicts, and a ratio near 0.5 means the candy is losing about half of what is left on each shake.</p>
       </div>
 
       <div class="gd-card gd-sim" aria-labelledby="candy-sim-title">
@@ -288,6 +302,10 @@
       <div class="gd-card" aria-labelledby="candy-q-title">
         <h3 id="candy-q-title">Think it through</h3>
         <div id="candy-q"></div>
+        <details class="gd-more">
+          <summary>Going further (optional, for groups that finish early)</summary>
+          <div id="candy-more"></div>
+        </details>
       </div>
     </section>
 
@@ -332,6 +350,10 @@
       <div class="gd-card" aria-labelledby="caf-q-title">
         <h3 id="caf-q-title">Think it through</h3>
         <div id="caf-q"></div>
+        <details class="gd-more">
+          <summary>Going further (optional, for groups that finish early)</summary>
+          <div id="caf-more"></div>
+        </details>
       </div>
     </section>
 
@@ -340,16 +362,19 @@
       <div class="gd-head">
         <p class="gd-kicker">Practice · Module 14 homework, quiz, and final exam</p>
         <h2 id="practice-title">Mixed practice</h2>
-        <p>These problems match the question types on the Module 14 homework and quiz and on the final exam, with new numbers. Use your formula sheet and a calculator. In class, work problems 1 to 6; finish the rest before the quiz. Check each answer, then open the solution to compare methods. Keep every digit until the last step, and round only the final answer.</p>
+        <p>Problems 1 to 6 are for class. The eleven problems under <strong>Before the quiz</strong> cover the remaining question types on the Module 14 homework and quiz and on the final, with new numbers. Use your formula sheet and a calculator, and round only the final answer.</p>
       </div>
       <div class="gd-card">
+        <h3 class="gd-sub">In class: problems 1 to 6</h3>
+        <div id="practice-core"></div>
+      </div>
+      <details class="gd-card" id="practice-more">
+        <summary>Before the quiz: 11 more problems</summary>
         <h3 class="gd-sub">Exponential models (Chapter 9C)</h3>
         <div id="practice-exp"></div>
-      </div>
-      <div class="gd-card">
-        <h3 class="gd-sub">Linear models and choosing a model (Chapter 9B)</h3>
+        <h3 class="gd-sub" style="margin-top:1.4rem">Linear models and choosing a model (Chapter 9B)</h3>
         <div id="practice-lin"></div>
-      </div>
+      </details>
     </section>
 
     <!-- Wrap-up -->
@@ -671,8 +696,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     $('c-shake').disabled = left === 0;
     $('c-key-left').textContent = thing + ' left';
     $('c-model-note').innerHTML = C.dice
-      ? 'Model: Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with r = −1/6 ≈ −0.167, so Q = Q<sub>0</sub> × (5/6)<sup>t</sup>, a decay of about 16.7% per roll. Exact half-life: T<sub>half</sub> = −log 2 ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 gives T<sub>half</sub> ≈ 70 ÷ 16.7 ≈ 4.2 rolls, which runs high because 16.7% is above 15%.'
-      : 'Model: Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> with T<sub>half</sub> = 1 shake, so Q = Q<sub>0</sub> × (1/2)<sup>t</sup>. One shake stands for 5,700 years of carbon-14 decay.';
+      ? 'Model: Q = Q<sub>0</sub> × (5/6)<sup>t</sup>, a decay of about 16.7% per roll. The half-life is about 3.8 rolls.'
+      : 'Model: Q = Q<sub>0</sub> × (1/2)<sup>t</sup>, where t is the number of shakes. One shake stands for 5,700 years of carbon-14 decay.';
     // dots
     var cols = C.n0 <= 50 ? 10 : C.n0 <= 100 ? 20 : 25, rows = Math.ceil(C.n0 / cols), cell = 22, r = 8;
     var svg = '<svg viewBox="0 0 ' + (cols * cell) + ' ' + (rows * cell) + '" style="max-width:' + (cols * cell * (C.n0 <= 50 ? 1.6 : 1.3)) + 'px">';
@@ -822,11 +847,10 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   });
   $('caf-bed').addEventListener('input', cafUpdate);
   $('caf-half').addEventListener('input', cafUpdate);
-  addDrink('coffee', '08:00');
   addDrink('energy16', '14:00');
 
   // ---------- Questions ----------
-  renderQuestions('viral-q', [
+  var VQ = [
     { q: 'Look at the first three or four rounds of your class\'s run. By about what number does the count multiply each round, and why?',
       sol: '<p>By about <strong>2</strong>. While almost nobody has seen the video, nearly every share reaches someone new, so each person who has seen it adds one more person: the count doubles each round. That is exponential growth with r = 1 (100% per round) and T<sub>double</sub> = 1 round: Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> = 1 × 2<sup>t</sup>, where t is the round number.</p><p>Your class may fall a little short of doubling if two people sent it to the same classmate, or to someone who had already seen it.</p>' },
     { q: 'If the video kept doubling every round with no wasted shares, how many people would have seen it after round 8?', a: 256, tol: 0, ph: 'people',
@@ -845,9 +869,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
                 'The relative growth rate is constant, and the absolute growth (new viewers per round) increases.',
                 'The relative growth rate and the absolute growth both increase.'], correct: 2, hint: 'Compare how the number of new viewers and the percent growth behave from one round to the next.',
       sol: '<p><strong>C.</strong> The relative growth rate stays at 100% per round, since each round doubles the count, while the absolute growth, the number of new viewers, increases: 1, 2, 4, and so on. A constant relative rate with a growing absolute change is the signature of exponential growth. Linear growth is the reverse: the absolute change is constant, so the relative rate shrinks as the quantity grows.</p>' }
-  ]);
+  ];
+  renderQuestions('viral-q', [VQ[0], VQ[2], VQ[3], VQ[6]]);
+  renderQuestions('viral-more', [VQ[1], VQ[4], VQ[5]], 5);
 
-  renderQuestions('candy-q', [
+  var CQ = [
     { q: 'Predict before you shake. A group starts with 48 pieces. How many pieces should be left after 3 shakes?', a: 6, tol: 0.05, ph: 'pieces',
       sol: '<p>Each shake keeps about half, so use Q = Q<sub>0</sub> × (1/2)<sup>t</sup> with Q<sub>0</sub> = 48 and t = 3: Q = 48 × (1/2)<sup>3</sup> = 48 ÷ 8 = <strong>6 pieces</strong>. A real group will rarely get exactly 6, because each piece lands at random.</p>' },
     { q: 'Is your group\'s decay linear or exponential? Use the "left ÷ previous" column, and the number of pieces removed on each shake, to decide.',
@@ -862,12 +888,14 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol: '<p>20% lies between 25% (2 half-lives) and 12.5% (3 half-lives), so the age is between 11,400 and 17,100 years.</p><p>To find it exactly, set Q/Q<sub>0</sub> = (1/2)<sup>t/T<sub>half</sub></sup> = 0.20 and solve with logarithms: t = T<sub>half</sub> × log(Q/Q<sub>0</sub>) ÷ log(1/2) = 5,700 × log(0.20) ÷ log(0.5) ≈ 5,700 × 2.3219 ≈ <strong>13,235 years</strong>. You can also find it by trial and error in Desmos or Excel: try values of t until 0.5<sup>t/5,700</sup> is close to 0.20.</p>' },
     { q: 'Extension with dice: a die decays when it rolls a six. Starting with 30 dice, how many should be left after 3 rolls? Round to one decimal place.', a: 17.4, tol: 0.06, ph: 'dice',
       sol: '<p>Each roll removes 1 in 6 dice, so r = −1/6 ≈ −0.167 and 1 + r = 5/6 ≈ 0.833. After 3 rolls: Q = 30 × (5/6)<sup>3</sup> ≈ <strong>17.4 dice</strong>.</p><p>The half-life is T<sub>half</sub> = −log 2 ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 says T<sub>half</sub> ≈ 70 ÷ 16.7 ≈ 4.2 rolls, which is off because 16.7% is above 15%. Switch the simulator to dice to see the 3.8-roll half-life.</p>' }
-  ]);
+  ];
+  renderQuestions('candy-q', [CQ[0], CQ[1], CQ[2], CQ[3]]);
+  renderQuestions('candy-more', [CQ[4], CQ[5], CQ[6]], 5);
 
-  renderQuestions('caf-q', [
-    { q: 'A 16 oz energy drink (160 mg) at 2:00 p.m. How much of its caffeine is left at 11:00 p.m.? Use a 5-hour half-life and round to one decimal place.', a: 45.9, tol: 0.15, ph: 'mg', hint: 'Find t, the hours from 2:00 p.m. to 11:00 p.m., then use Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>.',
+  var FQ = [
+    { q: 'A 16 oz energy drink (160 mg) at 2:00 p.m. How much of its caffeine is left at 11:00 p.m.? Use a 5-hour half-life and round to one decimal place. The tracker starts with this drink, so you can check your answer there.', a: 45.9, tol: 0.15, ph: 'mg', hint: 'Find t, the hours from 2:00 p.m. to 11:00 p.m., then use Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>.',
       sol: '<p>Here Q<sub>0</sub> = 160 mg, t = 9 hours, and T<sub>half</sub> = 5 hours, so t/T<sub>half</sub> = 9 ÷ 5 = 1.8. Then Q = 160 × (1/2)<sup>1.8</sup> ≈ 160 × 0.2872 ≈ <strong>45.9 mg</strong>.</p>' },
-    { q: 'Add an 8 oz coffee (95 mg) at 8:00 a.m. to the energy drink. What is the total caffeine at 11:00 p.m.? This is the tracker\'s starting example, so you can check it there.', a: 57.8, tol: 0.25, ph: 'mg',
+    { q: 'Add an 8 oz coffee (95 mg) at 8:00 a.m. to the energy drink. What is the total caffeine at 11:00 p.m.? Use Add a drink in the tracker to check your answer.', a: 57.8, tol: 0.25, ph: 'mg',
       sol: '<p>For the coffee, t = 15 hours, so t/T<sub>half</sub> = 3: Q = 95 × (1/2)<sup>15/5</sup> = 95 ÷ 8 ≈ 11.9 mg. Add the energy drink: 11.9 + 45.9 ≈ <strong>57.8 mg</strong>, about as much as 1.7 cans of cola still in your body at bedtime.</p>' },
     { q: 'By what percent does the caffeine in your body fall each hour? Round to one decimal place.', a: 12.9, tol: 0.15, pct: true, ph: 'percent', hint: 'Write the model as Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with t in hours, so 1 + r = (1/2)<sup>1/5</sup>. The answer is the percent rate, not the factor.',
       sol: '<p>Rewrite Q = Q<sub>0</sub> × (1/2)<sup>t/5</sup> in the form Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>: 1 + r = (1/2)<sup>1/5</sup> ≈ 0.8706, so r ≈ −0.1294. Caffeine falls about <strong>12.9%</strong> per hour. Check with the Rule of 70: T<sub>half</sub> ≈ 70 ÷ 12.9 ≈ 5.4 hours, close to the true 5 hours because 12.9% is below 15%.</p>' },
@@ -883,7 +911,9 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol: '<p><strong>C.</strong> The model Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> needs the starting amount Q<sub>0</sub>, the caffeine in the drink, and the half-life T<sub>half</sub>, along with the time t, which you read from the clock. Body weight does not appear in the model. The half-life and the hourly decay rate carry the same information, so together they still leave Q<sub>0</sub> unknown.</p>' },
     { q: 'Every model simplifies. Name two ways the caffeine model might differ from what really happens in your body.',
       sol: '<p>Reasonable answers include the following. The model assumes caffeine enters the blood the instant you drink it, but absorption takes roughly the first hour. The half-life is not 5 hours for everyone: it varies with genetics, pregnancy, smoking, and some medications. The caffeine in a drink varies by brand and by brewing, so the starting amounts are estimates. A model can still be useful for comparisons even when it is not exact.</p>' }
-  ]);
+  ];
+  renderQuestions('caf-q', [FQ[0], FQ[4], FQ[5], FQ[6]]);
+  renderQuestions('caf-more', [FQ[1], FQ[2], FQ[3]], 5);
 
   var TABLES = '<table class="gd-mini"><thead><tr><th>Step t</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>' +
     '<tr><th>A</th><td>5</td><td>8</td><td>11</td><td>14</td></tr>' +
@@ -899,7 +929,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     '<tr><td>0.0219</td><td>18,508</td><td>slightly high</td></tr>' +
     '<tr><td>0.02188</td><td>18,500</td><td>matches</td></tr></tbody></table>';
 
-  renderQuestions('practice-exp', [
+  var EQ = [
     { q: 'The population of a town with a 2010 population of 48,250 is decreasing at a rate of 3.4% per year. Which function models the population t years after 2010?',
       choices: ['Q = 48,250 × (1.034)<sup>t</sup>', 'Q = 48,250 × (0.966)<sup>t</sup>', 'Q = 48,250 × (−2.4)<sup>t</sup>', 'Q = 48,250 × (0.034)<sup>t</sup>'], correct: 1, hint: 'A 3.4% decrease means r = −0.034. What is 1 + r?',
       sol: '<p><strong>B.</strong> A 3.4% decrease means r = −0.034, so 1 + r = 1 − 0.034 = 0.966 and Q = 48,250 × (0.966)<sup>t</sup>. Choice A uses r = +0.034, which is growth. Choice C uses r = −3.4, forgetting to write the percent as a decimal. Choice D uses r in place of 1 + r.</p>' },
@@ -924,7 +954,9 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol: '<p>r = −0.05, so Q = 2,400 × 0.95<sup>t</sup>. Set Q = 100: 0.95<sup>t</sup> = 100 ÷ 2,400 ≈ 0.04167, so t = log(0.04167) ÷ log(0.95) ≈ 62.0, or about <strong>62 years</strong>. Check: Q(61) ≈ 105 and Q(62) ≈ 99.8.</p><p>The model is reasonable as a rough estimate, since a steady percentage loss is a common pattern for a harvested population. Over 62 years, though, fishing rules and reproduction could change the rate, so treat the answer as an estimate.</p>' },
     { q: 'Between 2016 and 2021, the average rate of inflation was about 3.5% per year. If a cart of groceries cost $90 in 2016, what did it cost in 2021? Round to the nearest cent.', a: 106.89, tol: 0.01, ph: 'dollars', hint: 'Count the years carefully: t = 2021 − 2016.',
       sol: '<p>t = 2021 − 2016 = 5 years. Q = 90 × (1 + 0.035)<sup>5</sup> ≈ 90 × 1.18769 ≈ <strong>$106.89</strong>.</p>' }
-  ]);
+  ];
+  renderQuestions('practice-core', EQ.slice(0, 6));
+  renderQuestions('practice-exp', EQ.slice(6), 7);
 
   renderQuestions('practice-lin', [
     { q: 'In 2015, 4% of a town\'s households had solar panels; in 2021, 13% did. Let P be the percentage and t the number of years since 2015. Write a linear function for P, then use it to predict the percentage in 2026.', a: 20.5, tol: 0.05, pct: true, ph: 'percent',
