@@ -80,7 +80,8 @@
     .gd-drinks { display: grid; gap: 0.6rem; margin: 0 0 0.8rem; }
     .gd-drink { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: flex-end; padding: 0 0 0.6rem; border-bottom: 1px dashed var(--border-subtle); }
     .gd-models th[scope="row"] { text-align: left; white-space: nowrap; }
-    .gd-models td { text-align: left; white-space: normal; }
+    .gd-models th, .gd-models td { text-align: left; white-space: normal; }
+    .gd-models td:nth-child(3) { min-width: 14rem; }
     .gd-print-only { display: none; }
     @media print {
       .course-bar, .site-footer, .page-actions, .gd-sim, .gd-row .button, .gd-sol, .course-sequence-nav, .skip-to-main { display: none !important; }
@@ -132,11 +133,12 @@
     <section class="gd-card" aria-labelledby="formulas-title">
       <h2 id="formulas-title">The formulas for today</h2>
       <div class="gd-math">
-        Rate r per period: &nbsp;Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> (growth) &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1 − r)<sup>t</sup> (decay)<br>
-        Doubling time or half-life T: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T</sup> &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1/2)<sup>t/T</sup><br>
-        Rule of 70: &nbsp;T ≈ 70 ÷ (percent rate per period), reliable below about 15% &nbsp;·&nbsp; exact: T = log 2 ÷ log(1 + r)
+        Rate r per period: &nbsp;Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, with r &gt; 0 for growth and r &lt; 0 for decay<br>
+        Doubling time or half-life: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup><br>
+        Rule of 70: &nbsp;T<sub>double</sub> ≈ 70 ÷ P and T<sub>half</sub> ≈ 70 ÷ P, reliable below about 15%<br>
+        Exact: &nbsp;T<sub>double</sub> = log 2 ÷ log(1 + r) &nbsp;·&nbsp; T<sub>half</sub> = −log 2 ÷ log(1 + r)
       </div>
-      <p class="gd-note" style="margin:0.4rem 0 0">Put t and T in the same units before you divide, and write rates as decimals: 4% is 0.04.</p>
+      <p class="gd-note" style="margin:0.4rem 0 0">Q is the amount at time t and Q<sub>0</sub> is the starting amount, at t = 0. Write r as a decimal and P as a percent without its sign: a 30% loss each year is r = −0.30 and P = 30, so the yearly factor is 1 + r = 0.70. Put t and T<sub>double</sub> or T<sub>half</sub> in the same units before you divide. The final exam formula sheet abbreviates T<sub>double</sub> as T<sub>dbl</sub>.</p>
     </section>
 
     <!-- Activity 1 -->
@@ -177,14 +179,14 @@
             <div class="gd-chart" id="v-chart"></div>
             <div class="gd-key">
               <span style="--k:var(--primary-main)">our class</span>
-              <span class="is-dash" style="--k:var(--text-muted)">pure doubling, 1 × 2<sup>round</sup></span>
+              <span class="is-dash" style="--k:var(--text-muted)">pure doubling, Q = 1 × 2<sup>t</sup></span>
               <span class="is-dash" style="--k:var(--danger-main)">class size (carrying capacity)</span>
             </div>
           </div>
           <div class="gd-table-wrap">
             <table class="gd-table" id="v-table">
               <caption class="gd-note" style="caption-side:bottom;text-align:left;padding-top:0.4rem">The last column is what pure doubling would predict with no wasted shares.</caption>
-              <thead><tr><th scope="col">Round</th><th scope="col">Seen it</th><th scope="col">New</th><th scope="col">Wasted shares</th><th scope="col">1 × 2<sup>round</sup></th></tr></thead>
+              <thead><tr><th scope="col">Round t</th><th scope="col">Seen it, Q</th><th scope="col">New</th><th scope="col">Wasted shares</th><th scope="col">Q = 1 × 2<sup>t</sup></th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -194,10 +196,10 @@
       <div class="gd-card gd-print-only">
         <h3>Record the class results</h3>
         <table class="gd-mini">
-          <thead><tr><th>Round</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+          <thead><tr><th>Round t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
           <tbody>
-            <tr><th>Have seen it</th><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th>1 × 2<sup>round</sup></th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td></tr>
+            <tr><th>Have seen it, Q</th><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th>Q = 1 × 2<sup>t</sup></th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,11 +228,11 @@
         <h3 id="candy-data-title">Our group's data</h3>
         <div class="gd-table-wrap">
           <table class="gd-table" id="c-data">
-            <thead><tr><th scope="col">Shake n</th><th scope="col">Years since death</th><th scope="col">Pieces left</th><th scope="col">Model: Q<sub>0</sub> × (1/2)<sup>n</sup></th><th scope="col">Left ÷ previous</th><th scope="col">Class total</th></tr></thead>
+            <thead><tr><th scope="col">Shake t</th><th scope="col">Years since death</th><th scope="col">Pieces left, Q</th><th scope="col">Model: Q = Q<sub>0</sub> × (1/2)<sup>t</sup></th><th scope="col">Left ÷ previous</th><th scope="col">Class total</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="gd-note" style="margin:0.5rem 0 0">The model and ratio columns fill in as you type. A ratio near 0.5 on every row is the signature of exponential decay with a half-life of one shake.</p>
+        <p class="gd-note" style="margin:0.5rem 0 0">Here T<sub>half</sub> = 1 shake, so Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> becomes Q = Q<sub>0</sub> × (1/2)<sup>t</sup>, where Q<sub>0</sub> is your shake-0 count. The model and ratio columns fill in as you type. A ratio near 0.5 on every row is the signature of exponential decay.</p>
       </div>
 
       <div class="gd-card gd-sim" aria-labelledby="candy-sim-title">
@@ -288,7 +290,7 @@
         <p class="gd-kicker">Activity 3 · Decay with fractional half-lives</p>
         <h2 id="caffeine-title">Caffeine Countdown</h2>
         <p>Your body removes caffeine exponentially. In healthy adults its half-life averages about 5 hours, although it varies a great deal from person to person. Each drink decays on its own curve, and the caffeine in your system at any moment is the sum of those curves.</p>
-        <div class="gd-math">Caffeine left from one drink = dose × (1/2)<sup>t/5</sup>, where t is the number of hours since you drank it.</div>
+        <div class="gd-math">For each drink: Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>, where Q<sub>0</sub> is the caffeine in the drink (mg), t is the number of hours since you drank it, and T<sub>half</sub> = 5 hours.</div>
         <ol class="gd-steps">
           <li>Enter what you drank yesterday, or on a typical day, and when you drank it.</li>
           <li>Set your usual bedtime.</li>
@@ -350,9 +352,9 @@
           <table class="gd-table gd-models">
             <thead><tr><th scope="col">Model</th><th scope="col">How it changes</th><th scope="col">Formula</th><th scope="col">Graph</th><th scope="col">Today's example</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Linear</th><td>Same amount each period</td><td>y = y<sub>0</sub> + mt</td><td>Straight line</td><td>Professor shows one student per round; Job A's raises</td></tr>
-              <tr><th scope="row">Exponential growth</th><td>Same percent each period</td><td>Q<sub>0</sub>(1 + r)<sup>t</sup> or Q<sub>0</sub> × 2<sup>t/T</sup></td><td>J-shaped, steeper and steeper</td><td>Early rounds of the video; tuition</td></tr>
-              <tr><th scope="row">Exponential decay</th><td>Same percent lost each period</td><td>Q<sub>0</sub>(1 − r)<sup>t</sup> or Q<sub>0</sub> × (1/2)<sup>t/T</sup></td><td>Falls fast, then flattens toward 0</td><td>Candy, carbon-14, caffeine</td></tr>
+              <tr><th scope="row">Linear</th><td>Same amount each period</td><td>Q = Q<sub>0</sub> + m × t<br>(m is the amount added each period)</td><td>Straight line</td><td>Professor shows one student per round; Job A's raises</td></tr>
+              <tr><th scope="row">Exponential growth</th><td>Same percent each period</td><td>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with&nbsp;r&nbsp;&gt;&nbsp;0<br>or Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup></td><td>J-shaped, steeper and steeper</td><td>Early rounds of the video; tuition</td></tr>
+              <tr><th scope="row">Exponential decay</th><td>Same percent lost each period</td><td>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with&nbsp;r&nbsp;&lt;&nbsp;0<br>or Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup></td><td>Falls fast, then flattens toward 0</td><td>Candy, carbon-14, caffeine</td></tr>
               <tr><th scope="row">Logistic</th><td>Exponential at first, then slows</td><td>Levels off at carrying capacity</td><td>S-shaped</td><td>The video once the class runs out</td></tr>
             </tbody>
           </table>
@@ -635,8 +637,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     $('c-status').innerHTML = msg;
     $('c-shake').disabled = left === 0;
     $('c-model-note').innerHTML = C.dice
-      ? 'Model: Q = Q<sub>0</sub> × (5/6)<sup>n</sup>, a decay of about 16.7% per roll. Exact half-life: log(1/2) ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 gives 70 ÷ 16.7 ≈ 4.2 rolls, which runs high because 16.7% is above 15%.'
-      : 'Model: Q = Q<sub>0</sub> × (1/2)<sup>n</sup>. The half-life is exactly 1 shake, which stands for 5,700 years of carbon-14 decay.';
+      ? 'Model: Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with r = −1/6 ≈ −0.167, so Q = Q<sub>0</sub> × (5/6)<sup>t</sup>, a decay of about 16.7% per roll. Exact half-life: T<sub>half</sub> = −log 2 ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 gives T<sub>half</sub> ≈ 70 ÷ 16.7 ≈ 4.2 rolls, which runs high because 16.7% is above 15%.'
+      : 'Model: Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> with T<sub>half</sub> = 1 shake, so Q = Q<sub>0</sub> × (1/2)<sup>t</sup>. One shake stands for 5,700 years of carbon-14 decay.';
     // dots
     var cols = C.n0 <= 50 ? 10 : C.n0 <= 100 ? 20 : 25, rows = Math.ceil(C.n0 / cols), cell = 22, r = 8;
     var svg = '<svg viewBox="0 0 ' + (cols * cell) + ' ' + (rows * cell) + '" style="max-width:' + (cols * cell * (C.n0 <= 50 ? 1.6 : 1.3)) + 'px">';
@@ -792,78 +794,78 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   // ---------- Questions ----------
   renderQuestions('viral-q', [
     { q: 'Look at the first three or four rounds of your class\'s run. By about what number does the count multiply each round, and why?',
-      sol: '<p>By about <strong>2</strong>. While almost nobody has seen the video, nearly every share reaches someone new, so each person who has seen it adds one more person: the count doubles each round. That is exponential growth at 100% per round, with a doubling time of 1 round: Q = 1 × 2<sup>t</sup>.</p><p>Your class may fall a little short of doubling if two people sent it to the same classmate, or to someone who had already seen it.</p>' },
+      sol: '<p>By about <strong>2</strong>. While almost nobody has seen the video, nearly every share reaches someone new, so each person who has seen it adds one more person: the count doubles each round. That is exponential growth with r = 1 (100% per round) and T<sub>double</sub> = 1 round: Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> = 1 × 2<sup>t</sup>, where t is the round number.</p><p>Your class may fall a little short of doubling if two people sent it to the same classmate, or to someone who had already seen it.</p>' },
     { q: 'If the video kept doubling every round with no wasted shares, how many people would have seen it after round 8?', a: 256, tol: 0, ph: 'people',
-      sol: '<p>1 × 2<sup>8</sup> = <strong>256 people</strong>, far more than the class. Pure exponential growth cannot continue in a room of 30.</p>' },
+      sol: '<p>Q = 1 × 2<sup>8</sup> = <strong>256 people</strong>, far more than the class. Pure exponential growth cannot continue in a room of 30.</p>' },
     { q: 'Why did the spread slow down in the later rounds? What plays the role of the carrying capacity, and what shape does the graph of your class\'s results have?',
       sol: '<p>Later shares keep landing on people who have already seen the video, so they are wasted. The limited resource is classmates who have not seen it yet. The <strong>carrying capacity is the class size</strong>, because the count can never pass it. The graph starts out like the doubling curve, bends, and levels off at the class size. That S-shape is <strong>logistic growth</strong>.</p>' },
     { q: 'Suppose the video does not pass from student to student. Instead, the professor shows it to exactly one new student each round. Starting from 1 student at round 0, how many rounds would it take to reach a class of 30?', a: 29, tol: 0, ph: 'rounds',
-      sol: '<p>The count goes 1, 2, 3, and so on, adding 1 each round, so it is <strong>linear</strong>: Q = 1 + t. It reaches 30 when t = <strong>29 rounds</strong>. Student-to-student sharing usually reaches a class of 30 in 8 to 11 rounds, because exponential growth adds more people each round as the number of senders grows.</p>' },
-    { q: 'Scale it up. A real video has 50 views, and its view count doubles every 3 hours. How many views does it have after 24 hours?', a: 12800, tol: 0, ph: 'views', hint: 'Count the doublings first: how many 3-hour periods fit in 24 hours?',
-      sol: '<p>Count the doublings: 24 ÷ 3 = 8. Then Q = 50 × 2<sup>8</sup> = 50 × 256 = <strong>12,800 views</strong>. After 48 hours it would be 50 × 2<sup>16</sup> = 3,276,800 views, if nothing slowed it down.</p>' },
+      sol: '<p>The count goes 1, 2, 3, and so on, adding 1 each round, so it is <strong>linear</strong>: Q = Q<sub>0</sub> + 1 × t = 1 + t. It reaches Q = 30 when t = <strong>29 rounds</strong>. Student-to-student sharing usually reaches a class of 30 in 8 to 11 rounds, because exponential growth adds more people each round as the number of senders grows.</p>' },
+    { q: 'Scale it up. A real video has 50 views, and its view count doubles every 3 hours. How many views does it have after 24 hours?', a: 12800, tol: 0, ph: 'views', hint: 'Use Q = Q0 × 2^(t/T_double) with T_double = 3 hours.',
+      sol: '<p>Here Q<sub>0</sub> = 50 and T<sub>double</sub> = 3 hours, so t/T<sub>double</sub> = 24 ÷ 3 = 8 doublings. Then Q = 50 × 2<sup>24/3</sup> = 50 × 2<sup>8</sup> = 50 × 256 = <strong>12,800 views</strong>. After 48 hours it would be Q = 50 × 2<sup>48/3</sup> = 50 × 2<sup>16</sup> = 3,276,800 views, if nothing slowed it down.</p>' },
     { q: 'Another video\'s views grow 25% per hour. Use the Rule of 70 to estimate its doubling time in hours. Should you trust the estimate?', a: 2.8, tol: 0.05, ph: 'hours',
-      sol: '<p>Rule of 70: 70 ÷ 25 = <strong>2.8 hours</strong>. The rule is reliable only below about 15%, and 25% is well above that. The exact doubling time is log 2 ÷ log 1.25 ≈ 3.1 hours, so here the rule runs low.</p>' }
+      sol: '<p>Rule of 70 with P = 25: T<sub>double</sub> ≈ 70 ÷ 25 = <strong>2.8 hours</strong>. The rule is reliable only below about 15%, and 25% is well above that. With r = 0.25, the exact doubling time is T<sub>double</sub> = log 2 ÷ log(1 + 0.25) ≈ 3.1 hours, so here the rule runs low.</p>' }
   ]);
 
   renderQuestions('candy-q', [
     { q: 'Predict before you shake. A group starts with 48 pieces. How many pieces should be left after 3 shakes?', a: 6, tol: 0.05, ph: 'pieces',
-      sol: '<p>Each shake keeps about half: 48 × (1/2)<sup>3</sup> = 48 ÷ 8 = <strong>6 pieces</strong>. A real group will rarely get exactly 6, because each piece lands at random.</p>' },
+      sol: '<p>Each shake keeps about half, so use Q = Q<sub>0</sub> × (1/2)<sup>t</sup> with Q<sub>0</sub> = 48 and t = 3: Q = 48 × (1/2)<sup>3</sup> = 48 ÷ 8 = <strong>6 pieces</strong>. A real group will rarely get exactly 6, because each piece lands at random.</p>' },
     { q: 'Is your group\'s decay linear or exponential? Use the "left ÷ previous" column, and the number of pieces removed on each shake, to decide.',
-      sol: '<p><strong>Exponential.</strong> The ratio stays near 0.5 on every shake, while the number of pieces removed keeps shrinking. About the same <em>fraction</em> disappears each time, not the same number. A constant ratio means exponential decay, here with decay factor 1/2 (a 50% decay rate per shake). A linear decay would remove the same number of pieces every shake.</p>' },
+      sol: '<p><strong>Exponential.</strong> The ratio stays near 0.5 on every shake, while the number of pieces removed keeps shrinking. About the same <em>fraction</em> disappears each time, not the same number. A constant ratio means exponential decay, here with 1 + r = 1/2, so r = −0.50 (a 50% decay rate per shake). A linear decay would remove the same number of pieces every shake.</p>' },
     { q: 'Why do the class totals fit the model better than any one group\'s counts?',
       sol: '<p>Each piece behaves like a coin flip, so a small group can easily lose 30% or 70% on one shake by chance. When the class adds all of its pieces together, the random highs and lows tend to cancel, and the totals land close to half each time. Larger samples give more reliable results, the same idea behind sampling in Modules 9 and 10. Try 500 pieces in the simulator to see it.</p>' },
     { q: 'A bone contains 1/16 of its original carbon-14. Using a half-life of 5,700 years, how old is the bone?', a: 22800, tol: 1, ph: 'years',
-      sol: '<p>1/16 = (1/2)<sup>4</sup>, so 4 half-lives have passed: 4 × 5,700 = <strong>22,800 years</strong>. In the candy model, that is 4 shakes.</p>' },
+      sol: '<p>Q/Q<sub>0</sub> = (1/2)<sup>t/T<sub>half</sub></sup>, and here Q/Q<sub>0</sub> = 1/16 = (1/2)<sup>4</sup>, so t/T<sub>half</sub> = 4. With T<sub>half</sub> = 5,700 years, t = 4 × 5,700 = <strong>22,800 years</strong>. In the candy model, that is 4 shakes.</p>' },
     { q: 'What percent of the original carbon-14 remains after 10,000 years? Round to one decimal place.', a: 29.6, tol: 0.15, pct: true, ph: 'percent',
-      sol: '<p>Count the half-lives: 10,000 ÷ 5,700 ≈ 1.754. Then (1/2)<sup>10,000/5,700</sup> ≈ 0.296, so about <strong>29.6%</strong> remains. As a check, 1.754 half-lives is between 1 and 2, so the answer must be between 50% and 25%.</p>' },
+      sol: '<p>Count the half-lives: t/T<sub>half</sub> = 10,000 ÷ 5,700 ≈ 1.754. Then Q/Q<sub>0</sub> = (1/2)<sup>10,000/5,700</sup> ≈ 0.296, so about <strong>29.6%</strong> remains. As a check, 1.754 half-lives is between 1 and 2, so the answer must be between 50% and 25%.</p>' },
     { q: 'Challenge: a piece of charcoal has 20% of its original carbon-14. Between which two whole numbers of half-lives is its age? Then find its age to the nearest year.', a: 13235, tol: 15, ph: 'years',
-      sol: '<p>20% lies between 25% (2 half-lives) and 12.5% (3 half-lives), so the age is between 11,400 and 17,100 years.</p><p>To find it exactly, solve (1/2)<sup>t/5,700</sup> = 0.20 with logarithms: t = 5,700 × log(0.20) ÷ log(0.5) ≈ 5,700 × 2.3219 ≈ <strong>13,235 years</strong>. You can also find it by trial and error in Desmos or Excel: try values of t until 0.5<sup>t/5,700</sup> is close to 0.20.</p>' },
+      sol: '<p>20% lies between 25% (2 half-lives) and 12.5% (3 half-lives), so the age is between 11,400 and 17,100 years.</p><p>To find it exactly, set Q/Q<sub>0</sub> = (1/2)<sup>t/T<sub>half</sub></sup> = 0.20 and solve with logarithms: t = T<sub>half</sub> × log(Q/Q<sub>0</sub>) ÷ log(1/2) = 5,700 × log(0.20) ÷ log(0.5) ≈ 5,700 × 2.3219 ≈ <strong>13,235 years</strong>. You can also find it by trial and error in Desmos or Excel: try values of t until 0.5<sup>t/5,700</sup> is close to 0.20.</p>' },
     { q: 'Extension with dice: a die decays when it rolls a six. Starting with 30 dice, how many should be left after 3 rolls? Round to one decimal place.', a: 17.4, tol: 0.06, ph: 'dice',
-      sol: '<p>Each roll removes 1 in 6 dice, a decay rate of about 16.7%, so the decay factor is 5/6 ≈ 0.833. After 3 rolls: 30 × (5/6)<sup>3</sup> ≈ <strong>17.4 dice</strong>.</p><p>The half-life is log(1/2) ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 says 70 ÷ 16.7 ≈ 4.2 rolls, which is off because 16.7% is above 15%. Switch the simulator to dice to see the 3.8-roll half-life.</p>' }
+      sol: '<p>Each roll removes 1 in 6 dice, so r = −1/6 ≈ −0.167 and 1 + r = 5/6 ≈ 0.833. After 3 rolls: Q = 30 × (5/6)<sup>3</sup> ≈ <strong>17.4 dice</strong>.</p><p>The half-life is T<sub>half</sub> = −log 2 ÷ log(5/6) ≈ 3.8 rolls. The Rule of 70 says T<sub>half</sub> ≈ 70 ÷ 16.7 ≈ 4.2 rolls, which is off because 16.7% is above 15%. Switch the simulator to dice to see the 3.8-roll half-life.</p>' }
   ]);
 
   renderQuestions('caf-q', [
     { q: 'A 16 oz energy drink (160 mg) at 2:00 p.m. How much of its caffeine is left at 11:00 p.m.? Use a 5-hour half-life and round to one decimal place.', a: 45.9, tol: 0.15, ph: 'mg', hint: 'How many hours is 2:00 p.m. to 11:00 p.m., and how many half-lives is that?',
-      sol: '<p>Time since drinking: 9 hours, which is 9 ÷ 5 = 1.8 half-lives. Then 160 × (1/2)<sup>1.8</sup> ≈ 160 × 0.2872 ≈ <strong>45.9 mg</strong>.</p>' },
+      sol: '<p>Here Q<sub>0</sub> = 160 mg, t = 9 hours, and T<sub>half</sub> = 5 hours, so t/T<sub>half</sub> = 9 ÷ 5 = 1.8. Then Q = 160 × (1/2)<sup>1.8</sup> ≈ 160 × 0.2872 ≈ <strong>45.9 mg</strong>.</p>' },
     { q: 'Add an 8 oz coffee (95 mg) at 8:00 a.m. to the energy drink. What is the total caffeine at 11:00 p.m.? This is the tracker\'s starting example, so you can check it there.', a: 57.8, tol: 0.25, ph: 'mg',
-      sol: '<p>The coffee has had 15 hours, exactly 3 half-lives: 95 × (1/2)<sup>3</sup> = 95 ÷ 8 ≈ 11.9 mg. Add the energy drink: 11.9 + 45.9 ≈ <strong>57.8 mg</strong>, about as much as 1.7 cans of cola still in your body at bedtime.</p>' },
-    { q: 'By what percent does the caffeine in your body fall each hour? Round to one decimal place.', a: 12.9, tol: 0.15, pct: true, ph: 'percent', hint: 'Find the hourly decay factor (1/2)^(1/5) first, then subtract it from 1.',
-      sol: '<p>The hourly decay factor is (1/2)<sup>1/5</sup> ≈ 0.8706, so each hour about 1 − 0.8706 = 0.1294, or <strong>12.9%</strong>, is removed. Check with the Rule of 70: 70 ÷ 12.9 ≈ 5.4 hours, close to the true 5 hours because 12.9% is below 15%.</p>' },
+      sol: '<p>For the coffee, t = 15 hours, so t/T<sub>half</sub> = 3: Q = 95 × (1/2)<sup>15/5</sup> = 95 ÷ 8 ≈ 11.9 mg. Add the energy drink: 11.9 + 45.9 ≈ <strong>57.8 mg</strong>, about as much as 1.7 cans of cola still in your body at bedtime.</p>' },
+    { q: 'By what percent does the caffeine in your body fall each hour? Round to one decimal place.', a: 12.9, tol: 0.15, pct: true, ph: 'percent', hint: 'Write the model as Q = Q0 × (1 + r)^t with t in hours, so 1 + r = (1/2)^(1/5).',
+      sol: '<p>Rewrite Q = Q<sub>0</sub> × (1/2)<sup>t/5</sup> in the form Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>: 1 + r = (1/2)<sup>1/5</sup> ≈ 0.8706, so r ≈ −0.1294. Caffeine falls about <strong>12.9%</strong> per hour. Check with the Rule of 70: T<sub>half</sub> ≈ 70 ÷ 12.9 ≈ 5.4 hours, close to the true 5 hours because 12.9% is below 15%.</p>' },
     { q: 'A friend says caffeine wears off at a steady 20 mg per hour, so a 200 mg drink is gone after 10 hours. According to the exponential model, how much is left after 10 hours?', a: 50, tol: 0.05, ph: 'mg',
-      sol: '<p>10 hours is 2 half-lives: 200 × (1/2)<sup>2</sup> = <strong>50 mg</strong>. The friend is using a linear model, with the same amount removed each hour. The body removes the same <em>percent</em> each hour instead, so the amount removed shrinks as the caffeine runs low, and the model never reaches exactly zero.</p>' },
+      sol: '<p>Q = 200 × (1/2)<sup>10/5</sup> = 200 × (1/2)<sup>2</sup> = <strong>50 mg</strong>. The friend is using a linear model, Q = 200 − 20t, with the same amount removed each hour. The body removes the same <em>percent</em> each hour instead, so the amount removed shrinks as the caffeine runs low, and the model never reaches exactly zero.</p>' },
     { q: 'How many hours does it take a 200 mg dose to fall to 25 mg?', a: 15, tol: 0.05, ph: 'hours',
-      sol: '<p>200 → 100 → 50 → 25 is 3 halvings, so 3 × 5 = <strong>15 hours</strong>. A 200 mg drink at 8:00 a.m. is down to 25 mg at 11:00 p.m.</p>' },
+      sol: '<p>Q/Q<sub>0</sub> = 25 ÷ 200 = 1/8 = (1/2)<sup>3</sup>, so t/T<sub>half</sub> = 3 and t = 3 × 5 = <strong>15 hours</strong> (200 → 100 → 50 → 25). A 200 mg drink at 8:00 a.m. is down to 25 mg at 11:00 p.m.</p>' },
     { q: 'Every model simplifies. Name two ways the caffeine model might differ from what really happens in your body.',
       sol: '<p>Reasonable answers include the following. The model assumes caffeine enters the blood the instant you drink it, but absorption takes roughly the first hour. The half-life is not 5 hours for everyone: it varies with genetics, pregnancy, smoking, and some medications. The caffeine in a drink varies by brand and by brewing, so the starting amounts are estimates. A model can still be useful for comparisons even when it is not exact.</p>' }
   ]);
 
-  var TABLES = '<table class="gd-mini"><thead><tr><th>Step</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>' +
+  var TABLES = '<table class="gd-mini"><thead><tr><th>Step t</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>' +
     '<tr><th>A</th><td>5</td><td>8</td><td>11</td><td>14</td></tr>' +
     '<tr><th>B</th><td>5</td><td>10</td><td>20</td><td>40</td></tr>' +
     '<tr><th>C</th><td>80</td><td>60</td><td>45</td><td>33.75</td></tr>' +
     '<tr><th>D</th><td>80</td><td>70</td><td>60</td><td>50</td></tr></tbody></table>';
-  var HOUSE = '<table class="gd-mini"><thead><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>V</th>' +
+  var HOUSE = '<table class="gd-mini"><thead><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Q</th>' +
     [0, 1, 2, 3, 4, 5].map(function (t) { return '<td>$' + num(280000 * Math.pow(1.05, t), 2) + '</td>'; }).join('') + '</tr></tbody></table>';
 
   renderQuestions('practice-q', [
-    { q: 'A boat\'s value in dollars is modeled by V = 24,000(0.92)<sup>t</sup>, where t is in years. Is this growth or decay, and at what percent rate? Find the value when t = 5, to the nearest cent.', a: 15817.96, tol: 0.5, ph: 'value at t = 5',
-      sol: '<p>The factor 0.92 is less than 1, so this is <strong>decay at 8% per year</strong> (0.92 = 1 − 0.08). V = 24,000 × 0.92<sup>5</sup> ≈ 24,000 × 0.65908 ≈ <strong>$15,817.96</strong>.</p>' },
+    { q: 'A boat\'s value in dollars is modeled by Q = 24,000 × (0.92)<sup>t</sup>, where Q is in dollars and t is in years. Is this growth or decay, and at what percent rate? Find the value when t = 5, to the nearest cent.', a: 15817.96, tol: 0.5, ph: 'value at t = 5',
+      sol: '<p>Here 1 + r = 0.92, so r = −0.08: this is <strong>decay at 8% per year</strong>. Q = 24,000 × 0.92<sup>5</sup> ≈ 24,000 × 0.65908 ≈ <strong>$15,817.96</strong>.</p>' },
     { q: 'A $1,000 phone loses 30% of its value each year. What is it worth after 2 years?', a: 490, tol: 0.5, ph: 'dollars',
-      sol: '<p>Decay factor: 1 − 0.30 = 0.70. V = 1,000 × 0.70<sup>2</sup> = <strong>$490</strong>.</p><p>Follow-up: the Rule of 70 suggests a half-life of 70 ÷ 30 ≈ 2.3 years, but 30% is far above 15%, so the estimate is poor. The exact half-life is log(0.5) ÷ log(0.7) ≈ 1.9 years, which fits the fact that the phone has already lost more than half its value after 2 years.</p>' },
+      sol: '<p>Here Q<sub>0</sub> = 1,000 and r = −0.30, so 1 + r = 0.70. Q = 1,000 × (1 + (−0.30))<sup>2</sup> = 1,000 × 0.70<sup>2</sup> = <strong>$490</strong>.</p><p>Follow-up: the Rule of 70 suggests T<sub>half</sub> ≈ 70 ÷ 30 ≈ 2.3 years, but 30% is far above 15%, so the estimate is poor. The exact half-life is T<sub>half</sub> = −log 2 ÷ log(0.70) ≈ 1.9 years, which fits the fact that the phone has already lost more than half its value after 2 years.</p>' },
     { q: 'Classify each table as linear or exponential, and give its constant difference or constant ratio.', extra: TABLES,
-      sol: '<p><strong>A: linear</strong>, adding 3 each step. <strong>B: exponential growth</strong>, multiplying by 2 (100% growth). <strong>C: exponential decay</strong>, multiplying by 0.75 (25% decay). <strong>D: linear</strong>, subtracting 10 each step.</p><p>The test: subtract neighbors. If the differences are constant, the model is linear. If not, divide neighbors, and constant ratios mean exponential. Table C falls by 20, then 15, then 11.25, which is not constant, but 60 ÷ 80 = 45 ÷ 60 = 33.75 ÷ 45 = 0.75.</p>' },
+      sol: '<p><strong>A: linear</strong>, adding 3 each step: Q = 5 + 3t. <strong>B: exponential growth</strong>, multiplying by 2: Q = 5 × 2<sup>t</sup> (r = 1, or 100% growth). <strong>C: exponential decay</strong>, multiplying by 0.75: Q = 80 × (0.75)<sup>t</sup> (r = −0.25, or 25% decay). <strong>D: linear</strong>, subtracting 10 each step: Q = 80 − 10t.</p><p>The test: subtract neighbors. If the differences are constant, the model is linear. If not, divide neighbors, and constant ratios mean exponential. Table C falls by 20, then 15, then 11.25, which is not constant, but 60 ÷ 80 = 45 ÷ 60 = 33.75 ÷ 45 = 0.75.</p>' },
     { q: 'College tuition of $12,000 per year grows 4% per year. What will it be in 18 years, to the nearest dollar? Does your answer agree with the Rule of 70?', a: 24310, tol: 1, ph: 'dollars',
-      sol: '<p>Q = 12,000 × 1.04<sup>18</sup> ≈ 12,000 × 2.02582 ≈ <strong>$24,310</strong>. The Rule of 70 gives a doubling time of 70 ÷ 4 = 17.5 years, so after 18 years tuition should be a little more than double, a bit over $24,000. It agrees.</p>' },
-    { q: 'A city of 250,000 grows 1.4% per year. Use the Rule of 70 and Q = Q<sub>0</sub> × 2<sup>t/T</sup> to estimate its population in 25 years. Round to the nearest person.', a: 353553, tol: 2, ph: 'people', hint: 'Use the full value of 2^0.5; rounding it to 1.414 changes the answer.',
-      sol: '<p>Doubling time: T ≈ 70 ÷ 1.4 = 50 years. 25 years is half a doubling time, so the population is 250,000 × 2<sup>25/50</sup> = 250,000 × 2<sup>0.5</sup> ≈ <strong>353,553 people</strong>. The exact model, 250,000 × 1.014<sup>25</sup> ≈ 353,907, is close because 1.4% is a small rate.</p>' },
+      sol: '<p>Q = 12,000 × (1 + 0.04)<sup>18</sup> = 12,000 × 1.04<sup>18</sup> ≈ 12,000 × 2.02582 ≈ <strong>$24,310</strong>. The Rule of 70 gives T<sub>double</sub> ≈ 70 ÷ 4 = 17.5 years, so after 18 years tuition should be a little more than double, a bit over $24,000. It agrees.</p>' },
+    { q: 'A city of 250,000 grows 1.4% per year. Use the Rule of 70 and Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> to estimate its population in 25 years. Round to the nearest person.', a: 353553, tol: 2, ph: 'people', hint: 'Use the full value of 2^0.5; rounding it to 1.414 changes the answer.',
+      sol: '<p>Doubling time: T<sub>double</sub> ≈ 70 ÷ 1.4 = 50 years. With t = 25 years, t/T<sub>double</sub> = 0.5, so Q = 250,000 × 2<sup>25/50</sup> = 250,000 × 2<sup>0.5</sup> ≈ <strong>353,553 people</strong>. The exact model, Q = 250,000 × (1 + 0.014)<sup>25</sup> ≈ 353,907, is close because 1.4% is a small rate.</p>' },
     { q: 'A 400 mg dose of a medicine has a half-life of 8 hours. How much remains after 20 hours? Round to one decimal place.', a: 70.7, tol: 0.06, ph: 'mg',
-      sol: '<p>20 ÷ 8 = 2.5 half-lives, so 400 × (1/2)<sup>2.5</sup> ≈ 400 × 0.17678 ≈ <strong>70.7 mg</strong>. Check: 100 mg remain after 2 half-lives (16 hours) and 50 mg after 3 (24 hours), so 70.7 mg at 20 hours is reasonable.</p>' },
+      sol: '<p>t/T<sub>half</sub> = 20 ÷ 8 = 2.5, so Q = 400 × (1/2)<sup>20/8</sup> = 400 × (1/2)<sup>2.5</sup> ≈ 400 × 0.17678 ≈ <strong>70.7 mg</strong>. Check: 100 mg remain after 2 half-lives (16 hours) and 50 mg after 3 (24 hours), so 70.7 mg at 20 hours is reasonable.</p>' },
     { q: 'Job A starts at $50,000 with a $2,500 raise every year. Job B starts at $45,000 with a 6% raise every year. After how many years of raises does Job B first pay more?', a: 7, tol: 0, ph: 'years',
-      sol: '<p>Job A is linear: A = 50,000 + 2,500t. Job B is exponential: B = 45,000 × 1.06<sup>t</sup>.</p><table class="gd-mini"><thead><tr><th>t</th><th>Job A</th><th>Job B</th></tr></thead><tbody><tr><td>5</td><td>$62,500</td><td>$60,220.15</td></tr><tr><td>6</td><td>$65,000</td><td>$63,833.36</td></tr><tr><td>7</td><td>$67,500</td><td>$67,663.36</td></tr><tr><td>10</td><td>$75,000</td><td>$80,588.15</td></tr></tbody></table><p>Job B first pays more after <strong>7 years</strong>, and the gap keeps widening. An exponential model always overtakes a linear one eventually.</p>' },
+      sol: '<p>Let t be the number of years of raises. Job A is linear: Q<sub>A</sub> = 50,000 + 2,500t. Job B is exponential: Q<sub>B</sub> = 45,000 × (1 + 0.06)<sup>t</sup> = 45,000 × 1.06<sup>t</sup>.</p><table class="gd-mini"><thead><tr><th>t</th><th>Job A</th><th>Job B</th></tr></thead><tbody><tr><td>5</td><td>$62,500</td><td>$60,220.15</td></tr><tr><td>6</td><td>$65,000</td><td>$63,833.36</td></tr><tr><td>7</td><td>$67,500</td><td>$67,663.36</td></tr><tr><td>10</td><td>$75,000</td><td>$80,588.15</td></tr></tbody></table><p>Job B first pays more after <strong>7 years</strong>, and the gap keeps widening. An exponential model always overtakes a linear one eventually.</p>' },
     { q: 'A house worth $280,000 gains 5% in value each year. Write the model and build a table in Excel for t = 0 to 5. What is the value at t = 5, to the nearest cent?', a: 357358.84, tol: 0.5, ph: 'dollars',
-      sol: '<p>V = 280,000 × 1.05<sup>t</sup>. In Excel, type 0 through 5 in A2:A7, enter <code>=280000*1.05^A2</code> in B2, and fill down.</p>' + HOUSE + '<p>At t = 5 the house is worth <strong>$357,358.84</strong>. Notice that each yearly gain is larger than the last: $14,000, then $14,700, then $15,435.</p>' },
+      sol: '<p>Q = 280,000 × (1 + 0.05)<sup>t</sup> = 280,000 × 1.05<sup>t</sup>. In Excel, type 0 through 5 in A2:A7, enter <code>=280000*1.05^A2</code> in B2, and fill down.</p>' + HOUSE + '<p>At t = 5 the house is worth <strong>$357,358.84</strong>. Notice that each yearly gain is larger than the last: $14,000, then $14,700, then $15,435.</p>' },
     { q: 'Does each statement make sense? Explain. (a) "Our car is losing value exponentially, so it will be worth nothing in 10 years." (b) "A rumor that doubles every day will keep doubling for a month at a school of 2,000 students."',
-      sol: '<p>(a) <strong>It does not make sense.</strong> Exponential decay removes a percentage of what is left, so the value keeps shrinking but never reaches zero in the model.</p><p>(b) <strong>It does not make sense.</strong> 2<sup>11</sup> = 2,048, so a rumor that starts with one person would reach everyone in about 11 days. Growth must slow as the rumor runs out of new listeners. The school size is the carrying capacity, and the growth is logistic.</p>' }
+      sol: '<p>(a) <strong>It does not make sense.</strong> Exponential decay removes a percentage of what is left, so the value keeps shrinking but never reaches zero in the model.</p><p>(b) <strong>It does not make sense.</strong> With Q = 1 × 2<sup>t</sup> (t in days), 2<sup>11</sup> = 2,048, so a rumor that starts with one person would reach everyone in about 11 days. Growth must slow as the rumor runs out of new listeners. The school size is the carrying capacity, and the growth is logistic.</p>' }
   ]);
 })();
 </script>
