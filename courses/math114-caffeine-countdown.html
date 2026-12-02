@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caffeine Countdown | MATH 114 | Prof. Volk's Office</title>
+  <meta name="description" content="MATH 114 Growth and Decay Lab, activity 3: track the caffeine in your own day with half-life decay.">
+  <link rel="canonical" href="https://andrewhvolk.github.io/courses/math114-caffeine-countdown.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Volk's Office">
+  <meta property="og:title" content="Caffeine Countdown">
+  <meta property="og:description" content="Track the caffeine in your own day with a half-life model.">
+  <meta property="og:url" content="https://andrewhvolk.github.io/courses/math114-caffeine-countdown.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+<a class="skip-to-main" href="#main-content">Skip to main content</a>
+<nav class="course-bar" aria-label="Site">
+  <div class="course-bar__inner">
+    <a class="course-bar__back" href="/courses/math114.html#module-14"><span aria-hidden="true">&larr;</span> MATH 114</a>
+    <a class="course-bar__home" href="/">Andrew H. Volk</a>
+    <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme"></button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero__inner">
+    <p class="page-hero__eyebrow">MATH 114 · Growth and Decay Lab · Activity 3 of 3</p>
+    <h1>Caffeine Countdown</h1>
+    <p class="page-hero__lede">Your body removes caffeine exponentially. In healthy adults its half-life averages about 5 hours, although it varies a great deal from person to person. Each drink decays on its own curve, and the caffeine in your system at any moment is the sum of those curves.</p>
+    <div class="page-actions">
+      <a href="#tracker" class="button">Open the tracker</a>
+      <a href="math114-module14-activities.html" class="button button-secondary">Lab overview</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="site-main">
+  <div class="gd-wrap">
+    <section class="gd-card" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p style="margin:0 0 0.5rem"><strong>Pairs, about 15 minutes.</strong> A phone or laptop for each pair, and a calculator.</p>
+      <ol class="gd-steps">
+        <li>Enter what you drank yesterday, or on a typical day, and when you drank it.</li>
+        <li>Set your usual bedtime.</li>
+        <li>Before you read the result, write down a prediction: how much caffeine is left at bedtime?</li>
+      </ol>
+      <div class="gd-math">For each drink: Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>, where Q<sub>0</sub> is the caffeine in the drink (mg), t is the number of hours since you drank it, and T<sub>half</sub> = 5 hours.</div>
+      <p class="gd-note" style="margin:0.5rem 0 0">Answer the four core questions at the bottom of the page. The <strong>Going further</strong> questions are optional, for groups that finish early.</p>
+    </section>
+
+    <div id="tracker" class="gd-card gd-sim" aria-labelledby="caf-sim-title">
+      <h2 id="caf-sim-title">Caffeine tracker</h2>
+      <div class="gd-drinks" id="caf-drinks"></div>
+      <div class="gd-controls">
+        <button type="button" class="button button-secondary" id="caf-add">Add a drink</button>
+        <div class="gd-field">
+          <label for="caf-bed">Bedtime</label>
+          <input type="time" id="caf-bed" value="23:00">
+        </div>
+        <div class="gd-field">
+          <label for="caf-half">Half-life: <output id="caf-half-out" for="caf-half">5</output> hours</label>
+          <input type="range" id="caf-half" min="3" max="7" step="0.5" value="5">
+        </div>
+      </div>
+      <p class="gd-status" id="caf-status" aria-live="polite"></p>
+      <div class="gd-chart" id="caf-chart"></div>
+      <div class="gd-key">
+        <span style="--k:var(--primary-main)">caffeine in your body</span>
+        <span class="is-dash" style="--k:var(--warning-main)">bedtime</span>
+        <span class="is-dash" style="--k:var(--text-muted)">25 mg</span>
+      </div>
+      <p class="gd-note" style="margin:0.6rem 0 0">Caffeine amounts are typical values, so check the label on your own drink and type the milligrams if they differ. Times before 5:00 a.m. count as after midnight. The model assumes each drink is absorbed at once, although caffeine actually enters the blood over roughly the first hour.</p>
+    </div>
+
+    <div class="gd-card" aria-labelledby="caf-q-title">
+      <h2 id="caf-q-title">Think it through</h2>
+      <div id="caf-q"></div>
+      <details class="gd-more">
+        <summary>Going further (optional, for groups that finish early)</summary>
+        <div id="caf-more"></div>
+      </details>
+    </div>
+  </div>
+
+  <nav class="course-sequence-nav" aria-label="Growth and Decay Lab activities">
+    <a href="math114-candy-carbon-dating.html" class="button button-secondary course-sequence-nav__link">&larr; Candy Carbon Dating</a>
+    <a href="math114-module14-activities.html" class="button button-secondary course-sequence-nav__link">Lab overview</a>
+    <a href="math114-module14-activities.html#practice" class="button course-sequence-nav__link">Next: Practice set &rarr;</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="current-year">2026</span> Andrew H. Volk. Course materials, tools, and academic resources.</p>
+    <nav aria-label="Footer">
+      <a href="/">Courses</a>
+      <a href="/CV.html">About and CV</a>
+      <a href="/club/">Math Club</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.youtube.com/learnabundantly">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/math114-growth-lab.js?v=20261202"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.GrowthLab, $ = L.$, num = L.num, parseNum = L.parseNum, niceTicks = L.niceTicks,
+      drawChart = L.drawChart, renderQuestions = L.renderQuestions;
+
+  // ---------- Activity 3: caffeine tracker ----------
+  var DRINKS = [
+    { key: 'coffee', label: 'Brewed coffee, 8 oz', mg: 95 },
+    { key: 'espresso', label: 'Espresso, 1 shot', mg: 64 },
+    { key: 'tea', label: 'Black tea, 8 oz', mg: 47 },
+    { key: 'cola', label: 'Cola, 12 oz can', mg: 34 },
+    { key: 'energy8', label: 'Energy drink, 8.4 oz', mg: 80 },
+    { key: 'energy16', label: 'Energy drink, 16 oz', mg: 160 },
+    { key: 'other', label: 'Something else (type the mg)', mg: 100 }
+  ];
+  var MAX_DRINKS = 6, drinkId = 0, START = 5, END = 29;
+  function hoursOf(v) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(v || '');
+    if (!m) return NaN;
+    var h = parseInt(m[1], 10) + parseInt(m[2], 10) / 60;
+    return h < START ? h + 24 : h;
+  }
+  function clock(h) {
+    var mins = Math.round(h * 60) % (24 * 60), hh = Math.floor(mins / 60), mm = mins % 60;
+    var ap = hh < 12 ? 'a.m.' : 'p.m.', h12 = hh % 12 === 0 ? 12 : hh % 12;
+    return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
+  }
+  function addDrink(key, time) {
+    var box = $('caf-drinks');
+    if (box.children.length >= MAX_DRINKS) return;
+    var id = ++drinkId, preset = DRINKS.filter(function (d) { return d.key === key; })[0] || DRINKS[0];
+    var row = document.createElement('div');
+    row.className = 'gd-drink';
+    row.innerHTML =
+      '<div class="gd-field"><label for="caf-type-' + id + '">Drink</label><select id="caf-type-' + id + '">' +
+      DRINKS.map(function (d) { return '<option value="' + d.key + '"' + (d.key === preset.key ? ' selected' : '') + '>' + d.label + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="gd-field"><label for="caf-mg-' + id + '">Caffeine (mg)</label><input type="number" id="caf-mg-' + id + '" min="0" max="1000" step="1" value="' + preset.mg + '"></div>' +
+      '<div class="gd-field"><label for="caf-time-' + id + '">Time</label><input type="time" id="caf-time-' + id + '" value="' + time + '"></div>' +
+      '<button type="button" class="button button-secondary" aria-label="Remove this drink">Remove</button>';
+    var sel = row.querySelector('select'), mg = row.querySelector('input[type="number"]');
+    sel.addEventListener('change', function () {
+      var d = DRINKS.filter(function (x) { return x.key === sel.value; })[0];
+      if (d.key !== 'other') mg.value = d.mg; else mg.focus();
+      cafUpdate();
+    });
+    row.querySelector('button').addEventListener('click', function () { row.remove(); cafUpdate(); });
+    row.addEventListener('input', cafUpdate);
+    box.appendChild(row);
+    cafUpdate();
+  }
+  function cafDoses() {
+    var out = [];
+    Array.prototype.forEach.call($('caf-drinks').children, function (row) {
+      var mg = parseFloat(row.querySelector('input[type="number"]').value), t = hoursOf(row.querySelector('input[type="time"]').value);
+      if (isFinite(mg) && mg > 0 && isFinite(t)) out.push({ mg: Math.min(mg, 1000), t: t });
+    });
+    return out;
+  }
+  function cafUpdate() {
+    var H = parseFloat($('caf-half').value), doses = cafDoses(), bed = hoursOf($('caf-bed').value);
+    $('caf-half-out').textContent = H;
+    $('caf-add').disabled = $('caf-drinks').children.length >= MAX_DRINKS;
+    var amount = function (t) {
+      var s = 0;
+      doses.forEach(function (d) { if (t >= d.t) s += d.mg * Math.pow(0.5, (t - d.t) / H); });
+      return s;
+    };
+    var msg;
+    if (!doses.length) {
+      msg = 'Add a drink and a time to see your caffeine curve.';
+    } else {
+      var peak = 0, peakT = doses[0].t, last = 0;
+      doses.forEach(function (d) { var a = amount(d.t); if (a > peak) { peak = a; peakT = d.t; } last = Math.max(last, d.t); });
+      msg = '';
+      if (isFinite(bed)) {
+        var atBed = amount(bed);
+        msg += 'At bedtime (' + clock(bed) + ') about <strong>' + num(atBed, 1) + ' mg</strong> of caffeine is still in your body, roughly as much as <strong>' + num(atBed / 34, 1) + ' cans of cola</strong>. ';
+      }
+      msg += 'Your peak is about ' + num(peak) + ' mg at ' + clock(peakT);
+      var below = NaN;
+      for (var t = last; t <= last + 48; t += 1 / 60) { if (amount(t) < 25) { below = t; break; } }
+      msg += isFinite(below) ? ', and you drop below 25 mg at about ' + clock(below) + (below >= 24 ? ' the next morning.' : '') : '';
+      if (!/\.$/.test(msg)) msg += '.';
+    }
+    $('caf-status').innerHTML = msg;
+    // Sample every 5 minutes, plus the exact moment of each drink, so each jump is vertical.
+    var times = [], pts = [], maxA = 0;
+    for (var k5 = 0; k5 <= (END - START) * 12; k5++) times.push(START + k5 / 12);
+    doses.forEach(function (d) { if (d.t >= START && d.t <= END) times.push(d.t); });
+    times.sort(function (a, b) { return a - b; });
+    times.forEach(function (t2) {
+      var isDose = doses.some(function (d) { return d.t === t2; });
+      if (isDose) pts.push([t2, amount(t2 - 1e-9)]);
+      var a2 = amount(t2);
+      pts.push([t2, a2]);
+      maxA = Math.max(maxA, a2);
+    });
+    var labels = { 6: '6 a.m.', 9: '9 a.m.', 12: 'noon', 15: '3 p.m.', 18: '6 p.m.', 21: '9 p.m.', 24: 'midnight', 27: '3 a.m.' };
+    var xTicks = Object.keys(labels).map(function (k) { return { v: +k, label: labels[k] }; });
+    var opts = {
+      title: 'Caffeine in the body from 5 a.m. to 5 a.m. the next morning, with a half-life of ' + H + ' hours.',
+      W: 900, H: 360, xMin: START, xMax: END, xTicks: xTicks, xLabel: 'time of day', yLabel: 'caffeine (mg)',
+      yTicks: niceTicks(Math.max(maxA * 1.1, 50), 5), yFmt: function (v) { return num(v); },
+      hlines: [{ y: 25, color: 'var(--text-muted)', label: '' }],
+      vlines: isFinite(bed) ? [{ x: bed, color: 'var(--warning-main)', label: 'bedtime' }] : [],
+      lines: [{ pts: pts, color: 'var(--primary-main)' }],
+      dots: [{ pts: doses.map(function (d) { return [d.t, amount(d.t)]; }), color: 'var(--primary-main)' }]
+    };
+    drawChart($('caf-chart'), opts);
+  }
+  $('caf-add').addEventListener('click', function () { addDrink('cola', '12:00'); });
+  $('caf-bed').addEventListener('input', cafUpdate);
+  $('caf-half').addEventListener('input', cafUpdate);
+  addDrink('energy16', '14:00');
+
+  L.onResize(cafUpdate);
+
+  var FQ = [
+    { q: 'A 16 oz energy drink (160 mg) at 2:00 p.m. How much of its caffeine is left at 11:00 p.m.? Use a 5-hour half-life and round to one decimal place. The tracker starts with this drink, so you can check your answer there.', a: 45.9, tol: 0.15, ph: 'mg', hint: 'Find t, the hours from 2:00 p.m. to 11:00 p.m., then use Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>.',
+      sol: '<p>Here Q<sub>0</sub> = 160 mg, t = 9 hours, and T<sub>half</sub> = 5 hours, so t/T<sub>half</sub> = 9 ÷ 5 = 1.8. Then Q = 160 × (1/2)<sup>1.8</sup> ≈ 160 × 0.2872 ≈ <strong>45.9 mg</strong>.</p>' },
+    { q: 'Add an 8 oz coffee (95 mg) at 8:00 a.m. to the energy drink. What is the total caffeine at 11:00 p.m.? Use Add a drink in the tracker to check your answer.', a: 57.8, tol: 0.25, ph: 'mg',
+      sol: '<p>For the coffee, t = 15 hours, so t/T<sub>half</sub> = 3: Q = 95 × (1/2)<sup>15/5</sup> = 95 ÷ 8 ≈ 11.9 mg. Add the energy drink: 11.9 + 45.9 ≈ <strong>57.8 mg</strong>, about as much as 1.7 cans of cola still in your body at bedtime.</p>' },
+    { q: 'By what percent does the caffeine in your body fall each hour? Round to one decimal place.', a: 12.9, tol: 0.15, pct: true, ph: 'percent', hint: 'Write the model as Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with t in hours, so 1 + r = (1/2)<sup>1/5</sup>. The answer is the percent rate, not the factor.',
+      sol: '<p>Rewrite Q = Q<sub>0</sub> × (1/2)<sup>t/5</sup> in the form Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>: 1 + r = (1/2)<sup>1/5</sup> ≈ 0.8706, so r ≈ −0.1294. Caffeine falls about <strong>12.9%</strong> per hour. Check with the Rule of 70: T<sub>half</sub> ≈ 70 ÷ 12.9 ≈ 5.4 hours, close to the true 5 hours because 12.9% is below 15%.</p>' },
+    { q: 'Caffeine falls about 12.9% each hour. By what percent does it fall over a full day of 24 hours? Round to one decimal place.', a: 96.4, tol: 0.15, pct: true, ph: 'percent', hint: 'Raise the hourly factor 1 + r to the 24th power, then compare it with 1. Do not multiply 12.9% by 24.',
+      sol: '<p>The hourly factor is 1 + r ≈ 0.8706, so over 24 hours the factor is 0.8706<sup>24</sup> ≈ 0.0359, the same as (1/2)<sup>24/5</sup>. About 3.6% of the caffeine remains, so it falls by about <strong>96.4%</strong>. Multiplying 12.9% by 24 gives about 310%, which is impossible: percent changes compound, so you multiply factors rather than add rates. The same method turns a monthly rate into a yearly one, as in <a href="math114-module14-activities.html#practice">practice problems 4 and 5</a>.</p>' },
+    { q: 'A friend says caffeine wears off at a steady 20 mg per hour, so a 200 mg drink is gone after 10 hours. According to the exponential model, how much is left after 10 hours?', a: 50, tol: 0.05, ph: 'mg',
+      sol: '<p>Q = 200 × (1/2)<sup>10/5</sup> = 200 × (1/2)<sup>2</sup> = <strong>50 mg</strong>. The friend is using a linear model, Q = 200 − 20t, with the same amount removed each hour. The body removes the same <em>percent</em> each hour instead, so the amount removed shrinks as the caffeine runs low, and the model never reaches exactly zero.</p>' },
+    { q: 'To find how much caffeine from one drink is left at bedtime, which two pieces of information are enough?',
+      choices: ['your body weight and the half-life of caffeine',
+                'the caffeine in the drink and your body weight',
+                'the caffeine in the drink and the half-life of caffeine',
+                'the half-life of caffeine and its hourly decay rate'], correct: 2, hint: 'Look at which quantities appear in Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>.',
+      sol: '<p><strong>C.</strong> The model Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> needs the starting amount Q<sub>0</sub>, the caffeine in the drink, and the half-life T<sub>half</sub>, along with the time t, which you read from the clock. Body weight does not appear in the model. The half-life and the hourly decay rate carry the same information, so together they still leave Q<sub>0</sub> unknown.</p>' },
+    { q: 'Every model simplifies. Name two ways the caffeine model might differ from what really happens in your body.',
+      sol: '<p>Reasonable answers include the following. The model assumes caffeine enters the blood the instant you drink it, but absorption takes roughly the first hour. The half-life is not 5 hours for everyone: it varies with genetics, pregnancy, smoking, and some medications. The caffeine in a drink varies by brand and by brewing, so the starting amounts are estimates. A model can still be useful for comparisons even when it is not exact.</p>' }
+  ];
+  renderQuestions('caf-q', [FQ[0], FQ[4], FQ[5], FQ[6]]);
+  renderQuestions('caf-more', [FQ[1], FQ[2], FQ[3]], 5);
+})();
+</script>
+</body>
+</html>
