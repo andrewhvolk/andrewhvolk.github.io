@@ -112,13 +112,14 @@
       <summary>Formula reference</summary>
       <div class="gr-ref__body">
         <dl>
-          <dt>Linear</dt><dd>y = y₀ + m·t (adds the same amount)</dd>
-          <dt>Exponential</dt><dd>A = P·(1 + r)<sup>t</sup> (multiplies by the same factor)</dd>
-          <dt>Doubling</dt><dd>A = P·2<sup>t/T</sup>, T = doubling time</dd>
-          <dt>Half-life</dt><dd>A = P·(½)<sup>t/H</sup>, H = half-life</dd>
-          <dt>Percent decay</dt><dd>A = P·(1 − r)<sup>t</sup></dd>
-          <dt>Rule of 70</dt><dd>T ≈ 70 ÷ (percent rate), reliable below about 15%</dd>
-          <dt>Exact doubling</dt><dd>T = ln 2 ÷ ln(1 + r)</dd>
+          <dt>Linear</dt><dd>Q = Q<sub>0</sub> + m × t (adds the same amount)</dd>
+          <dt>Exponential</dt><dd>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> (multiplies by the same factor)</dd>
+          <dt>Doubling</dt><dd>Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup>, T<sub>double</sub> = doubling time</dd>
+          <dt>Half-life</dt><dd>Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>, T<sub>half</sub> = half-life</dd>
+          <dt>Percent decay</dt><dd>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with r &lt; 0: a 15% loss is r = −0.15</dd>
+          <dt>Rule of 70</dt><dd>T<sub>double</sub> ≈ 70 ÷ P, with P the percent rate; reliable below about 15%</dd>
+          <dt>Exact doubling</dt><dd>T<sub>double</sub> = log 2 ÷ log(1 + r)</dd>
+          <dt>Solve for time</dt><dd>t = log(Q/Q<sub>0</sub>) ÷ log(1 + r)</dd>
           <dt>Logistic</dt><dd>S-shaped; levels off at the carrying capacity K</dd>
           <dt>Simple interest</dt><dd>A = P·(1 + APR·Y) (linear: the same interest each year)</dd>
           <dt>Compound interest</dt><dd>A = P·(1 + APR/n)<sup>nY</sup>, with n compounding periods per year</dd>
@@ -238,7 +239,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   var BANK = [
     { id: 'define', topic: 'models', title: 'Defining growth types', kind: 'self', make: function () { return {
       prompt: 'Explain the basic difference between how a quantity changes in linear growth and in exponential growth.',
-      solution: '<ul><li><strong>Linear growth</strong> adds a <strong>constant amount</strong> each period, so the rate of change is constant. Example: saving exactly $50 each month.</li><li><strong>Exponential growth</strong> multiplies by a <strong>constant factor</strong> (a constant percentage) each period, so the amount added grows as the quantity grows. Example: a population growing 5% each year.</li></ul>' }; } },
+      solution: '<ul><li><strong>Linear growth</strong> adds a <strong>constant amount</strong> each period, so the rate of change is constant: Q = Q<sub>0</sub> + m × t. Example: saving exactly $50 each month.</li><li><strong>Exponential growth</strong> multiplies by a <strong>constant factor</strong> (a constant percentage) each period, so the amount added grows as the quantity grows: Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>. Example: a population growing 5% each year.</li></ul>' }; } },
 
     { id: 'identify', topic: 'models', title: 'Identifying the growth type', kind: 'check', make: function (pick) {
       var pool = [
@@ -272,27 +273,27 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var n0 = pick([20, 30, 40, 60, 80], 50), per = pick([2, 3, 4, 8], 6), k = pick([3, 4, 5], 4), t = per * k, ans = n0 * Math.pow(2, k);
       return { prompt: 'A mold culture starts with ' + n0 + ' spores and doubles every ' + per + ' hours. How many spores are there after ' + t + ' hours?',
         parts: [{ type: 'n', label: 'Spores', answer: ans, dp: 0, traps: [[n0 * 2 * k, 'That adds the same amount each period. Doubling multiplies by 2 each period.'], [n0 * Math.pow(2, t), 'Count doubling periods, not hours: divide the time by the doubling time first.']] }],
-        solution: '<ol><li>Doubling periods: ' + t + ' ÷ ' + per + ' = ' + k + '.</li><li>Spores = ' + n0 + ' × 2' + sup(k) + ' = ' + n0 + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' spores</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + n0 + ' spores and T<sub>double</sub> = ' + per + ' hours, so t/T<sub>double</sub> = ' + t + ' ÷ ' + per + ' = ' + k + ' doublings.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(k) + ' = ' + n0 + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' spores</p>' }; } },
 
     { id: 'plant', topic: 'exp', title: 'Counting doublings from day 1', kind: 'check', make: function (pick) {
       var h = pick([1, 3, 4, 5], 2), d = pick([5, 7, 8], 6), k = d - 1, ans = h * Math.pow(2, k);
       return { prompt: 'A plant is ' + h + ' cm tall on day 1 and doubles in height each day. How tall is it on day ' + d + '?',
         parts: [{ type: 'n', label: 'Height', unit: 'cm', answer: ans, dp: 0, traps: [[h * Math.pow(2, d), 'Day 1 is the starting height, so it has no doublings yet. Count the doublings after day 1.']] }],
-        solution: '<ol><li>Day 1 has no doublings yet, so day ' + d + ' has ' + d + ' − 1 = ' + k + ' doublings.</li><li>Height = ' + h + ' × 2' + sup(k) + ' = ' + h + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' cm</p>' }; } },
+        solution: '<ol><li>Day 1 has no doublings yet, so Q<sub>0</sub> = ' + h + ' cm on day 1, and day ' + d + ' comes t = ' + d + ' − 1 = ' + k + ' doublings later.</li><li>Q = Q<sub>0</sub> × 2' + sup('t') + ' = ' + h + ' × 2' + sup(k) + ' = ' + h + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' cm</p>' }; } },
 
     { id: 'money', topic: 'exp', title: 'Percent growth', kind: 'check', make: function (pick) {
       var P = pick([400, 600, 800, 1000, 1200], 500), r = pick([3, 4, 5, 6], 8), t = pick([2, 4, 5], 3), f = 1 + r / 100, ans = P * Math.pow(f, t);
       return { prompt: 'You start with ' + dollars(P) + ' and it grows by ' + r + '% each year. How much do you have after ' + t + ' years?',
         parts: [{ type: 'n', label: 'Amount', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[P * (1 + r / 100 * t), 'That adds the same interest every year (linear growth). Each year multiplies by the growth factor.']] }],
-        solution: '<ol><li>Growth factor: 1 + ' + trim(r / 100, 2) + ' = ' + trim(f, 2) + '.</li><li>Amount = ' + dollars(P) + ' × ' + trim(f, 2) + sup(t) + ' ≈ ' + dollars(P) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + dollars(P) + ' and r = ' + trim(r / 100, 2) + ', so the growth factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(P) + ' × ' + trim(f, 2) + sup(t) + ' ≈ ' + dollars(P) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'fraction', topic: 'exp', title: 'A fractional number of doublings', kind: 'check', make: function (pick) {
       var A = pick([1000, 3000, 5000, 4000], 2000), T = pick([6, 8, 10, 12], 9), t = pick([3, 4, 5, 10, 15], 6);
       if (t % T === 0) t += 1;
       var ans = A * Math.pow(2, t / T);
       return { prompt: dollars(A) + ' doubles every ' + T + ' years. What is it worth after ' + t + ' years?',
-        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use t ÷ T as the exponent.']] }],
-        solution: '<ol><li>Doubling periods: ' + t + ' ÷ ' + T + ' = ' + trim(t / T, 4) + '. The number of periods does not have to be a whole number.</li><li>Value = ' + dollars(A) + ' × 2' + sup(t + '/' + T) + ' ≈ ' + dollars(A) + ' × ' + trim(Math.pow(2, t / T), 4) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
+        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use the time divided by the doubling time as the exponent.']] }],
+        solution: '<ol><li>T<sub>double</sub> = ' + T + ' years, so t/T<sub>double</sub> = ' + t + ' ÷ ' + T + ' = ' + trim(t / T, 4) + '. The number of doublings does not have to be a whole number.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + dollars(A) + ' × 2' + sup(t + '/' + T) + ' ≈ ' + dollars(A) + ' × ' + trim(Math.pow(2, t / T), 4) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'units', topic: 'exp', title: 'Matching units before you divide', kind: 'check', make: function (pick) {
       var n0 = pick([20, 40, 80, 100], 50), per = pick([15, 20, 40], 30), k = pick([4, 5, 7], 6), total = per * (k + 0.5);
@@ -300,13 +301,13 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var when = (hrs ? hrs + ' hour' + (hrs > 1 ? 's' : '') : '') + (hrs && mins ? ' ' : '') + (mins ? mins + ' minutes' : '');
       return { prompt: n0 + ' bacteria double every ' + per + ' minutes. About how many are there after ' + when + '?',
         parts: [{ type: 'n', label: 'Bacteria', answer: Math.round(ans), dp: 0, tol: 1, hint: 'nearest whole number', traps: [[n0 * Math.pow(2, (hrs * 100 + mins) / per), 'Convert the whole time to minutes first; ' + hrs + ' hours is ' + hrs * 60 + ' minutes.']] }],
-        solution: '<ol><li>Match the units: ' + when + ' = ' + total + ' minutes.</li><li>Doubling periods: ' + total + ' ÷ ' + per + ' = ' + trim(total / per, 2) + '.</li><li>Count = ' + n0 + ' × 2' + sup(trim(total / per, 2)) + ' ≈ ' + n0 + ' × ' + trim(Math.pow(2, total / per), 2) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' bacteria</p>' }; } },
+        solution: '<ol><li>Match the units: ' + when + ' = ' + total + ' minutes.</li><li>Doublings: t/T<sub>double</sub> = ' + total + ' ÷ ' + per + ' = ' + trim(total / per, 2) + '.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(trim(total / per, 2)) + ' ≈ ' + n0 + ' × ' + trim(Math.pow(2, total / per), 2) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' bacteria</p>' }; } },
 
     { id: 'rule70', topic: 'doubling', title: 'Using the Rule of 70', kind: 'check', make: function (pick) {
       var r = pick([2, 4, 7, 10, 3.5], 5), ans = 70 / r;
       return { prompt: 'An investment grows at an average of ' + r + '% per year. Use the Rule of 70 to estimate its doubling time.',
         parts: [{ type: 'n', label: 'Doubling time', unit: 'years', answer: round(ans, 1), dp: 1, hint: 'one decimal place', traps: [[r / 70, 'Divide 70 by the percent rate, not the rate by 70.'], [70 / (r / 100), 'Use the percent itself (' + r + '), not the decimal.']] }],
-        solution: '<p class="gr-formula">doubling time ≈ 70 ÷ (percent growth rate) = 70 ÷ ' + r + '</p><p class="gr-final">about ' + trim(ans, 1) + ' years</p>' }; } },
+        solution: '<p class="gr-formula">T<sub>double</sub> ≈ 70 ÷ P = 70 ÷ ' + r + '</p><p>P is the growth rate written as a percent, not a decimal.</p><p class="gr-final">about ' + trim(ans, 1) + ' years</p>' }; } },
 
     { id: 'factor', topic: 'doubling', title: 'Rule of 70 and the growth factor', kind: 'check', make: function (pick) {
       var r = pick([1, 5, 7, 20, 25], 2), t = pick([10, 15, 30, 40], 20), T = 70 / r, g = Math.pow(2, t / T), valid = r < 15 ? 0 : 1;
@@ -316,17 +317,17 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           { type: 'n', label: 'Growth factor', answer: round(g, 2), dp: 2, tol: 0.015, hint: 'two decimal places' },
           { type: 'c', label: 'Reliable?', choices: ['Yes', 'No'], answer: valid }
         ],
-        solution: '<ol><li>Doubling time: 70 ÷ ' + r + ' ≈ ' + trim(T, 1) + ' years.</li><li>Growth factor over ' + t + ' years: 2' + sup(t + '/' + trim(T, 2)) + ' ≈ ' + trim(g, 2) + '.</li><li>' + (valid === 0 ? 'Reliable, because ' + r + '% is below about 15%.' : 'Not reliable, because ' + r + '% is above about 15%. The exact doubling time is ln 2 ÷ ln ' + trim(1 + r / 100, 2) + ' ≈ ' + trim(Math.log(2) / Math.log(1 + r / 100), 2) + ' years.') + '</li></ol>' }; } },
+        solution: '<ol><li>T<sub>double</sub> ≈ 70 ÷ ' + r + ' ≈ ' + trim(T, 1) + ' years.</li><li>Growth factor over t = ' + t + ' years: 2' + sup('t/T<sub>double</sub>') + ' = 2' + sup(t + '/' + trim(T, 2)) + ' ≈ ' + trim(g, 2) + '.</li><li>' + (valid === 0 ? 'Reliable, because ' + r + '% is below about 15%.' : 'Not reliable, because ' + r + '% is above about 15%. The exact doubling time is T<sub>double</sub> = log 2 ÷ log(' + trim(1 + r / 100, 2) + ') ≈ ' + trim(Math.log(2) / Math.log(1 + r / 100), 2) + ' years.') + '</li></ol>' }; } },
 
     { id: 'precise', topic: 'doubling', title: 'Estimate or exact formula?', kind: 'self', make: function () { return {
       prompt: 'When is the quick Rule of 70 estimate good enough, and when do you need the exact doubling-time formula with logarithms?',
-      solution: '<ul><li><strong>Rule of 70:</strong> good for quick mental estimates at common growth rates, below about 15%. It is an approximation.</li><li><strong>Exact formula, T = ln 2 ÷ ln(1 + r):</strong> needed for accurate work, and for high growth rates, where the Rule of 70 underestimates the doubling time. At 25% a year the rule gives 2.8 years, but the exact time is about 3.1 years.</li></ul>' }; } },
+      solution: '<ul><li><strong>Rule of 70:</strong> good for quick mental estimates at common growth rates, below about 15%. It is an approximation.</li><li><strong>Exact formula, T<sub>double</sub> = log 2 ÷ log(1 + r):</strong> needed for accurate work, and for high growth rates, where the Rule of 70 underestimates the doubling time. At 25% a year the rule gives 2.8 years, but the exact time is about 3.1 years.</li></ul>' }; } },
 
     { id: 'halflife', topic: 'decay', title: 'Half-life with a fractional number of periods', kind: 'check', make: function (pick) {
       var m = pick([8, 20, 50, 100], 10), H = pick([10, 20, 40, 8], 30), k = pick([0.5, 2.5, 3.5], 1.5), t = H * k, ans = m * Math.pow(0.5, k);
       return { prompt: m + ' g of an isotope has a half-life of ' + H + ' years. How much remains after ' + t + ' years?',
         parts: [{ type: 'n', label: 'Remaining', unit: 'g', answer: round(ans, 2), dp: 2, hint: 'two decimal places', traps: [[m * Math.pow(0.5, Math.floor(k)), 'The number of half-lives can be a fraction. Use ' + k + ' as the exponent.']] }],
-        solution: '<ol><li>Number of half-lives: ' + t + ' ÷ ' + H + ' = ' + k + '.</li><li>Amount = ' + m + ' × (½)' + sup(k) + ' ≈ ' + m + ' × ' + trim(Math.pow(0.5, k), 4) + '.</li></ol><p class="gr-final">about ' + trim(ans, 2) + ' g</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + m + ' g and T<sub>half</sub> = ' + H + ' years, so t/T<sub>half</sub> = ' + t + ' ÷ ' + H + ' = ' + k + ' half-lives.</li><li>Q = Q<sub>0</sub> × (1/2)' + sup('t/T<sub>half</sub>') + ' = ' + m + ' × (1/2)' + sup(k) + ' ≈ ' + m + ' × ' + trim(Math.pow(0.5, k), 4) + '.</li></ol><p class="gr-final">about ' + trim(ans, 2) + ' g</p>' }; } },
 
     { id: 'car', topic: 'decay', title: 'Percent decay', kind: 'check', make: function (pick) {
       var V = pick([15000, 18000, 24000, 30000], 20000), r = pick([10, 15, 25], 20), t = pick([3, 4], 2), f = 1 - r / 100, ans = V * Math.pow(f, t);
@@ -335,7 +336,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           { type: 'c', label: 'Type of decay', choices: ['Linear', 'Exponential'], answer: 1 },
           { type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[V * (1 - r / 100 * t), 'That subtracts the same dollar amount each year (linear). Each year multiplies by the decay factor.']] }
         ],
-        solution: '<ol><li>The car loses the same <em>percent</em> each year, a relative change, so the decay is exponential.</li><li>Decay factor: 1 − ' + trim(r / 100, 2) + ' = ' + trim(f, 2) + '.</li><li>Value = ' + dollars(V) + ' × ' + trim(f, 2) + sup(t) + ' = ' + dollars(V) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">exponential; ' + money(ans) + '</p>' }; } },
+        solution: '<ol><li>The car loses the same <em>percent</em> each year, a relative change, so the decay is exponential.</li><li>r = −' + trim(r / 100, 2) + ', so the decay factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(V) + ' × ' + trim(f, 2) + sup(t) + ' = ' + dollars(V) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">exponential; ' + money(ans) + '</p>' }; } },
 
     { id: 'natural', topic: 'rates', title: 'Natural growth rate', kind: 'check', make: function (pick) {
       var b = pick([18, 22, 28, 31], 25), d = pick([6, 8, 9, 12], 10), ans = (b - d) / 10;
