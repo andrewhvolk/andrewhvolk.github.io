@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Growth Models Review | MATH 114 | Prof. Volk's Office</title>
-  <meta name="description" content="MATH 114 self-check review of linear, exponential and logistic growth: doubling time, the Rule of 70, half-life, percent decay and rates, with answer checking and fresh numbers.">
+  <meta name="description" content="MATH 114 self-check review of linear, exponential and logistic growth and compound interest: doubling time, the Rule of 70, half-life, percent decay, rates, APY, present value and investment returns, with answer checking and fresh numbers.">
   <link rel="canonical" href="https://andrewhvolk.github.io/courses/knowledgegrowth.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Prof. Volk's Office">
   <meta property="og:title" content="MATH 114 Growth Models Review">
-  <meta property="og:description" content="Check your answers on linear, exponential and logistic growth, doubling time, the Rule of 70 and half-life.">
+  <meta property="og:description" content="Check your answers on linear, exponential and logistic growth, doubling time, half-life and compound interest.">
   <meta property="og:url" content="https://andrewhvolk.github.io/courses/knowledgegrowth.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,6 +38,7 @@
     .gr-ref dd { margin: 0; font-family: var(--type-meta-family); }
     .gr-ref figure { margin: 0; }
     .gr-ref figcaption { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .gr-topic-note { margin: 0 0 0.85rem; color: var(--text-muted); line-height: 1.55; }
     .gr-topic { margin: 1.75rem 0 0.6rem; font-size: 1.15rem; color: var(--text-main); border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem; }
     .gr-item { border: 1px solid var(--border-subtle); border-left: 4px solid var(--border-subtle); border-radius: 0.6rem; background: var(--bg-surface); padding: 0.9rem 1.1rem; margin: 0 0 0.85rem; }
     .gr-item[data-status="correct"] { border-left-color: var(--emerald-main); }
@@ -94,11 +95,12 @@
 
 <header class="page-hero">
   <div class="page-hero__inner">
-    <p class="page-hero__eyebrow">MATH 114 · Modules 11 and 14 review</p>
+    <p class="page-hero__eyebrow">MATH 114 · Modules 5, 11 and 14 review</p>
     <h1>Growth Models Review</h1>
-    <p class="page-hero__lede">Eighteen self-check questions on linear, exponential and logistic growth. Enter an answer and check it, or work the problem on paper and compare with the solution. Choose New numbers for a fresh set of the same problems.</p>
+    <p class="page-hero__lede">Twenty-five self-check questions on linear, exponential and logistic growth, and on compound interest, which is exponential growth applied to money. Enter an answer and check it, or work the problem on paper and compare with the solution. Choose New numbers for a fresh set of the same problems.</p>
     <div class="page-actions">
       <a href="#review" class="button">Start the review</a>
+      <a href="#topic-interest" class="button button-secondary">Compound interest</a>
       <a href="math114-module11.html" class="button button-secondary">Module 11 notes</a>
     </div>
   </div>
@@ -110,14 +112,20 @@
       <summary>Formula reference</summary>
       <div class="gr-ref__body">
         <dl>
-          <dt>Linear</dt><dd>y = y₀ + m·t (adds the same amount)</dd>
-          <dt>Exponential</dt><dd>A = P·(1 + r)<sup>t</sup> (multiplies by the same factor)</dd>
-          <dt>Doubling</dt><dd>A = P·2<sup>t/T</sup>, T = doubling time</dd>
-          <dt>Half-life</dt><dd>A = P·(½)<sup>t/H</sup>, H = half-life</dd>
-          <dt>Percent decay</dt><dd>A = P·(1 − r)<sup>t</sup></dd>
-          <dt>Rule of 70</dt><dd>T ≈ 70 ÷ (percent rate), reliable below about 15%</dd>
-          <dt>Exact doubling</dt><dd>T = ln 2 ÷ ln(1 + r)</dd>
+          <dt>Linear</dt><dd>Q = Q<sub>0</sub> + m × t (adds the same amount)</dd>
+          <dt>Exponential</dt><dd>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> (multiplies by the same factor)</dd>
+          <dt>Doubling</dt><dd>Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup>, T<sub>double</sub> = doubling time</dd>
+          <dt>Half-life</dt><dd>Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>, T<sub>half</sub> = half-life</dd>
+          <dt>Percent decay</dt><dd>Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with r &lt; 0: a 15% loss is r = −0.15</dd>
+          <dt>Rule of 70</dt><dd>T<sub>double</sub> ≈ 70 ÷ P, with P the percent rate; reliable below about 15%</dd>
+          <dt>Exact doubling</dt><dd>T<sub>double</sub> = log 2 ÷ log(1 + r)</dd>
+          <dt>Solve for time</dt><dd>t = log(Q/Q<sub>0</sub>) ÷ log(1 + r)</dd>
           <dt>Logistic</dt><dd>S-shaped; levels off at the carrying capacity K</dd>
+          <dt>Simple interest</dt><dd>A = P·(1 + APR·Y) (linear: the same interest each year)</dd>
+          <dt>Compound interest</dt><dd>A = P·(1 + APR/n)<sup>nY</sup>, with n compounding periods per year</dd>
+          <dt>Continuous</dt><dd>A = P·e<sup>APR·Y</sup></dd>
+          <dt>APY</dt><dd>(1 + APR/n)<sup>n</sup> − 1</dd>
+          <dt>Annual return</dt><dd>(A/P)<sup>1/Y</sup> − 1</dd>
         </dl>
         <figure>
           <svg class="gr-svg" viewBox="0 0 240 170" role="img" aria-labelledby="ref-fig-title">
@@ -141,7 +149,7 @@
 
     <div class="gr-toolbar" role="region" aria-label="Review progress and tools">
       <div class="gr-progress">
-        <div class="gr-progress__label" id="progress-label" aria-live="polite"><strong>0 of 18</strong> correct</div>
+        <div class="gr-progress__label" id="progress-label" aria-live="polite"><strong>0 of 25</strong> correct</div>
         <div class="gr-bar" aria-hidden="true"><span class="is-correct" id="bar-correct" style="width:0"></span><span class="is-shown" id="bar-shown" style="width:0"></span></div>
       </div>
       <div class="gr-actions">
@@ -223,14 +231,15 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     ['exp', 'Exponential growth calculations'],
     ['doubling', 'Doubling time and the Rule of 70'],
     ['decay', 'Half-life and decay'],
-    ['rates', 'Rates and estimation']
+    ['rates', 'Rates and estimation'],
+    ['interest', 'Compound interest (Module 5)', 'Compound interest is exponential growth applied to money. A = P × (1 + APR/n)<sup>nY</sup> is the model Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with Q<sub>0</sub> = P, a rate of r = APR/n per period, and t = nY periods.']
   ];
   var KIND3 = ['Linear', 'Exponential', 'Logistic'];
 
   var BANK = [
     { id: 'define', topic: 'models', title: 'Defining growth types', kind: 'self', make: function () { return {
       prompt: 'Explain the basic difference between how a quantity changes in linear growth and in exponential growth.',
-      solution: '<ul><li><strong>Linear growth</strong> adds a <strong>constant amount</strong> each period, so the rate of change is constant. Example: saving exactly $50 each month.</li><li><strong>Exponential growth</strong> multiplies by a <strong>constant factor</strong> (a constant percentage) each period, so the amount added grows as the quantity grows. Example: a population growing 5% each year.</li></ul>' }; } },
+      solution: '<ul><li><strong>Linear growth</strong> adds a <strong>constant amount</strong> each period, so the rate of change is constant: Q = Q<sub>0</sub> + m × t. Example: saving exactly $50 each month.</li><li><strong>Exponential growth</strong> multiplies by a <strong>constant factor</strong> (a constant percentage) each period, so the amount added grows as the quantity grows: Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>. Example: a population growing 5% each year.</li></ul>' }; } },
 
     { id: 'identify', topic: 'models', title: 'Identifying the growth type', kind: 'check', make: function (pick) {
       var pool = [
@@ -264,27 +273,27 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var n0 = pick([20, 30, 40, 60, 80], 50), per = pick([2, 3, 4, 8], 6), k = pick([3, 4, 5], 4), t = per * k, ans = n0 * Math.pow(2, k);
       return { prompt: 'A mold culture starts with ' + n0 + ' spores and doubles every ' + per + ' hours. How many spores are there after ' + t + ' hours?',
         parts: [{ type: 'n', label: 'Spores', answer: ans, dp: 0, traps: [[n0 * 2 * k, 'That adds the same amount each period. Doubling multiplies by 2 each period.'], [n0 * Math.pow(2, t), 'Count doubling periods, not hours: divide the time by the doubling time first.']] }],
-        solution: '<ol><li>Doubling periods: ' + t + ' ÷ ' + per + ' = ' + k + '.</li><li>Spores = ' + n0 + ' × 2' + sup(k) + ' = ' + n0 + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' spores</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + n0 + ' spores and T<sub>double</sub> = ' + per + ' hours, so t/T<sub>double</sub> = ' + t + ' ÷ ' + per + ' = ' + k + ' doublings.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(k) + ' = ' + n0 + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' spores</p>' }; } },
 
     { id: 'plant', topic: 'exp', title: 'Counting doublings from day 1', kind: 'check', make: function (pick) {
       var h = pick([1, 3, 4, 5], 2), d = pick([5, 7, 8], 6), k = d - 1, ans = h * Math.pow(2, k);
       return { prompt: 'A plant is ' + h + ' cm tall on day 1 and doubles in height each day. How tall is it on day ' + d + '?',
         parts: [{ type: 'n', label: 'Height', unit: 'cm', answer: ans, dp: 0, traps: [[h * Math.pow(2, d), 'Day 1 is the starting height, so it has no doublings yet. Count the doublings after day 1.']] }],
-        solution: '<ol><li>Day 1 has no doublings yet, so day ' + d + ' has ' + d + ' − 1 = ' + k + ' doublings.</li><li>Height = ' + h + ' × 2' + sup(k) + ' = ' + h + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' cm</p>' }; } },
+        solution: '<ol><li>Day 1 has no doublings yet, so Q<sub>0</sub> = ' + h + ' cm on day 1, and day ' + d + ' comes t = ' + d + ' − 1 = ' + k + ' doublings later.</li><li>Q = Q<sub>0</sub> × 2' + sup('t') + ' = ' + h + ' × 2' + sup(k) + ' = ' + h + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' cm</p>' }; } },
 
     { id: 'money', topic: 'exp', title: 'Percent growth', kind: 'check', make: function (pick) {
       var P = pick([400, 600, 800, 1000, 1200], 500), r = pick([3, 4, 5, 6], 8), t = pick([2, 4, 5], 3), f = 1 + r / 100, ans = P * Math.pow(f, t);
       return { prompt: 'You start with ' + dollars(P) + ' and it grows by ' + r + '% each year. How much do you have after ' + t + ' years?',
         parts: [{ type: 'n', label: 'Amount', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[P * (1 + r / 100 * t), 'That adds the same interest every year (linear growth). Each year multiplies by the growth factor.']] }],
-        solution: '<ol><li>Growth factor: 1 + ' + trim(r / 100, 2) + ' = ' + trim(f, 2) + '.</li><li>Amount = ' + dollars(P) + ' × ' + trim(f, 2) + sup(t) + ' ≈ ' + dollars(P) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + dollars(P) + ' and r = ' + trim(r / 100, 2) + ', so the growth factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(P) + ' × ' + trim(f, 2) + sup(t) + ' ≈ ' + dollars(P) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'fraction', topic: 'exp', title: 'A fractional number of doublings', kind: 'check', make: function (pick) {
       var A = pick([1000, 3000, 5000, 4000], 2000), T = pick([6, 8, 10, 12], 9), t = pick([3, 4, 5, 10, 15], 6);
       if (t % T === 0) t += 1;
       var ans = A * Math.pow(2, t / T);
       return { prompt: dollars(A) + ' doubles every ' + T + ' years. What is it worth after ' + t + ' years?',
-        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use t ÷ T as the exponent.']] }],
-        solution: '<ol><li>Doubling periods: ' + t + ' ÷ ' + T + ' = ' + trim(t / T, 4) + '. The number of periods does not have to be a whole number.</li><li>Value = ' + dollars(A) + ' × 2' + sup(t + '/' + T) + ' ≈ ' + dollars(A) + ' × ' + trim(Math.pow(2, t / T), 4) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
+        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use the time divided by the doubling time as the exponent.']] }],
+        solution: '<ol><li>T<sub>double</sub> = ' + T + ' years, so t/T<sub>double</sub> = ' + t + ' ÷ ' + T + ' = ' + trim(t / T, 4) + '. The number of doublings does not have to be a whole number.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + dollars(A) + ' × 2' + sup(t + '/' + T) + ' ≈ ' + dollars(A) + ' × ' + trim(Math.pow(2, t / T), 4) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'units', topic: 'exp', title: 'Matching units before you divide', kind: 'check', make: function (pick) {
       var n0 = pick([20, 40, 80, 100], 50), per = pick([15, 20, 40], 30), k = pick([4, 5, 7], 6), total = per * (k + 0.5);
@@ -292,13 +301,13 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var when = (hrs ? hrs + ' hour' + (hrs > 1 ? 's' : '') : '') + (hrs && mins ? ' ' : '') + (mins ? mins + ' minutes' : '');
       return { prompt: n0 + ' bacteria double every ' + per + ' minutes. About how many are there after ' + when + '?',
         parts: [{ type: 'n', label: 'Bacteria', answer: Math.round(ans), dp: 0, tol: 1, hint: 'nearest whole number', traps: [[n0 * Math.pow(2, (hrs * 100 + mins) / per), 'Convert the whole time to minutes first; ' + hrs + ' hours is ' + hrs * 60 + ' minutes.']] }],
-        solution: '<ol><li>Match the units: ' + when + ' = ' + total + ' minutes.</li><li>Doubling periods: ' + total + ' ÷ ' + per + ' = ' + trim(total / per, 2) + '.</li><li>Count = ' + n0 + ' × 2' + sup(trim(total / per, 2)) + ' ≈ ' + n0 + ' × ' + trim(Math.pow(2, total / per), 2) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' bacteria</p>' }; } },
+        solution: '<ol><li>Match the units: ' + when + ' = ' + total + ' minutes.</li><li>Doublings: t/T<sub>double</sub> = ' + total + ' ÷ ' + per + ' = ' + trim(total / per, 2) + '.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(trim(total / per, 2)) + ' ≈ ' + n0 + ' × ' + trim(Math.pow(2, total / per), 2) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' bacteria</p>' }; } },
 
     { id: 'rule70', topic: 'doubling', title: 'Using the Rule of 70', kind: 'check', make: function (pick) {
       var r = pick([2, 4, 7, 10, 3.5], 5), ans = 70 / r;
       return { prompt: 'An investment grows at an average of ' + r + '% per year. Use the Rule of 70 to estimate its doubling time.',
         parts: [{ type: 'n', label: 'Doubling time', unit: 'years', answer: round(ans, 1), dp: 1, hint: 'one decimal place', traps: [[r / 70, 'Divide 70 by the percent rate, not the rate by 70.'], [70 / (r / 100), 'Use the percent itself (' + r + '), not the decimal.']] }],
-        solution: '<p class="gr-formula">doubling time ≈ 70 ÷ (percent growth rate) = 70 ÷ ' + r + '</p><p class="gr-final">about ' + trim(ans, 1) + ' years</p>' }; } },
+        solution: '<p class="gr-formula">T<sub>double</sub> ≈ 70 ÷ P = 70 ÷ ' + r + '</p><p>P is the growth rate written as a percent, not a decimal.</p><p class="gr-final">about ' + trim(ans, 1) + ' years</p>' }; } },
 
     { id: 'factor', topic: 'doubling', title: 'Rule of 70 and the growth factor', kind: 'check', make: function (pick) {
       var r = pick([1, 5, 7, 20, 25], 2), t = pick([10, 15, 30, 40], 20), T = 70 / r, g = Math.pow(2, t / T), valid = r < 15 ? 0 : 1;
@@ -308,17 +317,17 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           { type: 'n', label: 'Growth factor', answer: round(g, 2), dp: 2, tol: 0.015, hint: 'two decimal places' },
           { type: 'c', label: 'Reliable?', choices: ['Yes', 'No'], answer: valid }
         ],
-        solution: '<ol><li>Doubling time: 70 ÷ ' + r + ' ≈ ' + trim(T, 1) + ' years.</li><li>Growth factor over ' + t + ' years: 2' + sup(t + '/' + trim(T, 2)) + ' ≈ ' + trim(g, 2) + '.</li><li>' + (valid === 0 ? 'Reliable, because ' + r + '% is below about 15%.' : 'Not reliable, because ' + r + '% is above about 15%. The exact doubling time is ln 2 ÷ ln ' + trim(1 + r / 100, 2) + ' ≈ ' + trim(Math.log(2) / Math.log(1 + r / 100), 2) + ' years.') + '</li></ol>' }; } },
+        solution: '<ol><li>T<sub>double</sub> ≈ 70 ÷ ' + r + ' ≈ ' + trim(T, 1) + ' years.</li><li>Growth factor over t = ' + t + ' years: 2' + sup('t/T<sub>double</sub>') + ' = 2' + sup(t + '/' + trim(T, 2)) + ' ≈ ' + trim(g, 2) + '.</li><li>' + (valid === 0 ? 'Reliable, because ' + r + '% is below about 15%.' : 'Not reliable, because ' + r + '% is above about 15%. The exact doubling time is T<sub>double</sub> = log 2 ÷ log(' + trim(1 + r / 100, 2) + ') ≈ ' + trim(Math.log(2) / Math.log(1 + r / 100), 2) + ' years.') + '</li></ol>' }; } },
 
     { id: 'precise', topic: 'doubling', title: 'Estimate or exact formula?', kind: 'self', make: function () { return {
       prompt: 'When is the quick Rule of 70 estimate good enough, and when do you need the exact doubling-time formula with logarithms?',
-      solution: '<ul><li><strong>Rule of 70:</strong> good for quick mental estimates at common growth rates, below about 15%. It is an approximation.</li><li><strong>Exact formula, T = ln 2 ÷ ln(1 + r):</strong> needed for accurate work, and for high growth rates, where the Rule of 70 underestimates the doubling time. At 25% a year the rule gives 2.8 years, but the exact time is about 3.1 years.</li></ul>' }; } },
+      solution: '<ul><li><strong>Rule of 70:</strong> good for quick mental estimates at common growth rates, below about 15%. It is an approximation.</li><li><strong>Exact formula, T<sub>double</sub> = log 2 ÷ log(1 + r):</strong> needed for accurate work, and for high growth rates, where the Rule of 70 underestimates the doubling time. At 25% a year the rule gives 2.8 years, but the exact time is about 3.1 years.</li></ul>' }; } },
 
     { id: 'halflife', topic: 'decay', title: 'Half-life with a fractional number of periods', kind: 'check', make: function (pick) {
       var m = pick([8, 20, 50, 100], 10), H = pick([10, 20, 40, 8], 30), k = pick([0.5, 2.5, 3.5], 1.5), t = H * k, ans = m * Math.pow(0.5, k);
       return { prompt: m + ' g of an isotope has a half-life of ' + H + ' years. How much remains after ' + t + ' years?',
         parts: [{ type: 'n', label: 'Remaining', unit: 'g', answer: round(ans, 2), dp: 2, hint: 'two decimal places', traps: [[m * Math.pow(0.5, Math.floor(k)), 'The number of half-lives can be a fraction. Use ' + k + ' as the exponent.']] }],
-        solution: '<ol><li>Number of half-lives: ' + t + ' ÷ ' + H + ' = ' + k + '.</li><li>Amount = ' + m + ' × (½)' + sup(k) + ' ≈ ' + m + ' × ' + trim(Math.pow(0.5, k), 4) + '.</li></ol><p class="gr-final">about ' + trim(ans, 2) + ' g</p>' }; } },
+        solution: '<ol><li>Q<sub>0</sub> = ' + m + ' g and T<sub>half</sub> = ' + H + ' years, so t/T<sub>half</sub> = ' + t + ' ÷ ' + H + ' = ' + k + ' half-lives.</li><li>Q = Q<sub>0</sub> × (1/2)' + sup('t/T<sub>half</sub>') + ' = ' + m + ' × (1/2)' + sup(k) + ' ≈ ' + m + ' × ' + trim(Math.pow(0.5, k), 4) + '.</li></ol><p class="gr-final">about ' + trim(ans, 2) + ' g</p>' }; } },
 
     { id: 'car', topic: 'decay', title: 'Percent decay', kind: 'check', make: function (pick) {
       var V = pick([15000, 18000, 24000, 30000], 20000), r = pick([10, 15, 25], 20), t = pick([3, 4], 2), f = 1 - r / 100, ans = V * Math.pow(f, t);
@@ -327,7 +336,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           { type: 'c', label: 'Type of decay', choices: ['Linear', 'Exponential'], answer: 1 },
           { type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[V * (1 - r / 100 * t), 'That subtracts the same dollar amount each year (linear). Each year multiplies by the decay factor.']] }
         ],
-        solution: '<ol><li>The car loses the same <em>percent</em> each year, a relative change, so the decay is exponential.</li><li>Decay factor: 1 − ' + trim(r / 100, 2) + ' = ' + trim(f, 2) + '.</li><li>Value = ' + dollars(V) + ' × ' + trim(f, 2) + sup(t) + ' = ' + dollars(V) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">exponential; ' + money(ans) + '</p>' }; } },
+        solution: '<ol><li>The car loses the same <em>percent</em> each year, a relative change, so the decay is exponential.</li><li>r = −' + trim(r / 100, 2) + ', so the decay factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(V) + ' × ' + trim(f, 2) + sup(t) + ' = ' + dollars(V) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">exponential; ' + money(ans) + '</p>' }; } },
 
     { id: 'natural', topic: 'rates', title: 'Natural growth rate', kind: 'check', make: function (pick) {
       var b = pick([18, 22, 28, 31], 25), d = pick([6, 8, 9, 12], 10), ans = (b - d) / 10;
@@ -347,7 +356,72 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var start = Math.max(0, Math.min(n - 2, ranges.length - 3)), opts = ranges.slice(start, start + 3);
       return { prompt: 'Without a calculator: where does 10' + sup(e) + ' fall?',
         parts: [{ type: 'c', label: '10' + sup(e) + ' is', choices: opts, answer: (n - 1) - start }],
-        solution: '<ol><li>' + e + ' is between ' + n + ' and ' + (n + 1) + '.</li><li>So 10' + sup(e) + ' is between 10' + sup(n) + ' = ' + fmt(Math.pow(10, n), 0) + ' and 10' + sup(n + 1) + ' = ' + fmt(Math.pow(10, n + 1), 0) + '.</li></ol>' }; } }
+        solution: '<ol><li>' + e + ' is between ' + n + ' and ' + (n + 1) + '.</li><li>So 10' + sup(e) + ' is between 10' + sup(n) + ' = ' + fmt(Math.pow(10, n), 0) + ' and 10' + sup(n + 1) + ' = ' + fmt(Math.pow(10, n + 1), 0) + '.</li></ol>' }; } },
+
+    { id: 'simple', topic: 'interest', title: 'Simple or compound interest?', kind: 'check', make: function (pick) {
+      var c = pick([[2000, 4, 3], [1500, 5, 4], [2500, 6, 6], [4000, 8, 10]], [1000, 10, 5]), P = c[0], r = c[1], Y = c[2];
+      var simple = P * (1 + r / 100 * Y), comp = P * Math.pow(1 + r / 100, Y);
+      return { prompt: 'You invest ' + dollars(P) + ' for ' + Y + ' years at an APR of ' + r + '%. Find the balance with simple interest and with interest compounded once a year. Which balance grows linearly?',
+        parts: [
+          { type: 'n', label: 'Simple interest balance', prefix: '$', answer: round(simple, 2), dp: 2, tol: 0.5, traps: [[comp, 'That is the compound interest balance. Simple interest pays ' + r + '% of the original ' + dollars(P) + ' every year.'], [P * r / 100 * Y, 'That is the interest alone. Add it to the principal to get the balance.']] },
+          { type: 'n', label: 'Compound interest balance', prefix: '$', answer: round(comp, 2), dp: 2, tol: 0.5, hint: 'nearest cent', traps: [[simple, 'That is the simple interest balance. Compounding multiplies by 1 + APR each year.']] },
+          { type: 'c', label: 'Grows linearly', choices: ['Simple interest', 'Compound interest'], answer: 0 }
+        ],
+        solution: '<ol><li>Simple interest: ' + dollars(P) + ' × ' + trim(r / 100, 3) + ' × ' + Y + ' = ' + money(P * r / 100 * Y) + ' in interest, so the balance is ' + money(simple) + '. The same ' + money(P * r / 100) + ' is added every year, so the balance grows <strong>linearly</strong>.</li><li>Compound interest: A = P × (1 + APR)' + sup('Y') + ' = ' + dollars(P) + ' × ' + trim(1 + r / 100, 3) + sup(Y) + ' ≈ ' + money(comp) + '. Each year multiplies by ' + trim(1 + r / 100, 3) + ', so the balance grows <strong>exponentially</strong>: this is Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' with Q<sub>0</sub> = ' + dollars(P) + ' and r = ' + trim(r / 100, 3) + '.</li><li>Compounding earns ' + money(comp - simple) + ' more, because each year\'s interest also earns interest.</li></ol><p class="gr-final">simple ' + money(simple) + '; compound ' + money(comp) + '; simple interest grows linearly</p>' }; } },
+
+    { id: 'monthly', topic: 'interest', title: 'Compounding more often', kind: 'check', make: function (pick) {
+      var c = pick([[8000, 4, 10], [10000, 4.5, 8], [3500, 6, 15], [6000, 5, 12]], [5000, 3, 5]), P = c[0], r = c[1], Y = c[2];
+      var i = r / 100 / 12, m = P * Math.pow(1 + i, 12 * Y), a = P * Math.pow(1 + r / 100, Y);
+      return { prompt: 'You deposit ' + dollars(P) + ' in an account with an APR of ' + r + '%. Find the balance after ' + Y + ' years if interest is compounded monthly, and if it is compounded once a year.',
+        parts: [
+          { type: 'n', label: 'Compounded monthly', prefix: '$', answer: round(m, 2), dp: 2, tol: 0.5, hint: 'nearest cent', traps: [[P * Math.pow(1 + r / 100, 12 * Y), 'Divide the APR by 12 to get the monthly rate before you raise it to a power.'], [P * Math.pow(1 + i, Y), 'The exponent is the number of compounding periods: n × Y = 12 × ' + Y + ' = ' + 12 * Y + '.'], [a, 'That is the balance with yearly compounding.']] },
+          { type: 'n', label: 'Compounded once a year', prefix: '$', answer: round(a, 2), dp: 2, tol: 0.5, hint: 'nearest cent' }
+        ],
+        solution: '<ol><li>Monthly: the rate per month is APR ÷ 12 = ' + trim(r / 100, 4) + ' ÷ 12 ≈ ' + trim(i, 6) + ', and there are n × Y = ' + 12 * Y + ' months. A = ' + dollars(P) + ' × (1 + ' + trim(r / 100, 4) + '/12)' + sup(12 * Y) + ' ≈ ' + money(m) + '.</li><li>Once a year: A = ' + dollars(P) + ' × ' + trim(1 + r / 100, 4) + sup(Y) + ' ≈ ' + money(a) + '.</li><li>Monthly compounding earns ' + money(m - a) + ' more at the same APR. In the model Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ', the rate per period is r = APR/n and the number of periods is t = nY.</li></ol><p class="gr-final">monthly ' + money(m) + '; yearly ' + money(a) + '</p>' }; } },
+
+    { id: 'apy', topic: 'interest', title: 'APR and APY', kind: 'check', make: function (pick) {
+      var c = pick([[6, 12, 'monthly'], [5, 365, 'daily'], [12, 12, 'monthly'], [9, 4, 'quarterly']], [8, 4, 'quarterly']), r = c[0], n = c[1];
+      var apy = (Math.pow(1 + r / 100 / n, n) - 1) * 100, cont = (Math.exp(r / 100) - 1) * 100;
+      return { prompt: 'A bank offers an APR of ' + r + '% compounded ' + c[2] + '. What is the APY? What would the APY be with continuous compounding at the same APR?',
+        parts: [
+          { type: 'n', label: 'APY', unit: '%', answer: round(apy, 2), dp: 2, tol: 0.006, hint: 'two decimal places', traps: [[r, 'That is the APR. The APY includes the effect of compounding, so it is higher whenever interest compounds more than once a year.']] },
+          { type: 'n', label: 'APY with continuous compounding', unit: '%', answer: round(cont, 2), dp: 2, tol: 0.006, hint: 'two decimal places', traps: [[r, 'Continuous compounding gives the largest APY for a given APR. Use e^APR − 1.']] }
+        ],
+        solution: '<ol><li>APY = (1 + APR/n)' + sup('n') + ' − 1 = (1 + ' + trim(r / 100, 3) + '/' + n + ')' + sup(n) + ' − 1 ≈ ' + trim(apy / 100, 5) + ', or ' + trim(apy, 2) + '%.</li><li>Continuous: APY = e' + sup('APR') + ' − 1 = e' + sup(trim(r / 100, 3)) + ' − 1 ≈ ' + trim(cont / 100, 5) + ', or ' + trim(cont, 2) + '%.</li><li>The APY is the actual yearly growth rate: the r in Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' with t in years. Compare accounts by their APY.</li></ol><p class="gr-final">APY ≈ ' + trim(apy, 2) + '%; continuous ≈ ' + trim(cont, 2) + '%</p>' }; } },
+
+    { id: 'present', topic: 'interest', title: 'Present value: working backward', kind: 'check', make: function (pick) {
+      var c = pick([[20000, 3, 5], [15000, 5, 8], [25000, 6, 18], [50000, 2.5, 20]], [10000, 4, 10]), A = c[0], r = c[1], Y = c[2];
+      var f = Math.pow(1 + r / 100 / 12, 12 * Y), P = A / f;
+      return { prompt: 'How much must you deposit today, at an APR of ' + r + '% compounded monthly, to have ' + dollars(A) + ' in ' + Y + ' years?',
+        parts: [{ type: 'n', label: 'Deposit today', prefix: '$', answer: round(P, 2), dp: 2, tol: 1, hint: 'nearest cent', traps: [[A * f, 'That grows ' + dollars(A) + ' forward in time. You need the amount that grows into ' + dollars(A) + ', so divide by the growth factor.'], [A / Math.pow(1 + r / 100, Y), 'That compounds once a year. Use the monthly rate APR/12 and 12 × ' + Y + ' periods.']] }],
+        solution: '<ol><li>Solve A = P × (1 + APR/n)' + sup('nY') + ' for P: P = A ÷ (1 + APR/n)' + sup('nY') + '.</li><li>Growth factor: (1 + ' + trim(r / 100, 4) + '/12)' + sup(12 * Y) + ' ≈ ' + trim(f, 5) + '.</li><li>P = ' + dollars(A) + ' ÷ ' + trim(f, 5) + ' ≈ ' + money(P) + '.</li></ol><p>Working backward from a future value runs the exponential model in reverse: the same factor that grows P into A shrinks A back to P.</p><p class="gr-final">about ' + money(P) + '</p>' }; } },
+
+    { id: 'returns', topic: 'interest', title: 'Total and annual return', kind: 'check', make: function (pick) {
+      var c = pick([[5000, 7200, 5], [2000, 3100, 6], [10000, 16500, 8], [4000, 5800, 3]], [3000, 8400, 4]), P = c[0], A = c[1], Y = c[2];
+      var total = (A - P) / P * 100, annual = (Math.pow(A / P, 1 / Y) - 1) * 100;
+      return { prompt: 'An investment of ' + dollars(P) + ' grows to ' + dollars(A) + ' in ' + Y + ' years. What are the total return and the annual return?',
+        parts: [
+          { type: 'n', label: 'Total return', unit: '%', answer: round(total, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[A / P * 100, 'That is the ending value as a percent of the start. Subtract the starting amount first: (A − P) ÷ P.']] },
+          { type: 'n', label: 'Annual return', unit: '%', answer: round(annual, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[total / Y, 'Dividing the total return by the number of years ignores compounding. Use (A ÷ P)^(1/Y) − 1.']] }
+        ],
+        solution: '<ol><li>Total return = (A − P) ÷ P × 100% = (' + dollars(A) + ' − ' + dollars(P) + ') ÷ ' + dollars(P) + ' × 100% = ' + trim(total, 1) + '%.</li><li>Annual return = (A ÷ P)' + sup('1/Y') + ' − 1 = (' + trim(A / P, 4) + ')' + sup('1/' + Y) + ' − 1 ≈ ' + trim(annual / 100, 4) + ', or ' + trim(annual, 1) + '%.</li><li>The annual return is the yearly rate r in Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' that turns ' + dollars(P) + ' into ' + dollars(A) + ' in ' + Y + ' years. It is the same skill as finding r from two data points in Module 14.</li></ol><p class="gr-final">total ' + trim(total, 1) + '%; annual about ' + trim(annual, 1) + '%</p>' }; } },
+
+    { id: 'goal', topic: 'interest', title: 'How long to reach a goal?', kind: 'check', make: function (pick) {
+      var c = pick([[1500, 4500, 5], [8000, 12000, 4], [3000, 6000, 7], [500, 2000, 9]], [2000, 5000, 6]), P = c[0], A = c[1], r = c[2];
+      var Y = Math.log(A / P) / Math.log(1 + r / 100), simpleY = (A / P - 1) / (r / 100);
+      var doubling = A === 2 * P ? ' The Rule of 70 estimate for doubling, 70 ÷ ' + r + ' = ' + trim(70 / r, 1) + ' years, agrees closely.' : '';
+      return { prompt: 'You invest ' + dollars(P) + ' at an APR of ' + r + '% compounded once a year. How many years until the balance reaches ' + dollars(A) + '?',
+        parts: [{ type: 'n', label: 'Time', unit: 'years', answer: round(Y, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[simpleY, 'That assumes simple interest, adding the same amount each year. Compound growth gets there sooner.']] }],
+        solution: '<ol><li>Set ' + dollars(P) + ' × ' + trim(1 + r / 100, 3) + sup('Y') + ' = ' + dollars(A) + ', so ' + trim(1 + r / 100, 3) + sup('Y') + ' = ' + trim(A / P, 4) + '.</li><li>Take logs: Y = log(' + trim(A / P, 4) + ') ÷ log(' + trim(1 + r / 100, 3) + ') ≈ ' + trim(Y, 2) + ' years.' + doubling + '</li><li>This is the formula sheet\'s Years = log(1 + total return) ÷ log(1 + annual return), the same as Module 14\'s t = log(Q/Q<sub>0</sub>) ÷ log(1 + r).</li></ol><p class="gr-final">about ' + trim(Y, 1) + ' years</p>' }; } },
+
+    { id: 'dollar', topic: 'interest', title: 'Inflation and the value of a dollar', kind: 'check', make: function (pick) {
+      var c = pick([[2, 5], [3, 15], [4, 20], [5.5, 25]], [3.5, 10]), pct = c[0], t = c[1], r = -pct / 100, v = 1000 * Math.pow(1 + r, t);
+      return { prompt: 'Suppose inflation causes the value of a dollar to decrease at a rate of ' + pct + '% per year. To model the value with Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ', what is r? What will ' + dollars(1000) + ' of today\'s money be worth after ' + t + ' years?',
+        parts: [
+          { type: 'n', label: 'r', answer: round(r, 4), dp: 3, tol: 0.0004, traps: [[-r, 'The value is decreasing, so r is negative.'], [-pct, 'Write the rate as a decimal: ' + pct + '% is ' + trim(pct / 100, 4) + '.'], [1 + r, 'That is the decay factor 1 + r, not r.']] },
+          { type: 'n', label: 'Value', prefix: '$', answer: round(v, 2), dp: 2, tol: 0.5, hint: 'nearest cent' }
+        ],
+        solution: '<ol><li>A decrease means r is negative: r = −' + trim(pct / 100, 4) + ', so the decay factor is 1 + r = ' + trim(1 + r, 4) + '.</li><li>Q = ' + dollars(1000) + ' × ' + trim(1 + r, 4) + sup(t) + ' ≈ ' + money(v) + '.</li><li>Inflation is exponential decay of buying power, the same model as a car losing a fixed percent of its value each year.</li></ol><p class="gr-final">r = ' + trim(r, 4) + '; about ' + money(v) + '</p>' }; } }
   ];
 
   var LOGISTIC_SVG = (function () {
@@ -382,6 +456,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var h = document.createElement('h2');
       h.className = 'gr-topic'; h.id = 'topic-' + topic[0]; h.textContent = topic[1];
       root.appendChild(h);
+      if (topic[2]) root.appendChild(el('p', 'gr-topic-note', topic[2]));
       BANK.filter(function (q) { return q.topic === topic[0]; }).forEach(function (q, qi) {
         number += 1;
         var pick = chooser(state.seed, ti * 10 + qi + 1);
@@ -535,9 +610,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       art.hidden = !vis; if (vis) shown += 1;
     });
     root.querySelectorAll('.gr-topic').forEach(function (h) {
-      var n = h.nextElementSibling, any = false;
+      var n = h.nextElementSibling, any = false, note = null;
+      if (n && n.classList.contains('gr-topic-note')) { note = n; n = n.nextElementSibling; }
       while (n && n.classList.contains('gr-item')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
       h.hidden = !any;
+      if (note) note.hidden = !any;
     });
     document.getElementById('empty-note').hidden = shown > 0;
     document.querySelectorAll('.gr-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === state.filter)); });

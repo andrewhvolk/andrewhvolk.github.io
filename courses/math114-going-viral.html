@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Going Viral | MATH 114 | Prof. Volk's Office</title>
+  <meta name="description" content="MATH 114 Growth and Decay Lab, activity 1: spread a video through the class to see exponential growth, doubling, and why growth levels off.">
+  <link rel="canonical" href="https://andrewhvolk.github.io/courses/math114-going-viral.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Volk's Office">
+  <meta property="og:title" content="Going Viral">
+  <meta property="og:description" content="Spread a video through the class and watch exponential growth run out of people.">
+  <meta property="og:url" content="https://andrewhvolk.github.io/courses/math114-going-viral.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+<a class="skip-to-main" href="#main-content">Skip to main content</a>
+<nav class="course-bar" aria-label="Site">
+  <div class="course-bar__inner">
+    <a class="course-bar__back" href="/courses/math114.html#module-14"><span aria-hidden="true">&larr;</span> MATH 114</a>
+    <a class="course-bar__home" href="/">Andrew H. Volk</a>
+    <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme"></button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero__inner">
+    <p class="page-hero__eyebrow">MATH 114 · Growth and Decay Lab · Activity 1 of 3</p>
+    <h1>Going Viral</h1>
+    <p class="page-hero__lede">One student has seen a funny video. Every round, each person who has seen it sends it to one classmate picked at random. If that classmate has already seen it, the share is wasted. How fast does the video spread, and what happens when the class runs out of new people?</p>
+    <div class="page-actions">
+      <a href="#simulator" class="button">Open the simulator</a>
+      <a href="math114-module14-activities.html" class="button button-secondary">Lab overview</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="site-main">
+  <div class="gd-wrap">
+    <section class="gd-card" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p style="margin:0 0 0.5rem"><strong>Whole class, about 15 minutes.</strong> A projector or shared screen for the simulator, and a seat number for each student.</p>
+      <ol class="gd-steps">
+        <li>Everyone takes a seat number, from 1 up to the class size. Set the class size below.</li>
+        <li>Press <strong>New outbreak</strong>. The student whose number lights up has seen the video and stands.</li>
+        <li>Press <strong>Next round</strong>. Every number that turns gold has just received the video, and that student stands. Keep going until the whole class is standing.</li>
+      </ol>
+      <div class="gd-math">Pure doubling from one viewer: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> = 1 × 2<sup>t</sup>, where t is the round number and T<sub>double</sub> = 1 round.</div>
+      <p class="gd-note" style="margin:0.5rem 0 0">Answer the four core questions at the bottom of the page. The <strong>Going further</strong> questions are optional, for groups that finish early.</p>
+    </section>
+
+    <div id="simulator" class="gd-card gd-sim" aria-labelledby="viral-sim-title">
+      <h2 id="viral-sim-title">The simulator</h2>
+      <div class="gd-controls">
+        <div class="gd-field">
+          <label for="v-size">Class size</label>
+          <input type="number" id="v-size" min="5" max="80" step="1" value="30" inputmode="numeric">
+        </div>
+        <button type="button" class="button button-secondary" id="v-reset">New outbreak</button>
+        <button type="button" class="button" id="v-next">Next round</button>
+        <button type="button" class="button button-secondary" id="v-end">Run to the end</button>
+      </div>
+      <p class="gd-status" id="v-status" aria-live="polite"></p>
+      <div class="gd-seats" id="v-seats" aria-hidden="true"></div>
+      <div class="gd-seat-key">
+        <span style="--k:var(--warning-main);--f:var(--warning-main)">got it this round</span>
+        <span style="--k:var(--primary-main);--f:var(--primary-main)">saw it earlier</span>
+        <span style="--k:var(--border-subtle);--f:transparent">has not seen it</span>
+      </div>
+      <p style="margin:0;font-weight:600;font-size:0.92rem">Shares this round <span class="gd-note" style="font-weight:400">(sender → receiver; struck-through shares were wasted)</span></p>
+      <div class="gd-shares" id="v-shares"></div>
+      <div class="gd-two">
+        <div>
+          <div class="gd-chart" id="v-chart"></div>
+          <div class="gd-key">
+            <span style="--k:var(--primary-main)">our class</span>
+            <span class="is-dash" style="--k:var(--text-muted)">pure doubling, Q = 1 × 2<sup>t</sup></span>
+            <span class="is-dash" style="--k:var(--danger-main)">class size (carrying capacity)</span>
+          </div>
+        </div>
+        <div class="gd-table-wrap">
+          <table class="gd-table" id="v-table">
+            <caption class="gd-note" style="caption-side:bottom;text-align:left;padding-top:0.4rem">The last column is what pure doubling would predict with no wasted shares.</caption>
+            <thead><tr><th scope="col">Round t</th><th scope="col">Seen it, Q</th><th scope="col">New</th><th scope="col">Wasted shares</th><th scope="col">Q = 1 × 2<sup>t</sup></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="gd-card gd-print-only">
+      <h2>Record the class results</h2>
+      <table class="gd-mini">
+        <thead><tr><th>Round t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+        <tbody>
+          <tr><th>Have seen it, Q</th><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>Q = 1 × 2<sup>t</sup></th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gd-card" aria-labelledby="viral-q-title">
+      <h2 id="viral-q-title">Think it through</h2>
+      <div id="viral-q"></div>
+      <details class="gd-more">
+        <summary>Going further (optional, for groups that finish early)</summary>
+        <div id="viral-more"></div>
+      </details>
+    </div>
+  </div>
+
+  <nav class="course-sequence-nav" aria-label="Growth and Decay Lab activities">
+    <a href="math114-module14-activities.html" class="button button-secondary course-sequence-nav__link">&larr; Lab overview</a>
+    <a href="/courses/math114-module14.html" class="button button-secondary course-sequence-nav__link">Module 14 notes</a>
+    <a href="math114-candy-carbon-dating.html" class="button course-sequence-nav__link">Next: Candy Carbon Dating &rarr;</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="current-year">2026</span> Andrew H. Volk. Course materials, tools, and academic resources.</p>
+    <nav aria-label="Footer">
+      <a href="/">Courses</a>
+      <a href="/CV.html">About and CV</a>
+      <a href="/club/">Math Club</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.youtube.com/learnabundantly">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/math114-growth-lab.js?v=20261202"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.GrowthLab, $ = L.$, num = L.num, parseNum = L.parseNum, niceTicks = L.niceTicks,
+      drawChart = L.drawChart, renderQuestions = L.renderQuestions;
+
+  // ---------- Activity 1: Going Viral ----------
+  var V = {};
+  function vCount() { var c = 0; for (var i = 1; i <= V.n; i++) if (V.seen[i]) c++; return c; }
+  function vReset() {
+    var n = Math.round(parseFloat($('v-size').value));
+    if (!isFinite(n) || n < 5) n = 5;
+    if (n > 80) n = 80;
+    $('v-size').value = n;
+    V.n = n; V.seen = [];
+    for (var i = 0; i <= n; i++) V.seen.push(false);
+    V.p0 = 1 + Math.floor(Math.random() * n);
+    V.seen[V.p0] = true; V.round = 0; V.newly = [V.p0]; V.shares = [];
+    V.hist = [{ r: 0, total: 1, add: 1, wasted: 0 }];
+    vRender();
+  }
+  function vStep() {
+    if (vCount() >= V.n) return;
+    var senders = [], got = {}, newly = [], shares = [], wasted = 0;
+    for (var i = 1; i <= V.n; i++) if (V.seen[i]) senders.push(i);
+    senders.forEach(function (s) {
+      var t = 1 + Math.floor(Math.random() * (V.n - 1));
+      if (t >= s) t++;
+      var fresh = !V.seen[t] && !got[t];
+      if (fresh) { got[t] = true; newly.push(t); } else { wasted++; }
+      shares.push({ from: s, to: t, fresh: fresh });
+    });
+    newly.forEach(function (t) { V.seen[t] = true; });
+    V.round++; V.newly = newly; V.shares = shares;
+    V.hist.push({ r: V.round, total: vCount(), add: newly.length, wasted: wasted });
+    vRender();
+  }
+  function vRender() {
+    var total = vCount(), done = total >= V.n, isNew = {};
+    V.newly.forEach(function (t) { isNew[t] = true; });
+    var seats = '';
+    for (var i = 1; i <= V.n; i++) {
+      seats += '<div class="gd-seat' + (isNew[i] ? ' is-new' : V.seen[i] ? ' is-seen' : '') + '">' + i + '</div>';
+    }
+    $('v-seats').innerHTML = seats;
+    var h = V.hist[V.hist.length - 1], msg;
+    if (V.round === 0) {
+      msg = 'Round 0: seat <strong>' + V.p0 + '</strong> has seen the video. Press <strong>Next round</strong> to let it spread.';
+    } else {
+      msg = 'Round ' + V.round + ': <strong>' + total + ' of ' + V.n + '</strong> have seen the video. ' + h.add + ' new this round, ' + h.wasted + ' wasted ' + (h.wasted === 1 ? 'share' : 'shares') + '.';
+      if (done) msg += ' <strong>Everyone has seen it after ' + V.round + ' rounds.</strong> Pure doubling would need only ' + Math.ceil(Math.log2(V.n)) + '.';
+    }
+    $('v-status').innerHTML = msg;
+    $('v-next').disabled = done;
+    $('v-end').disabled = done;
+    $('v-shares').innerHTML = V.shares.length
+      ? V.shares.slice().sort(function (a, b) { return a.from - b.from; }).map(function (s) {
+          return '<span class="gd-share ' + (s.fresh ? 'is-new' : 'is-wasted') + '">' + s.from + ' → ' + s.to + '</span>';
+        }).join('')
+      : '<span class="gd-note">No shares yet.</span>';
+    $('v-table').querySelector('tbody').innerHTML = V.hist.map(function (r) {
+      var d = Math.pow(2, r.r);
+      return '<tr><td>' + r.r + '</td><td><strong>' + r.total + '</strong></td><td>' + r.add + '</td><td>' + (r.r ? r.wasted : '') + '</td><td>' + num(d) + (d > V.n ? ' <span class="gd-note">(more than the class)</span>' : '') + '</td></tr>';
+    }).join('');
+    var xMax = Math.max(8, V.round), yTicks = niceTicks(V.n * 1.25, 5), yTop = yTicks[yTicks.length - 1], dbl = [];
+    for (var r = 0; r <= xMax + 1e-9; r += 0.05) {
+      dbl.push([r, Math.pow(2, r)]);
+      if (Math.pow(2, r) > yTop * 1.2) break;
+    }
+    var xTicks = [];
+    for (var k = 0; k <= xMax; k += (xMax > 14 ? 2 : 1)) xTicks.push({ v: k, label: String(k) });
+    var actual = V.hist.map(function (q) { return [q.r, q.total]; });
+    drawChart($('v-chart'), {
+      title: 'Number of students who have seen the video in each round, compared with pure doubling and the class size of ' + V.n + '.',
+      xMin: 0, xMax: xMax, xTicks: xTicks, xLabel: 'round', yLabel: 'students who have seen it', yTicks: yTicks,
+      hlines: [{ y: V.n, color: 'var(--danger-main)', label: 'class size: ' + V.n }],
+      lines: [{ pts: dbl, color: 'var(--text-muted)', dash: true, w: 2 }, { pts: actual, color: 'var(--primary-main)' }],
+      dots: [{ pts: actual, color: 'var(--primary-main)' }]
+    });
+  }
+  $('v-reset').addEventListener('click', vReset);
+  $('v-next').addEventListener('click', vStep);
+  $('v-end').addEventListener('click', function () { for (var i = 0; i < 300 && vCount() < V.n; i++) vStep(); });
+  $('v-size').addEventListener('change', vReset);
+  vReset();
+
+  L.onResize(vRender);
+
+  var VQ = [
+    { q: 'Look at the first three or four rounds of your class\'s run. By about what number does the count multiply each round, and why?',
+      sol: '<p>By about <strong>2</strong>. While almost nobody has seen the video, nearly every share reaches someone new, so each person who has seen it adds one more person: the count doubles each round. That is exponential growth with r = 1 (100% per round) and T<sub>double</sub> = 1 round: Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> = 1 × 2<sup>t</sup>, where t is the round number.</p><p>Your class may fall a little short of doubling if two people sent it to the same classmate, or to someone who had already seen it.</p>' },
+    { q: 'If the video kept doubling every round with no wasted shares, how many people would have seen it after round 8?', a: 256, tol: 0, ph: 'people',
+      sol: '<p>Q = 1 × 2<sup>8</sup> = <strong>256 people</strong>, far more than the class. Pure exponential growth cannot continue in a room of 30.</p>' },
+    { q: 'Why did the spread slow down in the later rounds? What plays the role of the carrying capacity, and what shape does the graph of your class\'s results have?',
+      sol: '<p>Later shares keep landing on people who have already seen the video, so they are wasted. The limited resource is classmates who have not seen it yet. The <strong>carrying capacity is the class size</strong>, because the count can never pass it. The graph starts out like the doubling curve, bends, and levels off at the class size. That S-shape is <strong>logistic growth</strong>.</p>' },
+    { q: 'Suppose the video does not pass from student to student. Instead, the professor shows it to exactly one new student each round. Starting from 1 student at round 0, how many rounds would it take to reach a class of 30?', a: 29, tol: 0, ph: 'rounds',
+      sol: '<p>The count goes 1, 2, 3, and so on, adding 1 each round, so it is <strong>linear</strong>: Q = Q<sub>0</sub> + 1 × t = 1 + t. It reaches Q = 30 when t = <strong>29 rounds</strong>. Student-to-student sharing usually reaches a class of 30 in 8 to 11 rounds, because exponential growth adds more people each round as the number of senders grows.</p>' },
+    { q: 'Scale it up. A real video has 50 views, and its view count doubles every 3 hours. How many views does it have after 24 hours?', a: 12800, tol: 0, ph: 'views', hint: 'Use Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> with T<sub>double</sub> = 3 hours.',
+      sol: '<p>Here Q<sub>0</sub> = 50 and T<sub>double</sub> = 3 hours, so t/T<sub>double</sub> = 24 ÷ 3 = 8 doublings. Then Q = 50 × 2<sup>24/3</sup> = 50 × 2<sup>8</sup> = 50 × 256 = <strong>12,800 views</strong>. After 48 hours it would be Q = 50 × 2<sup>48/3</sup> = 50 × 2<sup>16</sup> = 3,276,800 views, if nothing slowed it down.</p>' },
+    { q: 'A video\'s view count doubles every 3 hours. How long does it take for the view count to become 16 times as large?', a: 12, tol: 0, ph: 'hours', hint: 'Count the doublings first: 16 = 2<sup>?</sup>',
+      sol: '<p>Growing 16-fold takes 4 doublings, because 2<sup>4</sup> = 16. With T<sub>double</sub> = 3 hours, that is 4 × 3 = <strong>12 hours</strong>. In the same way, quadrupling takes 2 doubling times and growing 8-fold takes 3.</p>' },
+    { q: 'Which statement describes the early rounds of your class\'s run, while the count was still doubling?',
+      choices: ['The absolute growth (new viewers per round) is constant, and the relative growth rate increases.',
+                'The relative growth rate and the absolute growth are both constant.',
+                'The relative growth rate is constant, and the absolute growth (new viewers per round) increases.',
+                'The relative growth rate and the absolute growth both increase.'], correct: 2, hint: 'Compare how the number of new viewers and the percent growth behave from one round to the next.',
+      sol: '<p><strong>C.</strong> The relative growth rate stays at 100% per round, since each round doubles the count, while the absolute growth, the number of new viewers, increases: 1, 2, 4, and so on. A constant relative rate with a growing absolute change is the signature of exponential growth. Linear growth is the reverse: the absolute change is constant, so the relative rate shrinks as the quantity grows.</p>' }
+  ];
+  renderQuestions('viral-q', [VQ[0], VQ[2], VQ[3], VQ[6]]);
+  renderQuestions('viral-more', [VQ[1], VQ[4], VQ[5]], 5);
+})();
+</script>
+</body>
+</html>
