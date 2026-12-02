@@ -70,6 +70,12 @@
     .gd-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     .gd-row input { width: 10rem; padding: 0.35rem 0.55rem; border: 1px solid var(--border-subtle); border-radius: 0.4rem; background: var(--bg-surface); color: var(--text-main); font: inherit; }
     .gd-row .button { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+    .gd-choices-set { border: 0; padding: 0; margin: 0 0 0.5rem; min-width: 0; }
+    .gd-choices-set legend { padding: 0; margin: 0 0 0.45rem; line-height: 1.55; }
+    .gd-choices { display: grid; gap: 0.35rem; }
+    .gd-choices label { display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+    .gd-choices input { margin-top: 0.3rem; accent-color: var(--primary-main); }
+    .gd-card > h3.gd-sub { margin: 0 0 0.8rem; }
     .gd-fb { font-size: 0.92rem; }
     .gd-fb.is-ok { color: var(--emerald-main); }
     .gd-fb.is-no { color: var(--danger-main); }
@@ -125,7 +131,7 @@
         <li><a href="#viral">1. Going Viral</a><small>Exponential growth, doubling, and why growth stops. Whole class, about 15 minutes.</small></li>
         <li><a href="#candy">2. Candy Carbon Dating</a><small>Exponential decay, half-life, and radiocarbon dating. Groups of 3 or 4, about 20 minutes.</small></li>
         <li><a href="#caffeine">3. Caffeine Countdown</a><small>Half-lives that are not whole numbers, using your own day. Pairs, about 15 minutes.</small></li>
-        <li><a href="#practice">4. Mixed practice</a><small>Nine problems in the style of the homework and the final. About 15 minutes.</small></li>
+        <li><a href="#practice">4. Mixed practice</a><small>Seventeen problems matched to the Module 14 homework and quiz and the final. Problems 1 to 6 in class, about 15 minutes; the rest before the quiz.</small></li>
       </ol>
       <p style="margin:0"><strong>What you need:</strong> a calculator (Desmos, Excel, or a phone). For Activity 2, each group needs a cup, a paper plate, and about 50 candies with a letter printed on one side, such as M&amp;Ms or Skittles. Coins work too. Every activity also has a simulator, so the lab works without supplies.</p>
     </section>
@@ -136,7 +142,8 @@
         Rate r per period: &nbsp;Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, with r &gt; 0 for growth and r &lt; 0 for decay<br>
         Doubling time or half-life: &nbsp;Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> &nbsp;·&nbsp; Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup><br>
         Rule of 70: &nbsp;T<sub>double</sub> ≈ 70 ÷ P and T<sub>half</sub> ≈ 70 ÷ P, reliable below about 15%<br>
-        Exact: &nbsp;T<sub>double</sub> = log 2 ÷ log(1 + r) &nbsp;·&nbsp; T<sub>half</sub> = −log 2 ÷ log(1 + r)
+        Exact: &nbsp;T<sub>double</sub> = log 2 ÷ log(1 + r) &nbsp;·&nbsp; T<sub>half</sub> = −log 2 ÷ log(1 + r)<br>
+        Solve for time: &nbsp;t = log(Q/Q<sub>0</sub>) ÷ log(1 + r) &nbsp;·&nbsp; Monthly rate to yearly: &nbsp;yearly factor = (1 + r)<sup>12</sup>
       </div>
       <p class="gd-note" style="margin:0.4rem 0 0">Q is the amount at time t and Q<sub>0</sub> is the starting amount, at t = 0. Write r as a decimal and P as a percent without its sign: a 30% loss each year is r = −0.30 and P = 30, so the yearly factor is 1 + r = 0.70. Put t and T<sub>double</sub> or T<sub>half</sub> in the same units before you divide. The final exam formula sheet abbreviates T<sub>double</sub> as T<sub>dbl</sub>.</p>
     </section>
@@ -331,12 +338,17 @@
     <!-- Practice -->
     <section id="practice" aria-labelledby="practice-title">
       <div class="gd-head">
-        <p class="gd-kicker">Practice · Homework and final exam style</p>
+        <p class="gd-kicker">Practice · Module 14 homework, quiz, and final exam</p>
         <h2 id="practice-title">Mixed practice</h2>
-        <p>Use your formula sheet and a calculator. Check each answer, then open the solution to compare methods. Keep every digit until the last step, and round only the final answer.</p>
+        <p>These problems match the question types on the Module 14 homework and quiz and on the final exam, with new numbers. Use your formula sheet and a calculator. In class, work problems 1 to 6; finish the rest before the quiz. Check each answer, then open the solution to compare methods. Keep every digit until the last step, and round only the final answer.</p>
       </div>
       <div class="gd-card">
-        <div id="practice-q"></div>
+        <h3 class="gd-sub">Exponential models (Chapter 9C)</h3>
+        <div id="practice-exp"></div>
+      </div>
+      <div class="gd-card">
+        <h3 class="gd-sub">Linear models and choosing a model (Chapter 9B)</h3>
+        <div id="practice-lin"></div>
       </div>
     </section>
 
@@ -458,41 +470,62 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   }
 
   // ---------- Questions with checking ----------
-  function renderQuestions(boxId, list) {
+  function renderQuestions(boxId, list, first) {
     var box = $(boxId);
+    first = first || 1;
     list.forEach(function (item, i) {
-      var id = boxId + '-' + (i + 1), div = document.createElement('div'), numeric = typeof item.a === 'number';
-      var lead = '<strong>' + (i + 1) + '.</strong> ' + item.q, html;
+      var id = boxId + '-' + (i + 1), div = document.createElement('div');
+      var numeric = typeof item.a === 'number', choice = Array.isArray(item.choices), graded = numeric || choice;
+      var lead = '<strong>' + (first + i) + '.</strong> ' + item.q, html;
+      var solBtn = '<button type="button" class="button button-secondary" data-act="sol" aria-expanded="false" aria-controls="' + id + '-sol">Show ' + (graded ? 'solution' : 'answer') + '</button>';
+      var fbSpan = '<span class="gd-fb" aria-live="polite"></span>';
       div.className = 'gd-q';
       if (numeric) {
         html = '<p><label for="' + id + '">' + lead + '</label></p>' + (item.extra || '') +
           '<div class="gd-row"><input type="text" id="' + id + '" inputmode="decimal" autocomplete="off" placeholder="' + (item.ph || 'Your answer') + '">' +
-          '<button type="button" class="button" data-act="check">Check</button>' +
-          '<button type="button" class="button button-secondary" data-act="sol" aria-expanded="false" aria-controls="' + id + '-sol">Show solution</button>' +
-          '<span class="gd-fb" aria-live="polite"></span></div>';
+          '<button type="button" class="button" data-act="check">Check</button>' + solBtn + fbSpan + '</div>';
+      } else if (choice) {
+        html = '<fieldset class="gd-choices-set"><legend>' + lead + '</legend>' + (item.extra || '') + '<div class="gd-choices">' +
+          item.choices.map(function (c, k) {
+            return '<label><input type="radio" name="' + id + '" id="' + id + '-' + k + '" value="' + k + '"><span>' + String.fromCharCode(65 + k) + '. ' + c + '</span></label>';
+          }).join('') + '</div></fieldset>' +
+          '<div class="gd-row"><button type="button" class="button" data-act="check">Check</button>' + solBtn + fbSpan + '</div>';
       } else {
-        html = '<p>' + lead + '</p>' + (item.extra || '') +
-          '<div class="gd-row"><button type="button" class="button button-secondary" data-act="sol" aria-expanded="false" aria-controls="' + id + '-sol">Show answer</button></div>';
+        html = '<p>' + lead + '</p>' + (item.extra || '') + '<div class="gd-row">' + solBtn + '</div>';
       }
       div.innerHTML = html + '<div class="gd-sol" id="' + id + '-sol" hidden>' + item.sol + '</div>';
-      var sol = div.querySelector('.gd-sol'), solBtn = div.querySelector('[data-act="sol"]'), word = numeric ? 'solution' : 'answer';
-      solBtn.addEventListener('click', function () {
+      var sol = div.querySelector('.gd-sol'), btn = div.querySelector('[data-act="sol"]'), word = graded ? 'solution' : 'answer';
+      btn.addEventListener('click', function () {
         var open = sol.hidden;
         sol.hidden = !open;
-        solBtn.setAttribute('aria-expanded', String(open));
-        solBtn.textContent = (open ? 'Hide ' : 'Show ') + word;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = (open ? 'Hide ' : 'Show ') + word;
       });
-      if (numeric) {
-        var inp = div.querySelector('input'), fb = div.querySelector('.gd-fb');
-        var check = function () {
-          var v = parseNum(inp.value);
-          if (!isFinite(v)) { fb.textContent = 'Enter a number.'; fb.className = 'gd-fb is-no'; return; }
-          var ok = Math.abs(v - item.a) <= item.tol + 1e-9 || (item.pct && Math.abs(v * 100 - item.a) <= item.tol + 1e-9);
+      if (graded) {
+        var fb = div.querySelector('.gd-fb');
+        var say = function (ok) {
           fb.innerHTML = ok ? '✓ Correct.' : '✗ Not yet. ' + (item.hint || 'Check your work, or show the solution.');
           fb.className = 'gd-fb ' + (ok ? 'is-ok' : 'is-no');
         };
+        var check;
+        if (numeric) {
+          var inp = div.querySelector('input');
+          check = function () {
+            var v = parseNum(inp.value);
+            if (!isFinite(v)) { fb.textContent = 'Enter a number.'; fb.className = 'gd-fb is-no'; return; }
+            var ok = Math.abs(v - item.a) <= item.tol + 1e-9 || (item.pct && Math.abs(v * 100 - item.a) <= item.tol + 1e-9) ||
+              (item.alts || []).some(function (alt) { return Math.abs(v - alt.a) <= alt.tol + 1e-9; });
+            say(ok);
+          };
+          inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        } else {
+          check = function () {
+            var picked = div.querySelector('input[type="radio"]:checked');
+            if (!picked) { fb.textContent = 'Choose an answer.'; fb.className = 'gd-fb is-no'; return; }
+            say(+picked.value === item.correct);
+          };
+        }
         div.querySelector('[data-act="check"]').addEventListener('click', check);
-        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
       }
       box.appendChild(div);
     });
@@ -804,15 +837,21 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol: '<p>The count goes 1, 2, 3, and so on, adding 1 each round, so it is <strong>linear</strong>: Q = Q<sub>0</sub> + 1 × t = 1 + t. It reaches Q = 30 when t = <strong>29 rounds</strong>. Student-to-student sharing usually reaches a class of 30 in 8 to 11 rounds, because exponential growth adds more people each round as the number of senders grows.</p>' },
     { q: 'Scale it up. A real video has 50 views, and its view count doubles every 3 hours. How many views does it have after 24 hours?', a: 12800, tol: 0, ph: 'views', hint: 'Use Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> with T<sub>double</sub> = 3 hours.',
       sol: '<p>Here Q<sub>0</sub> = 50 and T<sub>double</sub> = 3 hours, so t/T<sub>double</sub> = 24 ÷ 3 = 8 doublings. Then Q = 50 × 2<sup>24/3</sup> = 50 × 2<sup>8</sup> = 50 × 256 = <strong>12,800 views</strong>. After 48 hours it would be Q = 50 × 2<sup>48/3</sup> = 50 × 2<sup>16</sup> = 3,276,800 views, if nothing slowed it down.</p>' },
-    { q: 'Another video\'s views grow 25% per hour. Use the Rule of 70 to estimate its doubling time in hours. Should you trust the estimate?', a: 2.8, tol: 0.05, ph: 'hours',
-      sol: '<p>Rule of 70 with P = 25: T<sub>double</sub> ≈ 70 ÷ 25 = <strong>2.8 hours</strong>. The rule is reliable only below about 15%, and 25% is well above that. With r = 0.25, the exact doubling time is T<sub>double</sub> = log 2 ÷ log(1 + 0.25) ≈ 3.1 hours, so here the rule runs low.</p>' }
+    { q: 'A video\'s view count doubles every 3 hours. How long does it take for the view count to become 16 times as large?', a: 12, tol: 0, ph: 'hours', hint: 'Count the doublings first: 16 = 2<sup>?</sup>',
+      sol: '<p>Growing 16-fold takes 4 doublings, because 2<sup>4</sup> = 16. With T<sub>double</sub> = 3 hours, that is 4 × 3 = <strong>12 hours</strong>. In the same way, quadrupling takes 2 doubling times and growing 8-fold takes 3.</p>' },
+    { q: 'Which statement describes the early rounds of your class\'s run, while the count was still doubling?',
+      choices: ['The absolute growth (new viewers per round) is constant, and the relative growth rate increases.',
+                'The relative growth rate and the absolute growth are both constant.',
+                'The relative growth rate is constant, and the absolute growth (new viewers per round) increases.',
+                'The relative growth rate and the absolute growth both increase.'], correct: 2, hint: 'Compare how the number of new viewers and the percent growth behave from one round to the next.',
+      sol: '<p><strong>C.</strong> The relative growth rate stays at 100% per round, since each round doubles the count, while the absolute growth, the number of new viewers, increases: 1, 2, 4, and so on. A constant relative rate with a growing absolute change is the signature of exponential growth. Linear growth is the reverse: the absolute change is constant, so the relative rate shrinks as the quantity grows.</p>' }
   ]);
 
   renderQuestions('candy-q', [
     { q: 'Predict before you shake. A group starts with 48 pieces. How many pieces should be left after 3 shakes?', a: 6, tol: 0.05, ph: 'pieces',
       sol: '<p>Each shake keeps about half, so use Q = Q<sub>0</sub> × (1/2)<sup>t</sup> with Q<sub>0</sub> = 48 and t = 3: Q = 48 × (1/2)<sup>3</sup> = 48 ÷ 8 = <strong>6 pieces</strong>. A real group will rarely get exactly 6, because each piece lands at random.</p>' },
     { q: 'Is your group\'s decay linear or exponential? Use the "left ÷ previous" column, and the number of pieces removed on each shake, to decide.',
-      sol: '<p><strong>Exponential.</strong> The ratio stays near 0.5 on every shake, while the number of pieces removed keeps shrinking. About the same <em>fraction</em> disappears each time, not the same number. A constant ratio means exponential decay, here with 1 + r = 1/2, so r = −0.50 (a 50% decay rate per shake). A linear decay would remove the same number of pieces every shake.</p>' },
+      sol: '<p><strong>Exponential.</strong> The ratio stays near 0.5 on every shake, while the number of pieces removed keeps shrinking. The relative change is about the same each time (about −50% per shake), while the absolute change, the number of pieces removed, shrinks. A constant ratio means exponential decay, here with 1 + r = 1/2, so r = −0.50 (a 50% decay rate per shake). A linear decay would remove the same number of pieces every shake.</p>' },
     { q: 'Why do the class totals fit the model better than any one group\'s counts?',
       sol: '<p>Each piece behaves like a coin flip, so a small group can easily lose 30% or 70% on one shake by chance. When the class adds all of its pieces together, the random highs and lows tend to cancel, and the totals land close to half each time. Larger samples give more reliable results, the same idea behind sampling in Modules 9 and 10. Try 500 pieces in the simulator to see it.</p>' },
     { q: 'A bone contains 1/16 of its original carbon-14. Using a half-life of 5,700 years, how old is the bone?', a: 22800, tol: 1, ph: 'years',
@@ -832,10 +871,16 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol: '<p>For the coffee, t = 15 hours, so t/T<sub>half</sub> = 3: Q = 95 × (1/2)<sup>15/5</sup> = 95 ÷ 8 ≈ 11.9 mg. Add the energy drink: 11.9 + 45.9 ≈ <strong>57.8 mg</strong>, about as much as 1.7 cans of cola still in your body at bedtime.</p>' },
     { q: 'By what percent does the caffeine in your body fall each hour? Round to one decimal place.', a: 12.9, tol: 0.15, pct: true, ph: 'percent', hint: 'Write the model as Q = Q<sub>0</sub> × (1 + r)<sup>t</sup> with t in hours, so 1 + r = (1/2)<sup>1/5</sup>. The answer is the percent rate, not the factor.',
       sol: '<p>Rewrite Q = Q<sub>0</sub> × (1/2)<sup>t/5</sup> in the form Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>: 1 + r = (1/2)<sup>1/5</sup> ≈ 0.8706, so r ≈ −0.1294. Caffeine falls about <strong>12.9%</strong> per hour. Check with the Rule of 70: T<sub>half</sub> ≈ 70 ÷ 12.9 ≈ 5.4 hours, close to the true 5 hours because 12.9% is below 15%.</p>' },
+    { q: 'Caffeine falls about 12.9% each hour. By what percent does it fall over a full day of 24 hours? Round to one decimal place.', a: 96.4, tol: 0.15, pct: true, ph: 'percent', hint: 'Raise the hourly factor 1 + r to the 24th power, then compare it with 1. Do not multiply 12.9% by 24.',
+      sol: '<p>The hourly factor is 1 + r ≈ 0.8706, so over 24 hours the factor is 0.8706<sup>24</sup> ≈ 0.0359, the same as (1/2)<sup>24/5</sup>. About 3.6% of the caffeine remains, so it falls by about <strong>96.4%</strong>. Multiplying 12.9% by 24 gives about 310%, which is impossible: percent changes compound, so you multiply factors rather than add rates. The same method turns a monthly rate into a yearly one, as in practice problems 4 and 5.</p>' },
     { q: 'A friend says caffeine wears off at a steady 20 mg per hour, so a 200 mg drink is gone after 10 hours. According to the exponential model, how much is left after 10 hours?', a: 50, tol: 0.05, ph: 'mg',
       sol: '<p>Q = 200 × (1/2)<sup>10/5</sup> = 200 × (1/2)<sup>2</sup> = <strong>50 mg</strong>. The friend is using a linear model, Q = 200 − 20t, with the same amount removed each hour. The body removes the same <em>percent</em> each hour instead, so the amount removed shrinks as the caffeine runs low, and the model never reaches exactly zero.</p>' },
-    { q: 'How many hours does it take a 200 mg dose to fall to 25 mg?', a: 15, tol: 0.05, ph: 'hours',
-      sol: '<p>Q/Q<sub>0</sub> = 25 ÷ 200 = 1/8 = (1/2)<sup>3</sup>, so t/T<sub>half</sub> = 3 and t = 3 × 5 = <strong>15 hours</strong> (200 → 100 → 50 → 25). A 200 mg drink at 8:00 a.m. is down to 25 mg at 11:00 p.m.</p>' },
+    { q: 'To find how much caffeine from one drink is left at bedtime, which two pieces of information are enough?',
+      choices: ['your body weight and the half-life of caffeine',
+                'the caffeine in the drink and your body weight',
+                'the caffeine in the drink and the half-life of caffeine',
+                'the half-life of caffeine and its hourly decay rate'], correct: 2, hint: 'Look at which quantities appear in Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup>.',
+      sol: '<p><strong>C.</strong> The model Q = Q<sub>0</sub> × (1/2)<sup>t/T<sub>half</sub></sup> needs the starting amount Q<sub>0</sub>, the caffeine in the drink, and the half-life T<sub>half</sub>, along with the time t, which you read from the clock. Body weight does not appear in the model. The half-life and the hourly decay rate carry the same information, so together they still leave Q<sub>0</sub> unknown.</p>' },
     { q: 'Every model simplifies. Name two ways the caffeine model might differ from what really happens in your body.',
       sol: '<p>Reasonable answers include the following. The model assumes caffeine enters the blood the instant you drink it, but absorption takes roughly the first hour. The half-life is not 5 hours for everyone: it varies with genetics, pregnancy, smoking, and some medications. The caffeine in a drink varies by brand and by brewing, so the starting amounts are estimates. A model can still be useful for comparisons even when it is not exact.</p>' }
   ]);
@@ -846,28 +891,55 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     '<tr><th>C</th><td>80</td><td>60</td><td>45</td><td>33.75</td></tr>' +
     '<tr><th>D</th><td>80</td><td>70</td><td>60</td><td>50</td></tr></tbody></table>';
   var HOUSE = '<table class="gd-mini"><thead><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Q</th>' +
-    [0, 1, 2, 3, 4, 5].map(function (t) { return '<td>$' + num(280000 * Math.pow(1.05, t), 2) + '</td>'; }).join('') + '</tr></tbody></table>';
+    [0, 1, 2, 3, 4, 5].map(function (t) { return '<td>$' + num(Math.round(215000 * Math.pow(1.06, t))) + '</td>'; }).join('') + '</tr></tbody></table>';
+  var TRIAL = '<table class="gd-mini"><thead><tr><th>r tried</th><th>12,000 × (1 + r)<sup>20</sup></th><th>Result</th></tr></thead><tbody>' +
+    '<tr><td>0.020</td><td>17,831</td><td>too low</td></tr>' +
+    '<tr><td>0.022</td><td>18,544</td><td>too high</td></tr>' +
+    '<tr><td>0.0218</td><td>18,471</td><td>too low</td></tr>' +
+    '<tr><td>0.0219</td><td>18,508</td><td>slightly high</td></tr>' +
+    '<tr><td>0.02188</td><td>18,500</td><td>matches</td></tr></tbody></table>';
 
-  renderQuestions('practice-q', [
-    { q: 'A boat\'s value in dollars is modeled by Q = 24,000 × (0.92)<sup>t</sup>, where Q is in dollars and t is in years. Is this growth or decay, and at what percent rate? Find the value when t = 5, to the nearest cent.', a: 15817.96, tol: 0.5, ph: 'value at t = 5',
-      sol: '<p>Here 1 + r = 0.92, so r = −0.08: this is <strong>decay at 8% per year</strong>. Q = 24,000 × 0.92<sup>5</sup> ≈ 24,000 × 0.65908 ≈ <strong>$15,817.96</strong>.</p>' },
-    { q: 'A $1,000 phone loses 30% of its value each year. What is it worth after 2 years?', a: 490, tol: 0.5, ph: 'dollars',
-      sol: '<p>Here Q<sub>0</sub> = 1,000 and r = −0.30, so 1 + r = 0.70. Q = 1,000 × (1 + (−0.30))<sup>2</sup> = 1,000 × 0.70<sup>2</sup> = <strong>$490</strong>.</p><p>Follow-up: the Rule of 70 suggests T<sub>half</sub> ≈ 70 ÷ 30 ≈ 2.3 years, but 30% is far above 15%, so the estimate is poor. The exact half-life is T<sub>half</sub> = −log 2 ÷ log(0.70) ≈ 1.9 years, which fits the fact that the phone has already lost more than half its value after 2 years.</p>' },
+  renderQuestions('practice-exp', [
+    { q: 'The population of a town with a 2010 population of 48,250 is decreasing at a rate of 3.4% per year. Which function models the population t years after 2010?',
+      choices: ['Q = 48,250 × (1.034)<sup>t</sup>', 'Q = 48,250 × (0.966)<sup>t</sup>', 'Q = 48,250 × (−2.4)<sup>t</sup>', 'Q = 48,250 × (0.034)<sup>t</sup>'], correct: 1, hint: 'A 3.4% decrease means r = −0.034. What is 1 + r?',
+      sol: '<p><strong>B.</strong> A 3.4% decrease means r = −0.034, so 1 + r = 1 − 0.034 = 0.966 and Q = 48,250 × (0.966)<sup>t</sup>. Choice A uses r = +0.034, which is growth. Choice C uses r = −3.4, forgetting to write the percent as a decimal. Choice D uses r in place of 1 + r.</p>' },
+    { q: 'A car loses 12% of its value each year. To model its value with Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, what should you set r equal to?',
+      choices: ['0.12', '−12', '−0.12', '0.88'], correct: 2, hint: 'r is the rate written as a decimal, and it is negative for decay.',
+      sol: '<p><strong>C.</strong> r is the rate written as a decimal, and it is negative for decay: r = −0.12. The value 0.88 is tempting because it is the decay factor 1 + r, not r itself. Writing −12 forgets to convert the percent to a decimal.</p>' },
+    { q: 'The average home price in a town is $215,000 and rising 6% per year. Write the model in the form Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, then make a table for t = 0 to 5, rounding to the nearest dollar. What is the average price at t = 5?', a: 287718, tol: 1, ph: 'dollars',
+      sol: '<p>Q<sub>0</sub> = 215,000 and r = 0.06, so Q = 215,000 × (1 + 0.06)<sup>t</sup>. In Excel, type 0 through 5 in A2:A7, enter <code>=ROUND(215000*1.06^A2, 0)</code> in B2, and fill down.</p>' + HOUSE + '<p>At t = 5 the average price is about <strong>$287,718</strong>. Each yearly increase is larger than the last ($12,900, then $13,674, then $14,494), because 6% is taken of a growing amount.</p>' },
+    { q: 'If rent increases at a monthly rate of 0.9%, by what percent does it increase in a year? Round to the nearest tenth of a percent.', a: 11.4, tol: 0.06, pct: true, ph: 'percent', hint: 'Raise the monthly factor 1 + r to the 12th power. Do not multiply 0.9% by 12.',
+      sol: '<p>The monthly factor is 1 + r = 1.009. Over 12 months the factor is 1.009<sup>12</sup> ≈ 1.1135, so rent rises by about <strong>11.4%</strong> in a year. Multiplying 0.9% × 12 = 10.8% gives too little, because each month\'s increase also applies to the earlier increases.</p>' },
+    { q: 'If the value of a used phone decreases at a monthly rate of 3.5%, by what percent does it decrease in a year? Round to the nearest tenth of a percent.', a: 34.8, tol: 0.06, pct: true, ph: 'percent', hint: 'Here r = −0.035. Raise 1 + r to the 12th power, then find how much was lost.',
+      sol: '<p>r = −0.035, so the monthly factor is 1 + r = 0.965. Over 12 months the factor is 0.965<sup>12</sup> ≈ 0.6521, so the phone keeps about 65.2% of its value and loses about <strong>34.8%</strong>. Multiplying 3.5% × 12 = 42% overstates the loss, because each month\'s 3.5% comes off a smaller value.</p>' },
+    { q: 'In 2004 the average concert ticket in a region cost about $48, and from 2004 to 2009 ticket prices rose about 10.5% per year. If prices had kept rising at that rate, what would the average ticket have cost in 2024? Round to the nearest cent, then compare with the actual 2024 average of about $120.', a: 353.58, tol: 0.01, ph: 'dollars',
+      sol: '<p>t = 2024 − 2004 = 20 years, so Q = 48 × (1 + 0.105)<sup>20</sup> ≈ 48 × 7.3662 ≈ <strong>$353.58</strong>. The actual average of about $120 is <strong>far less than</strong> the projection, so ticket prices did not keep rising at 10.5% per year. As in the <a href="math114-oil-production-growth.html">oil production walkthrough</a>, the early growth rate slowed.</p>' },
+    { q: 'Between 2000 and 2020, a town\'s population grew from 12,000 to 18,500. Assume the growth fits Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>. By experimenting with values of r, find r to five decimal places.', a: 0.02188, tol: 0.000006, alts: [{ a: 2.188, tol: 0.0006 }], ph: 'r as a decimal',
+      sol: '<p>With t = 20, try values of r in 12,000 × (1 + r)<sup>20</sup> until the result is 18,500:</p>' + TRIAL + '<p>So <strong>r ≈ 0.02188</strong>, about 2.188% per year. You can also solve directly: 1 + r = (18,500 ÷ 12,000)<sup>1/20</sup> ≈ 1.021879. On a calculator, enter (18500/12000)^(1/20) − 1.</p>' },
+    { q: 'Using r = 0.02188 from problem 7, in what year will the town\'s population reach 25,000?', a: 2034, tol: 0, ph: 'year', hint: 'Solve 12,000 × 1.02188<sup>t</sup> = 25,000 for t, then add t to 2000.',
+      sol: '<p>Solve 12,000 × 1.02188<sup>t</sup> = 25,000. Divide by 12,000: 1.02188<sup>t</sup> ≈ 2.0833. Then t = log(Q/Q<sub>0</sub>) ÷ log(1 + r) = log(2.0833) ÷ log(1.02188) ≈ 33.9 years, and 2000 + 33.9 ≈ 2033.9, so the population reaches 25,000 in about <strong>2034</strong>. Check: Q(33) ≈ 24,512 and Q(34) ≈ 25,048.</p>' },
+    { q: 'Solve 4<sup>x</sup> = 90 for x. Round to the nearest hundredth.', a: 3.25, tol: 0.006, ph: 'x', hint: 'Take the log of both sides: x = log 90 ÷ log 4.',
+      sol: '<p>Take the log of both sides: x × log 4 = log 90, so x = log 90 ÷ log 4 ≈ 1.9542 ÷ 0.6021 ≈ <strong>3.25</strong>. Sense check: 4<sup>3</sup> = 64 and 4<sup>4</sup> = 256, so x must lie between 3 and 4. A simpler case such as 2<sup>x</sup> = 32 needs no logs: x = 5, because 2<sup>5</sup> = 32.</p>' },
+    { q: 'Overfishing reduces a lake\'s trout population by 5% per year. Biologists estimate that the population cannot recover once it falls below 100 fish. If there are 2,400 trout now, in about how many years will the population fall below 100? Round to the nearest whole number, then comment on whether the model is reasonable.', a: 62, tol: 0, ph: 'years',
+      sol: '<p>r = −0.05, so Q = 2,400 × 0.95<sup>t</sup>. Set Q = 100: 0.95<sup>t</sup> = 100 ÷ 2,400 ≈ 0.04167, so t = log(0.04167) ÷ log(0.95) ≈ 62.0, or about <strong>62 years</strong>. Check: Q(61) ≈ 105 and Q(62) ≈ 99.8.</p><p>The model is reasonable as a rough estimate, since a steady percentage loss is a common pattern for a harvested population. Over 62 years, though, fishing rules and reproduction could change the rate, so treat the answer as an estimate.</p>' },
+    { q: 'Between 2016 and 2021, the average rate of inflation was about 3.5% per year. If a cart of groceries cost $90 in 2016, what did it cost in 2021? Round to the nearest cent.', a: 106.89, tol: 0.01, ph: 'dollars', hint: 'Count the years carefully: t = 2021 − 2016.',
+      sol: '<p>t = 2021 − 2016 = 5 years. Q = 90 × (1 + 0.035)<sup>5</sup> ≈ 90 × 1.18769 ≈ <strong>$106.89</strong>.</p>' }
+  ]);
+
+  renderQuestions('practice-lin', [
+    { q: 'In 2015, 4% of a town\'s households had solar panels; in 2021, 13% did. Let P be the percentage and t the number of years since 2015. Write a linear function for P, then use it to predict the percentage in 2026.', a: 20.5, tol: 0.05, pct: true, ph: 'percent',
+      sol: '<p>Rate of change: (13 − 4) ÷ (6 − 0) = 1.5 percentage points per year. The initial value at t = 0 is 4, so P = 1.5t + 4. For 2026, t = 11: P = 1.5 × 11 + 4 = <strong>20.5%</strong>.</p>' },
+    { q: 'A business depreciates a $1,800 laptop for tax purposes at $225 per year. Write a function for the depreciated value V after t years. When does the value reach $0?', a: 8, tol: 0, ph: 'years',
+      sol: '<p>The value falls by the same amount each year, so the model is linear, with a rate of change of −$225 per year: V = 1,800 − 225t. Setting V = 0 gives t = 1,800 ÷ 225 = <strong>8 years</strong>.</p><p>Compare exponential depreciation of 25% per year: Q = 1,800 × 0.75<sup>t</sup> is about $180 after 8 years and never reaches $0.</p>' },
+    { q: 'A club sells raffle tickets for $12 each to pay for a $500 prize. Write a function for the club\'s profit p after selling t tickets. How many tickets must it sell for the ticket sales to cover the prize?', a: 42, tol: 0, ph: 'tickets', hint: 'Solve 12t − 500 = 0, then round up: the club cannot sell part of a ticket.',
+      sol: '<p>p = 12t − 500. Setting p = 0 gives t = 500 ÷ 12 ≈ 41.7. Selling 41 tickets brings in only $492, so the club must sell <strong>42 tickets</strong>.</p>' },
     { q: 'Classify each table as linear or exponential, and give its constant difference or constant ratio.', extra: TABLES,
-      sol: '<p><strong>A: linear</strong>, adding 3 each step: Q = 5 + 3t. <strong>B: exponential growth</strong>, multiplying by 2: Q = 5 × 2<sup>t</sup> (r = 1, or 100% growth). <strong>C: exponential decay</strong>, multiplying by 0.75: Q = 80 × (0.75)<sup>t</sup> (r = −0.25, or 25% decay). <strong>D: linear</strong>, subtracting 10 each step: Q = 80 − 10t.</p><p>The test: subtract neighbors. If the differences are constant, the model is linear. If not, divide neighbors, and constant ratios mean exponential. Table C falls by 20, then 15, then 11.25, which is not constant, but 60 ÷ 80 = 45 ÷ 60 = 33.75 ÷ 45 = 0.75.</p>' },
-    { q: 'College tuition of $12,000 per year grows 4% per year. What will it be in 18 years, to the nearest dollar? Does your answer agree with the Rule of 70?', a: 24310, tol: 1, ph: 'dollars',
-      sol: '<p>Q = 12,000 × (1 + 0.04)<sup>18</sup> = 12,000 × 1.04<sup>18</sup> ≈ 12,000 × 2.02582 ≈ <strong>$24,310</strong>. The Rule of 70 gives T<sub>double</sub> ≈ 70 ÷ 4 = 17.5 years, so after 18 years tuition should be a little more than double, a bit over $24,000. It agrees.</p>' },
-    { q: 'A city of 250,000 grows 1.4% per year. Use the Rule of 70 and Q = Q<sub>0</sub> × 2<sup>t/T<sub>double</sub></sup> to estimate its population in 25 years. Round to the nearest person.', a: 353553, tol: 2, ph: 'people', hint: 'Use the full value of 2<sup>0.5</sup>; rounding it to 1.414 changes the answer.',
-      sol: '<p>Doubling time: T<sub>double</sub> ≈ 70 ÷ 1.4 = 50 years. With t = 25 years, t/T<sub>double</sub> = 0.5, so Q = 250,000 × 2<sup>25/50</sup> = 250,000 × 2<sup>0.5</sup> ≈ <strong>353,553 people</strong>. The exact model, Q = 250,000 × (1 + 0.014)<sup>25</sup> ≈ 353,907, is close because 1.4% is a small rate.</p>' },
-    { q: 'A 400 mg dose of a medicine has a half-life of 8 hours. How much remains after 20 hours? Round to one decimal place.', a: 70.7, tol: 0.06, ph: 'mg',
-      sol: '<p>t/T<sub>half</sub> = 20 ÷ 8 = 2.5, so Q = 400 × (1/2)<sup>20/8</sup> = 400 × (1/2)<sup>2.5</sup> ≈ 400 × 0.17678 ≈ <strong>70.7 mg</strong>. Check: 100 mg remain after 2 half-lives (16 hours) and 50 mg after 3 (24 hours), so 70.7 mg at 20 hours is reasonable.</p>' },
+      sol: '<p><strong>A: linear</strong>, adding 3 each step: Q = 5 + 3t. <strong>B: exponential growth</strong>, multiplying by 2: Q = 5 × 2<sup>t</sup> (r = 1, or 100% growth). <strong>C: exponential decay</strong>, multiplying by 0.75: Q = 80 × (0.75)<sup>t</sup> (r = −0.25, or 25% decay). <strong>D: linear</strong>, subtracting 10 each step: Q = 80 − 10t.</p><p>The test: subtract neighbors. If the differences are constant, the model is linear, with a constant absolute change. If not, divide neighbors: constant ratios mean exponential, with a constant relative change. Table C falls by 20, then 15, then 11.25, which is not constant, but 60 ÷ 80 = 45 ÷ 60 = 33.75 ÷ 45 = 0.75.</p>' },
     { q: 'Job A starts at $50,000 with a $2,500 raise every year. Job B starts at $45,000 with a 6% raise every year. After how many years of raises does Job B first pay more?', a: 7, tol: 0, ph: 'years',
       sol: '<p>Let t be the number of years of raises. Job A is linear: Q<sub>A</sub> = 50,000 + 2,500t. Job B is exponential: Q<sub>B</sub> = 45,000 × (1 + 0.06)<sup>t</sup> = 45,000 × 1.06<sup>t</sup>.</p><table class="gd-mini"><thead><tr><th>t</th><th>Job A</th><th>Job B</th></tr></thead><tbody><tr><td>5</td><td>$62,500</td><td>$60,220.15</td></tr><tr><td>6</td><td>$65,000</td><td>$63,833.36</td></tr><tr><td>7</td><td>$67,500</td><td>$67,663.36</td></tr><tr><td>10</td><td>$75,000</td><td>$80,588.15</td></tr></tbody></table><p>Job B first pays more after <strong>7 years</strong>, and the gap keeps widening. An exponential model always overtakes a linear one eventually.</p>' },
-    { q: 'A house worth $280,000 gains 5% in value each year. Write the model and build a table in Excel for t = 0 to 5. What is the value at t = 5, to the nearest cent?', a: 357358.84, tol: 0.5, ph: 'dollars',
-      sol: '<p>Q = 280,000 × (1 + 0.05)<sup>t</sup> = 280,000 × 1.05<sup>t</sup>. In Excel, type 0 through 5 in A2:A7, enter <code>=280000*1.05^A2</code> in B2, and fill down.</p>' + HOUSE + '<p>At t = 5 the house is worth <strong>$357,358.84</strong>. Notice that each yearly gain is larger than the last: $14,000, then $14,700, then $15,435.</p>' },
-    { q: 'Does each statement make sense? Explain. (a) "Our car is losing value exponentially, so it will be worth nothing in 10 years." (b) "A rumor that doubles every day will keep doubling for a month at a school of 2,000 students."',
-      sol: '<p>(a) <strong>It does not make sense.</strong> Exponential decay removes a percentage of what is left, so the value keeps shrinking but never reaches zero in the model.</p><p>(b) <strong>It does not make sense.</strong> With Q = 1 × 2<sup>t</sup> (t in days), 2<sup>11</sup> = 2,048, so a rumor that starts with one person would reach everyone in about 11 days. Growth must slow as the rumor runs out of new listeners. The school size is the carrying capacity, and the growth is logistic.</p>' }
-  ]);
+    { q: 'Does each statement make sense? Explain. (a) "Our car is losing value exponentially, so it will be worth nothing in 10 years." (b) "A rumor that doubles every day will keep doubling for a month at a school of 2,000 students." (c) "When I graphed the laptop\'s linear depreciation from problem 13, the graph curved downward."',
+      sol: '<p>(a) <strong>It does not make sense.</strong> Exponential decay removes a percentage of what is left, so the value keeps shrinking but never reaches zero in the model.</p><p>(b) <strong>It does not make sense.</strong> With Q = 1 × 2<sup>t</sup> (t in days), 2<sup>11</sup> = 2,048, so a rumor that starts with one person would reach everyone in about 11 days. Growth must slow as the rumor runs out of new listeners. The school size is the carrying capacity, and the growth is logistic.</p><p>(c) <strong>It does not make sense.</strong> A linear function has a constant rate of change, so its graph is a straight line. A graph that curves has a changing rate of change.</p>' }
+  ], 12);
 })();
 </script>
 </body>

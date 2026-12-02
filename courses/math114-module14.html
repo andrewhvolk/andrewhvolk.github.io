@@ -81,6 +81,7 @@
         <li>Changes by a fixed <strong>amount</strong> each step → <strong>linear</strong> (Q = Q<sub>0</sub> + m × t, the same straight line as y = mx + b from Module 13, with m the amount added each period).</li>
         <li>Changes by a fixed <strong>percentage</strong> each step → <strong>exponential</strong> (Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>).</li>
       </ul>
+      <p>Linear change is an <strong>absolute</strong> change: the quantity changes by the same amount each period, and that amount is the rate of change, with units such as dollars per month or members per year. Exponential change is a <strong>relative</strong> change: the relative growth rate r stays constant, so the absolute change gets larger each period for growth and smaller for decay.</p>
       <p>Over time, exponential growth always overtakes linear growth, even if it starts slower: the curve eventually outruns any straight line.</p>
     </div>
   </section>
@@ -122,6 +123,49 @@
         </div>
       </div>
     </details>
+
+    <details class="cw-example">
+      <summary>Example 4: Prices rise 0.6% per month. By what percent do they rise in a year?</summary>
+      <div class="cw-example__body">
+        <p>The monthly factor is 1 + r = 1.006. A year has 12 months, so the yearly factor is (1 + r)<sup>12</sup>.</p>
+        <div class="cw-answer">
+          <p>1.006<sup>12</sup> ≈ 1.0744, so prices rise about <strong>7.4% per year</strong>.</p>
+          <p>For a decrease, r is negative. A value that falls 2% per month has yearly factor 0.98<sup>12</sup> ≈ 0.7847, so it falls about 21.5% per year. Do not multiply the monthly rate by 12: percent changes compound, so you multiply factors.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="cw-example">
+      <summary>Example 5: A town grew from 8,000 in 2005 to 11,000 in 2020. Find r, then predict when it reaches 15,000.</summary>
+      <div class="cw-example__body">
+        <p>Here Q<sub>0</sub> = 8,000, Q = 11,000, and t = 15. You can find r by trying values in Q<sub>0</sub> × (1 + r)<sup>t</sup> until the result matches, or solve directly with 1 + r = (Q/Q<sub>0</sub>)<sup>1/t</sup>.</p>
+        <div class="cw-answer">
+          <p>1 + r = (11,000 ÷ 8,000)<sup>1/15</sup> ≈ 1.02146, so <strong>r ≈ 0.02146</strong>, about 2.15% per year.</p>
+          <p>To reach 15,000, solve 8,000 × 1.02146<sup>t</sup> = 15,000: t = log(15,000 ÷ 8,000) ÷ log(1.02146) ≈ 29.6 years. The town reaches 15,000 around 2005 + 29.6 ≈ <strong>2035</strong>.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="cw-example">
+      <summary>Example 6: A population of 5,000 declines 4% per year. When does it fall below 1,000?</summary>
+      <div class="cw-example__body">
+        <p>r = −0.04, so Q = 5,000 × 0.96<sup>t</sup>. Set Q = 1,000 and solve for t with logarithms: t = log(Q/Q<sub>0</sub>) ÷ log(1 + r).</p>
+        <div class="cw-answer">
+          <p>t = log(1,000 ÷ 5,000) ÷ log(0.96) = log(0.2) ÷ log(0.96) ≈ <strong>39.4 years</strong>.</p>
+          <p>The same method solves any equation of the form b<sup>x</sup> = c: x = log c ÷ log b. For example, 3<sup>x</sup> = 20 gives x = log 20 ÷ log 3 ≈ 2.73.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="cw-example">
+      <summary>Example 7: A gym had 340 members in 2012 and 500 in 2020. Write a linear model and predict membership in 2026.</summary>
+      <div class="cw-example__body">
+        <p>Let t be the number of years since 2012. The rate of change is (500 − 340) ÷ (8 − 0) = 20 members per year: membership varies with respect to time at a rate of 20 members per year.</p>
+        <div class="cw-answer">
+          <p>Q = 340 + 20t, or in slope-intercept form, Q = 20t + 340. For 2026, t = 14: Q = 340 + 20 × 14 = <strong>620 members</strong>.</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="site-section" aria-labelledby="watch-title">
@@ -133,7 +177,7 @@
       <article class="resource-card">
         <span class="resource-card__type">Class activities</span>
         <h3>Growth and Decay Lab</h3>
-        <p>Spread a video through the class, date fossils with candy half-lives, and track caffeine through your day, then work a mixed practice set.</p>
+        <p>Spread a video through the class, date fossils with candy half-lives, and track caffeine through your day, then work 17 practice problems matched to the homework, quiz, and final.</p>
         <a href="math114-module14-activities.html" class="button">Open the lab</a>
       </article>
       <article class="resource-card">
@@ -173,6 +217,10 @@
     <details class="cw-example">
       <summary>3. Salary rising $2,000 every year: linear or exponential?</summary>
       <div class="cw-example__body"><div class="cw-answer"><p><strong>Linear</strong>: a fixed amount is added each year, not a fixed percentage, so Q = Q<sub>0</sub> + 2,000t.</p></div></div>
+    </details>
+    <details class="cw-example">
+      <summary>4. A dollar loses 2% of its value each year. In Q = Q<sub>0</sub> × (1 + r)<sup>t</sup>, what is r?</summary>
+      <div class="cw-example__body"><div class="cw-answer"><p><strong>r = −0.02.</strong> Not 0.98, which is the decay factor 1 + r, and not −2, which forgets to write the percent as a decimal.</p></div></div>
     </details>
   </section>
 
