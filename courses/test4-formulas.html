@@ -63,8 +63,6 @@
              .z-table th, .z-table td { padding: 1px; }
              .excel-formulas ul { padding-left: 0.8rem; }
              .excel-formulas li { margin-bottom: 0.1rem; }
-             /* Apply 2-column grid only to the specific container for print */
-             .stats-dist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
              /* Ensure sections outside the grid don't break weirdly */
              .full-width-section { page-break-inside: avoid; }
              /* Hide LaTeX source in print */
@@ -147,6 +145,72 @@
              display: inline-block; /* Treat math blocks more like text */
              vertical-align: middle; /* Align math vertically */
          }
+         .uscs-grid {
+             display: grid;
+             grid-template-columns: minmax(0, 1fr);
+             gap: 0.75rem 1rem;
+         }
+         .uscs-grid > div { break-inside: avoid; }
+         @media screen and (min-width: 768px), print {
+             .uscs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+             .uscs-weights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+         }
+         @media print {
+             .uscs-grid { gap: 0.3rem 0.5rem; }
+             .uscs-grid li { margin-bottom: 0.1rem; }
+         }
+         .formula-layout {
+             display: grid;
+             grid-template-columns: minmax(0, 1fr);
+             gap: 0.75rem;
+         }
+         .formula-column { min-width: 0; }
+         .formula-column .section-block { margin-bottom: 0.75rem; }
+         .formula-column .section-block:last-child { margin-bottom: 0; }
+         mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
+         @media screen and (min-width: 900px), print {
+             .formula-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+         }
+         @media print {
+             body { font-size: 7.5pt; line-height: 1.2; margin: 0.3in; }
+             .container h1 { font-size: 14pt; margin-bottom: 0.5rem; }
+             .container h2 { font-size: 10pt; margin-bottom: 0.25rem; }
+             .container h3 { font-size: 8.5pt; margin-bottom: 0.15rem; }
+             .container h4 { font-size: 8pt; margin-bottom: 0.1rem; }
+             .container p { font-size: inherit; margin-bottom: 0.25rem; }
+             .container li { margin-bottom: 0.1rem; }
+             .container .mb-2 { margin-bottom: 0.25rem; }
+             .container .mb-1 { margin-bottom: 0.1rem; }
+             .container .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.1rem; }
+             .container .latex-formula { margin: 0.1rem 0; }
+             .container .text-xs { font-size: 7pt; }
+             .section-block, .formula-column .section-block {
+                 margin-bottom: 0.4rem;
+                 padding: 0.35rem;
+             }
+             .section-block + .section-block { margin-top: 0; padding-top: 0.35rem; }
+             .formula-layout { gap: 0.5rem; }
+             #uscs-measures {
+                 display: grid;
+                 grid-template-columns: repeat(3, minmax(0, 1fr));
+                 gap: 0.1rem 0.5rem;
+             }
+             #uscs-measures > h2, #uscs-measures > p { grid-column: 1 / -1; }
+             #uscs-measures > div { margin: 0; }
+             #uscs-measures .uscs-grid { display: block; }
+             #uscs-measures ul { margin-left: 0; }
+             #uscs-measures .uscs-grid > div { margin-bottom: 0.25rem; }
+             .formula-column .section-block { page-break-inside: auto; break-inside: auto; }
+             .formula-column .section-block > div { break-inside: avoid; }
+             .container h2, .container h3, .container h4 { break-after: avoid; }
+             .excel-formulas .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+             .container .z-table th, .container .z-table td {
+                 font-size: 6.5pt;
+                 line-height: 1.15;
+                 padding: 1px;
+             }
+             mjx-container[display="true"] { margin: 0.25rem 0 !important; }
+         }
     </style>
 </head>
 <body class="font-sans bg-white text-gray-800">
@@ -159,6 +223,99 @@
         </h1>
 
         <div class="space-y-4 mb-4">
+            <section class="section-block full-width-section" id="uscs-measures" aria-labelledby="uscs-heading">
+                <h2 class="text-lg font-semibold mb-2 text-teal-700" id="uscs-heading">USCS Measures</h2>
+                <p class="mb-2">The U.S. Customary System of Measurement (common abbreviations in parentheses)</p>
+                <div class="ml-2 mb-2">
+                    <h3 class="text-base font-semibold mb-1">Lengths</h3>
+                    <div class="uscs-grid">
+                        <ul class="list-none ml-3">
+                            <li>1 inch (in) = 2.54 centimeters</li>
+                            <li>1 foot (ft) = 12 inches</li>
+                            <li>1 yard (yd) = 3 feet</li>
+                            <li>1 rod = 5.5 yards</li>
+                            <li>1 fathom = 6 feet</li>
+                        </ul>
+                        <ul class="list-none ml-3">
+                            <li>1 furlong = 40 rods = &frac18; mile</li>
+                            <li>1 mile (mi) = 1760 yards = 5280 feet</li>
+                            <li>1 nautical mile = 1.852 km &asymp; 6076.1 feet</li>
+                            <li>1 league (marine) = 3 nautical miles</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ml-2 mb-2">
+                    <h3 class="text-base font-semibold mb-1">Weights</h3>
+                    <div class="uscs-grid uscs-weights">
+                        <div>
+                            <h4 class="font-semibold mb-1">Avoirdupois</h4>
+                            <ul class="list-none ml-3">
+                                <li>1 grain = 0.0648 gram</li>
+                                <li>1 ounce (oz) = 437.5 grains</li>
+                                <li>1 pound (lb) = 16 ounces</li>
+                                <li>1 ton = 2000 pounds</li>
+                                <li>1 long ton = 2240 pounds</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Troy</h4>
+                            <ul class="list-none ml-3">
+                                <li>1 grain = 0.0648 gram</li>
+                                <li>1 carat = 0.2 gram = 3.086 grains</li>
+                                <li>1 pennyweight = 24 grains</li>
+                                <li>1 troy ounce = 480 grains</li>
+                                <li>1 troy pound = 12 troy ounces</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Apothecary</h4>
+                            <ul class="list-none ml-3">
+                                <li>1 grain = 0.0648 gram</li>
+                                <li>1 scruple = 20 grains</li>
+                                <li>1 dram = 3 scruples</li>
+                                <li>1 apoth. ounce = 8 drams</li>
+                                <li>1 apoth. pound = 12 ounces</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ml-2">
+                    <h3 class="text-base font-semibold mb-1">Volumes</h3>
+                    <div class="uscs-grid">
+                        <div>
+                            <h4 class="font-semibold mb-1">Liquid Measures</h4>
+                            <ul class="list-none ml-3">
+                                <li>1 tablespoon (tbsp or T) = 3 teaspoons (tsp or t)</li>
+                                <li>1 fluid ounce (fl oz) = 2 tablespoons = 1.805 in<sup>3</sup></li>
+                                <li>1 cup (c) = 8 fluid ounces</li>
+                                <li>1 pint (pt) = 16 fluid ounces = 28.88 in<sup>3</sup></li>
+                                <li>1 quart (qt) = 2 pints = 57.75 in<sup>3</sup></li>
+                                <li>1 gallon (gal) = 4 quarts</li>
+                                <li>1 barrel of petroleum = 42 gallons</li>
+                                <li>1 barrel of liquid = 31 gallons</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Dry Measure</h4>
+                            <ul class="list-none ml-3">
+                                <li>1 in<sup>3</sup> &asymp; 16.387 cm<sup>3</sup></li>
+                                <li>1 ft<sup>3</sup> = 1728 in<sup>3</sup> = 7.48 gallons</li>
+                                <li>1 yd<sup>3</sup> = 27 ft<sup>3</sup></li>
+                                <li>1 dry pint (pt) = 33.60 in<sup>3</sup></li>
+                                <li>1 dry quart (qt) = 2 dry pints = 67.2 in<sup>3</sup></li>
+                                <li>1 peck = 8 dry quarts</li>
+                                <li>1 bushel = 4 pecks</li>
+                                <li>1 cord = 128 ft<sup>3</sup></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="formula-layout mb-4">
+            <div class="formula-column">
             <div class="section-block full-width-section">
                 <h2 class="text-lg font-semibold mb-2 text-blue-700">Growth Models</h2>
                 <div class="ml-2 mb-2">
@@ -217,6 +374,36 @@
                 </div>
             </div>
 
+            <div class="section-block">
+                <h2 class="text-lg font-semibold mb-2 text-blue-700">Descriptive Statistics & Change</h2>
+                <div class="ml-2 mb-2">
+                    <h3 class="text-base font-semibold mb-1">Measures of Center</h3>
+                    <ul class="list-none ml-3">
+                        <li class="latex-formula">Mean ($\mu$ or $\bar{x}$): $\frac{\sum x}{n} = \frac{\text{Sum of values}}{\text{Count of values}}$ <span class="latex-source">Mean (μ or x̄): Sum of values / Count of values</span></li>
+                        <li>Median: Middle value of sorted data.</li>
+                        <li>Mode: Most frequent value(s).</li>
+                    </ul>
+                </div>
+                 <div class="ml-2 mb-2">
+                    <h3 class="text-base font-semibold mb-1">Measures of Variation</h3>
+                    <ul class="list-none ml-3">
+                        <li class="latex-formula">Range: $\text{Highest Value} - \text{Lowest Value}$ <span class="latex-source">Range: Highest Value - Lowest Value</span></li>
+                        <li>Standard Deviation ($\sigma$ or s): Measures data spread.</li>
+                        <li class="latex-formula">Range Rule of Thumb: $ \text{Std Dev} \approx \frac{\text{Range}}{4} $ <span class="latex-source">Std Dev ≈ Range / 4</span></li>
+                    </ul>
+                </div>
+                 <div class="ml-2">
+                    <h3 class="text-base font-semibold mb-1">Change Metrics</h3>
+                    <ul class="list-none ml-3">
+                        <li class="latex-formula">Absolute Change: $\text{New Value} - \text{Reference Value}$ <span class="latex-source">Absolute Change: New Value - Reference Value</span></li>
+                        <li class="latex-formula">Relative Change: $ \frac{\text{Absolute Change}}{\text{Reference Value}} \times 100\% $ <span class="latex-source">Relative Change: (Absolute Change / Reference Value) * 100%</span></li>
+                        <li class="latex-formula">Or: $ \frac{(\text{New Value} - \text{Reference Value})}{\text{Reference Value}} \times 100\% $ <span class="latex-source">Or: ((New Value - Reference Value) / Reference Value) * 100%</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            </div>
+            <div class="formula-column">
             <div class="section-block full-width-section">
                 <h2 class="text-lg font-semibold mb-2 text-purple-700">Financial Formulas</h2>
                 <div class="ml-2 mb-2">
@@ -265,42 +452,11 @@
                     </ul>
                 </div>
             </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 stats-dist-grid"> 
-            <div class="section-block">
-                <h2 class="text-lg font-semibold mb-2 text-blue-700">Descriptive Statistics & Change</h2>
-                <div class="ml-2 mb-2">
-                    <h3 class="text-base font-semibold mb-1">Measures of Center</h3>
-                    <ul class="list-none ml-3">
-                        <li class="latex-formula">Mean ($\mu$ or $\bar{x}$): $\frac{\sum x}{n} = \frac{\text{Sum of values}}{\text{Count of values}}$ <span class="latex-source">Mean (μ or x̄): Sum of values / Count of values</span></li>
-                        <li>Median: Middle value of sorted data.</li>
-                        <li>Mode: Most frequent value(s).</li>
-                    </ul>
-                </div>
-                 <div class="ml-2 mb-2">
-                    <h3 class="text-base font-semibold mb-1">Measures of Variation</h3>
-                    <ul class="list-none ml-3">
-                        <li class="latex-formula">Range: $\text{Highest Value} - \text{Lowest Value}$ <span class="latex-source">Range: Highest Value - Lowest Value</span></li>
-                        <li>Standard Deviation ($\sigma$ or s): Measures data spread.</li>
-                        <li class="latex-formula">Range Rule of Thumb: $ \text{Std Dev} \approx \frac{\text{Range}}{4} $ <span class="latex-source">Std Dev ≈ Range / 4</span></li>
-                    </ul>
-                </div>
-                 <div class="ml-2">
-                    <h3 class="text-base font-semibold mb-1">Change Metrics</h3>
-                    <ul class="list-none ml-3">
-                        <li class="latex-formula">Absolute Change: $\text{New Value} - \text{Reference Value}$ <span class="latex-source">Absolute Change: New Value - Reference Value</span></li>
-                        <li class="latex-formula">Relative Change: $ \frac{\text{Absolute Change}}{\text{Reference Value}} \times 100\% $ <span class="latex-source">Relative Change: (Absolute Change / Reference Value) * 100%</span></li>
-                        <li class="latex-formula">Or: $ \frac{(\text{New Value} - \text{Reference Value})}{\text{Reference Value}} \times 100\% $ <span class="latex-source">Or: ((New Value - Reference Value) / Reference Value) * 100%</span></li>
-                    </ul>
-                </div>
-            </div>
-
             <div class="section-block">
                  <h2 class="text-lg font-semibold mb-2 text-blue-700">Distributions</h2>
                  <div class="ml-2 mb-2">
                      <h3 class="text-base font-semibold mb-1">Standard Score (z-score)</h3>
-                     <ul class="list-none ml-3 space-y-1"> {/* Added space-y-1 for slight separation */}
+                     <ul class="list-none ml-3 space-y-1"> <!-- Slight separation between entries. -->
                          <li class="latex-formula">$ z = \frac{(x - \mu)}{\sigma} $ <span class="latex-source">z = (x - μ) / σ</span></li>
                          <li><code>x</code>: data value</li>
                          <li><code>&mu;</code>: population mean</li>
@@ -309,12 +465,13 @@
                  </div>
                  <div class="ml-2">
                      <h3 class="text-base font-semibold mb-1">Empirical Rule (68-95-99.7)</h3>
-                     <ul class="list-none ml-3 space-y-1"> {/* Added space-y-1 */}
+                     <ul class="list-none ml-3 space-y-1"> <!-- Slight separation between entries. -->
                         <li>Approx. 68% of data within 1 std dev of the mean (<code>&mu; &plusmn; &sigma;</code>).</li>
                         <li>Approx. 95% of data within 2 std dev of the mean (<code>&mu; &plusmn; 2&sigma;</code>).</li>
                         <li>Approx. 99.7% of data within 3 std dev of the mean (<code>&mu; &plusmn; 3&sigma;</code>).</li>
                      </ul>
                  </div>
+            </div>
             </div>
         </div>
 
