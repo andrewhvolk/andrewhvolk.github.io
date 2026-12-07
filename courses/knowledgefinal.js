@@ -46,8 +46,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   /* ---------- rendering ---------- */
   var root = document.getElementById('review');
+  var actions = window.math114ReviewActions;
+  var navigation = actions.questionNavigation(root, function () { return state.filter; }, applyFilter);
 
   function render() {
+    navigation.clear();
     root.innerHTML = '';
     var number = 0;
     TOPICS.forEach(function (topic, ti) {
@@ -63,8 +66,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       root.appendChild(h);
       questions.forEach(function (q) {
         number += 1;
-        var pick = chooser(state.seed, ti * 100 + originalOrder.indexOf(q) + 1);
-        var art = buildItem(q, q.make(pick), number);
+        var salt = ti * 100 + originalOrder.indexOf(q) + 1;
+        var art = buildItem(q, number, salt);
         root.appendChild(art);
       });
     });
@@ -78,8 +81,10 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-  function buildItem(q, data, number) {
+  function buildItem(q, number, salt) {
     var st = itemState(q.id);
+    function make(seed) { return q.make(chooser(seed, salt)); }
+    var data = make(st.variantSeed || state.seed);
     if (st.status === 'shown') st.viewed = true;
     if (q.kind === 'check' && st.status === 'correct' &&
         !data.parts.every(function (part, index) { return gradeAnswer(st.inputs['p' + index] || '', part).correct; })) {
@@ -88,6 +93,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     var art = el('article', 'gr-item');
     art.id = 'q-' + q.id;
     var head = el('h3');
+    head.tabIndex = -1;
     head.appendChild(el('span', 'gr-num', number + '.'));
     head.appendChild(el('span', null, q.title));
     var badge = el('span', 'gr-badge'); head.appendChild(badge);
@@ -96,21 +102,24 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     if (data.visual) art.appendChild(el('div', null, data.visual));
     var solId = 'sol-' + q.id;
     var controls = el('div', 'gr-controls');
-    var feedback = el('div', 'gr-feedback'); feedback.setAttribute('aria-live', 'polite');
+    var feedback = el('div', 'gr-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    feedback.setAttribute('aria-atomic', 'true');
     var marks = [];
 
     if (q.kind === 'check') {
       var parts = el('div', 'gr-parts');
       data.parts.forEach(function (p, pi) {
         var key = 'p' + pi, row = el('div', 'gr-part'), mark = el('span', 'gr-mark');
-        mark.setAttribute('aria-hidden', 'true');
+        mark.id = 'feedback-' + q.id + '-' + pi;
+        var field;
         if (p.type === 'n') {
           var inputId = 'in-' + q.id + '-' + pi;
           var lab = el('label', null, p.label); lab.htmlFor = inputId;
           var inp = document.createElement('input');
           inp.type = 'text'; inp.inputMode = 'decimal'; inp.id = inputId; inp.autocomplete = 'off';
           inp.value = st.inputs[key] || '';
-          inp.addEventListener('input', function () { answerChanged(key, inp.value, mark); });
+          inp.addEventListener('input', function () { answerChanged(key, inp.value, field); });
           inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
           row.appendChild(lab);
           row.appendChild(inp);
@@ -120,21 +129,26 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
             inp.setAttribute('aria-describedby', unit.id);
             row.appendChild(unit);
           }
-          marks.push({ p: p, mark: mark, get: function () { return inp.value; }, focus: function () { inp.focus(); } });
+          field = actions.fieldFeedback(p, [inp], mark, lab);
+          marks.push({ p: p, field: field, get: function () { return inp.value; }, focus: function () { inp.focus(); } });
         } else {
           var fs = el('fieldset', 'gr-choices');
-          fs.appendChild(el('legend', null, p.label));
+          var legend = el('legend', null, p.label);
+          fs.appendChild(legend);
           var name = 'ch-' + q.id + '-' + pi;
           p.choices.forEach(function (c, ci) {
             var lab2 = el('label', 'gr-choice'), r = document.createElement('input');
             r.type = 'radio'; r.name = name; r.value = String(ci);
             if (st.inputs[key] === String(ci)) r.checked = true;
-            r.addEventListener('change', function () { answerChanged(key, r.value, mark); });
+            r.addEventListener('change', function () { answerChanged(key, r.value, field); });
             lab2.appendChild(r); lab2.appendChild(document.createTextNode(c));
             fs.appendChild(lab2);
           });
           row.appendChild(fs);
-          marks.push({ p: p, mark: mark, get: function () { var c = fs.querySelector('input:checked'); return c ? c.value : ''; }, focus: function () { var f = fs.querySelector('input'); if (f) f.focus(); } });
+          field = actions.fieldFeedback(p, Array.from(fs.querySelectorAll('input')), mark, legend);
+          function selected() { return fs.querySelector('input:checked'); }
+          marks.push({ p: p, field: field, get: function () { var item = selected(); return item ? item.value : ''; },
+            focus: function () { (selected() || fs.querySelector('input')).focus(); } });
         }
         row.appendChild(mark);
         parts.appendChild(row);
@@ -149,6 +163,30 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     showBtn.type = 'button';
     showBtn.setAttribute('aria-expanded', 'false'); showBtn.setAttribute('aria-controls', solId);
     controls.appendChild(showBtn);
+    if (q.kind === 'check' || q.make.length > 0) {
+      var retryBtn = el('button', 'button button-secondary', q.make.length > 0 ? 'Try another version' : 'Retry question');
+      retryBtn.type = 'button';
+      retryBtn.addEventListener('click', function () {
+        var version = q.make.length > 0 ? actions.anotherVersion(make, data) : null;
+        var viewed = !version && st.viewed;
+        state.items[q.id] = {
+          status: viewed ? 'shown' : '', inputs: {}, viewed: Boolean(viewed), marked: st.marked || st.status === 'review',
+          variantSeed: version ? version.seed : st.variantSeed
+        };
+        var replacement = buildItem(q, number, salt);
+        art.replaceWith(replacement);
+        save();
+        updateProgress();
+        navigation.focus(replacement);
+        replacement.querySelector('.gr-feedback').textContent = version ? 'New version ready.' : 'Question ready to retry.';
+      });
+      controls.appendChild(retryBtn);
+    }
+    var nextBtn = el('button', 'button gr-next-question', 'Next question');
+    nextBtn.type = 'button';
+    nextBtn.hidden = true;
+    nextBtn.addEventListener('click', function () { navigation.next(art); });
+    controls.appendChild(nextBtn);
     controls.appendChild(feedback);
     art.appendChild(controls);
 
@@ -190,6 +228,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     });
 
     function setStatus(status) {
+      if (status === 'correct' && st.status !== 'correct') navigation.hold(art);
       st.status = status;
       refreshItem();
     }
@@ -207,10 +246,9 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     }
     showStatus();
 
-    function answerChanged(key, value, mark) {
+    function answerChanged(key, value, field) {
       st.inputs[key] = value;
-      mark.textContent = '';
-      mark.className = 'gr-mark';
+      field.show(null);
       feedback.textContent = '';
       if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
       else save();
@@ -219,8 +257,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     function check() {
       var results = marks.map(function (entry) {
         var result = gradeAnswer(entry.get(), entry.p);
-        entry.mark.textContent = result.empty ? '' : (result.correct ? '✓' : '?');
-        entry.mark.className = 'gr-mark' + (result.empty ? '' : (result.correct ? ' ok' : ' no'));
+        var message = entry.field.show(result);
+        if (message) result.summary = entry.field.name + ': ' + message;
         return result;
       });
       var firstWrong = results.findIndex(function (result) { return !result.correct; });
@@ -234,13 +272,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
         }
         return;
       }
-      if (results.some(function (result) { return result.empty; })) {
-        feedback.textContent = marks.length > 1 ? 'Answer every part, then check again.' : 'Enter an answer first.';
-      } else {
-        var result = results[firstWrong];
-        feedback.textContent = result.invalid ? 'Enter a number in the marked field.' :
-          (result.hint || (marks.length > 1 ? 'Check the marked parts and try again.' : 'Check your setup and try again.'));
-      }
+      var incomplete = results.some(function (result) { return result.empty; });
+      var summary = results.filter(function (result) { return result.summary; })
+        .map(function (result) { return result.summary; }).join(' ');
+      var intro = incomplete && marks.length > 1 ? 'Answer every part, then check again. ' : '';
+      feedback.textContent = intro + summary;
       if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
       var firstEmpty = results.findIndex(function (result) { return result.empty; });
       marks[firstEmpty >= 0 ? firstEmpty : firstWrong].focus();
@@ -253,7 +289,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     var shown = 0;
     root.querySelectorAll('.gr-item').forEach(function (art) {
       var s = art.dataset.status, f = state.filter;
-      var vis = f === 'all' || (f === 'todo' && s !== 'correct') || (f === 'review' && art.dataset.marked === 'true');
+      var held = navigation.keepsVisible(art);
+      var vis = f === 'all' || (f === 'todo' && (s !== 'correct' || held)) || (f === 'review' && art.dataset.marked === 'true');
       art.hidden = !vis; if (vis) shown += 1;
     });
     root.querySelectorAll('.gr-topic').forEach(function (h) {
@@ -276,17 +313,22 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   /* ---------- toolbar ---------- */
   document.getElementById('new-numbers').addEventListener('click', function () {
+    if (actions.hasWork(state.items) && !window.confirm('Replace this practice set? This clears the answers, scores, and review marks in this part.')) return;
     var seed; do { seed = 1 + Math.floor(Math.random() * 1e6); } while (seed === state.seed);
     state = { seed: seed, items: {}, filter: 'all' };
     save(); render();
     document.getElementById('review').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   document.getElementById('reset').addEventListener('click', function () {
+    if (actions.hasWork(state.items) && !window.confirm('Start this part over? This clears its answers, scores, and review marks.')) return;
     state = blank(); save(); render();
   });
   document.getElementById('print').addEventListener('click', function () { window.print(); });
   document.querySelectorAll('.gr-chip').forEach(function (c) {
-    c.addEventListener('click', function () { state.filter = c.dataset.filter; save(); applyFilter(); });
+    c.addEventListener('click', function () {
+      if (state.filter !== c.dataset.filter) navigation.clear();
+      state.filter = c.dataset.filter; save(); applyFilter();
+    });
   });
 
   /* Keep the progress bar just below the site's sticky course bar. */
@@ -299,6 +341,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   document.querySelectorAll('.fr-topics a').forEach(function (link) {
     link.addEventListener('click', function () {
       if (state.filter !== 'all') {
+        navigation.clear();
         state.filter = 'all';
         save();
         applyFilter();

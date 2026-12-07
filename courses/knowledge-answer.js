@@ -66,7 +66,9 @@
     var trap = !correct && part.traps && part.traps.find(function (entry) {
       return matchesNumber(value, entry[0], part.dp);
     });
-    return { correct: correct, hint: trap ? trap[1] : '' };
+    var rounding = !correct && rounded(part.answer, part.dp) !== part.answer &&
+      Math.abs(value - part.answer) <= 10 ** -part.dp;
+    return { correct: correct, hint: trap ? trap[1] : '', rounding: rounding };
   }
 
   var api = { evaluate: evaluate, rounded: rounded };
