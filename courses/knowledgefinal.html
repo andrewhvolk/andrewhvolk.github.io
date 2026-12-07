@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Exam Practice Part 1 | MATH 114 | Prof. Volk's Office</title>
+  <meta name="description" content="MATH 114 final exam practice on units, percentages, budgeting, loans, savings plans, and survey methods.">
+  <link rel="canonical" href="https://andrewhvolk.github.io/courses/knowledgefinal.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Volk's Office">
+  <meta property="og:title" content="MATH 114 Final Exam Practice Part 1 · Units, Finance, and Surveys">
+  <meta property="og:description" content="MATH 114 final exam practice on units, percentages, budgeting, loans, savings plans, and survey methods.">
+  <meta property="og:url" content="https://andrewhvolk.github.io/courses/knowledgefinal.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+  <script src="knowledgefinal-bank.js" defer></script>
+  <script src="knowledgefinal.js" defer></script>
+  <style>
+    .gr-wrap { max-width: 860px; margin: 0 auto; }
+    .gr-toolbar { position: sticky; top: calc(var(--gr-bar-h, 56px) + 0.5rem); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.7rem 1rem; margin: 0 0 1.25rem; background: color-mix(in srgb, var(--bg-surface) 94%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--border-subtle); border-radius: 0.75rem; }
+    .gr-progress { flex: 1 1 220px; min-width: 200px; }
+    .gr-progress__label { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .gr-progress__label strong { color: var(--text-main); }
+    .gr-bar { height: 0.55rem; border-radius: 999px; background: color-mix(in srgb, var(--text-muted) 18%, transparent); overflow: hidden; display: flex; }
+    .gr-bar span { display: block; height: 100%; transition: width 0.25s ease; }
+    .gr-bar .is-correct { background: var(--emerald-main); }
+    .gr-bar .is-shown { background: var(--warning-main); }
+    .gr-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .gr-actions .button { padding: 0.45rem 0.85rem; font-size: 0.9rem; }
+    .gr-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .gr-chip { border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); border-radius: 999px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.88rem; cursor: pointer; }
+    .gr-chip[aria-pressed="true"] { background: var(--primary-main); border-color: var(--primary-main); color: #fff; }
+    .gr-ref { border: 1px solid var(--border-subtle); border-radius: 0.75rem; background: var(--bg-surface); margin: 0 0 1.5rem; }
+    .gr-ref > summary { cursor: pointer; padding: 0.8rem 1.1rem; font-weight: 700; color: var(--primary-main); }
+    .gr-ref__body { padding: 0 1.1rem 1rem; }
+    .gr-ref dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.9rem; font-size: 0.95rem; }
+    .gr-ref dt { font-weight: 700; }
+    .gr-ref dd { margin: 0; font-family: var(--type-meta-family); }
+    .gr-topic { margin: 1.75rem 0 0.6rem; font-size: 1.15rem; color: var(--text-main); border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem; }
+    .gr-item { border: 1px solid var(--border-subtle); border-left: 4px solid var(--border-subtle); border-radius: 0.6rem; background: var(--bg-surface); padding: 0.9rem 1.1rem; margin: 0 0 0.85rem; }
+    .gr-item[data-status="correct"] { border-left-color: var(--emerald-main); }
+    .gr-item[data-status="shown"] { border-left-color: var(--warning-main); }
+    .gr-item[data-marked="true"] { border-left-color: var(--danger-main); }
+    .gr-item h3 { margin: 0 0 0.4rem; font-size: 1rem; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+    .gr-num { color: var(--primary-main); font-variant-numeric: tabular-nums; }
+    .gr-badge { margin-left: auto; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.1rem 0.5rem; border-radius: 999px; }
+    .gr-badge:empty { display: none; }
+    .gr-item[data-status="correct"] .gr-badge { color: var(--emerald-main); border: 1px solid var(--emerald-main); }
+    .gr-item[data-status="shown"] .gr-badge { color: var(--warning-main); border: 1px solid var(--warning-main); }
+    .gr-item[data-marked="true"] .gr-badge { color: var(--danger-main); border: 1px solid var(--danger-main); }
+    .gr-prompt { margin: 0 0 0.6rem; line-height: 1.6; }
+    .gr-parts { display: grid; gap: 0.6rem; margin: 0 0 0.6rem; }
+    .gr-part { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+    .gr-part > label, .gr-part > .gr-part__label { font-weight: 600; }
+    .gr-part input[type="text"] { width: 9.5rem; padding: 0.35rem 0.55rem; border: 1px solid var(--border-subtle); border-radius: 0.4rem; background: var(--bg-surface); color: var(--text-main); font: inherit; }
+    .gr-choices { display: flex; flex-wrap: wrap; gap: 0.35rem; border: 0; padding: 0; margin: 0; }
+    .gr-choices legend { font-weight: 600; margin-bottom: 0.3rem; width: 100%; }
+    .gr-choice { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border-subtle); border-radius: 0.4rem; padding: 0.3rem 0.65rem; cursor: pointer; }
+    .gr-choice:has(input:checked) { border-color: var(--primary-main); background: color-mix(in srgb, var(--primary-main) 10%, var(--bg-surface)); }
+    .gr-unit { color: var(--text-muted); }
+    .gr-mark { font-weight: 700; font-size: 0.9rem; }
+    .gr-mark.ok { color: var(--emerald-main); }
+    .gr-mark.no { color: var(--danger-main); }
+    .gr-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .gr-controls .button { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+    .gr-feedback { font-size: 0.92rem; min-height: 1.2em; }
+    .gr-solution { margin-top: 0.75rem; padding: 0.7rem 0.95rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--primary-main) 7%, var(--bg-surface)); border-left: 3px solid var(--primary-main); line-height: 1.6; }
+    .gr-solution ol, .gr-solution ul { margin: 0.3rem 0 0.4rem 1.25rem; }
+    .gr-solution .gr-final { font-weight: 700; margin: 0.35rem 0 0; }
+    .gr-selfcheck { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.6rem; font-size: 0.92rem; }
+    .gr-empty { color: var(--text-muted); font-style: italic; }
+    @media (max-width: 640px) { .gr-toolbar { position: static; } }
+    @media print {
+      .course-bar, .site-footer, .gr-toolbar, .gr-filter, .gr-controls, .gr-selfcheck, .page-actions, .skip-to-main { display: none !important; }
+      .gr-item { break-inside: avoid; border-left-width: 1px; }
+      .gr-ref[open] { break-inside: avoid; }
+      .gr-part input[type="text"] { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
+    }
+    .gr-ref dd { font-family: inherit; }
+    .fr-topics { gap: 0.45rem 1rem; font-size: 0.92rem; }
+    .gr-topic, #review { scroll-margin-top: calc(var(--gr-bar-h, 56px) + 7rem); }
+    .fr-table { width: auto; border-collapse: collapse; margin: 0.5rem 0 0.85rem; font-variant-numeric: tabular-nums; }
+    .fr-table td, .fr-table th { padding: 0.25rem 0.65rem; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+    .fr-table tbody th { font-weight: normal; }
+    .fr-figure { max-width: 28rem; margin: 0.5rem 0 0.85rem; }
+    .fr-figure svg { display: block; width: 100%; height: auto; }
+    .fr-figure svg text { fill: var(--text-main); font-size: 12px; }
+    .fr-figure details, .fr-figure figcaption, .fr-legend { font-size: 0.9rem; }
+    .fr-figure summary { cursor: pointer; }
+    .fr-grid { stroke: var(--border-subtle); }
+    .fr-axis { fill: none; stroke: var(--text-main); }
+    .fr-line { fill: none; stroke: var(--primary-main); stroke-width: 2.5; }
+    .fr-series-0 { fill: #235a94; background: #235a94; color: #fff; }
+    .fr-series-1 { fill: #986012; background: #986012; color: #fff; }
+    .fr-series-2 { fill: #17684e; background: #17684e; color: #fff; }
+    .fr-figure circle { fill: var(--primary-main); }
+    .fr-figure rect { stroke: var(--text-main); stroke-width: 0.7; }
+    .fr-key { display: inline-block; width: 0.8em; height: 0.8em; border: 1px solid var(--text-main); }
+    .fr-legend { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.35rem 0 0.8rem; }
+    .fr-chart-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.8rem; }
+    .fr-shares { max-width: 32rem; }
+    .fr-shares > div { display: grid; grid-template-columns: 3.2rem 1fr; align-items: center; margin-bottom: 0.25rem; }
+    .fr-stack { display: flex; border: 1px solid var(--text-main); border-radius: 0.3rem; overflow: hidden; }
+    .fr-stack > span { text-align: center; font-size: 0.85rem; padding: 0.2rem 0; }
+    .fr-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .gr-ref dl { display: block; }
+      .gr-ref dt:not(:first-child) { margin-top: 0.55rem; }
+      .gr-topic, #review { scroll-margin-top: calc(var(--gr-bar-h, 56px) + 0.5rem); }
+    }
+    @media print {
+      .fr-series-0, .fr-series-1, .fr-series-2 { print-color-adjust: exact; }
+      .course-sequence-nav { display: none !important; }
+    }
+  </style>
+</head>
+<body data-review-part="1">
+<a class="skip-to-main" href="#main-content">Skip to main content</a>
+<nav class="course-bar" aria-label="Site">
+  <div class="course-bar__inner">
+    <a class="course-bar__back" href="/courses/math114.html#final"><span aria-hidden="true">&larr;</span> MATH 114</a>
+    <a class="course-bar__home" href="/">Andrew H. Volk</a>
+    <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme"></button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="page-hero__inner">
+    <p class="page-hero__eyebrow">MATH 114 · Final Exam Practice · Part 1 of 2</p>
+    <h1>Units, Finance, and Surveys</h1>
+    <p class="page-hero__lede">Practice conversions, percentages, budgeting, savings and loans, and survey methods.</p>
+    <div class="page-actions">
+      <a href="#review" class="button">Start the review</a>
+      <a href="knowledgefinal-part2.html" class="button button-secondary">Part 2 · Graphs, Statistics, and Models</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="site-main">
+  <div class="gr-wrap">
+    <details class="gr-ref" id="reference">
+      <summary>Formula and method reference</summary>
+      <div class="gr-ref__body">
+        <dl>
+          <dt>Unit rates</dt><dd>Divide the measured quantity by its base unit. Multiply by conversion factors so unwanted units cancel.</dd>
+          <dt>Temperature</dt><dd>C = (F − 32) ÷ 1.8 and F = 1.8C + 32</dd>
+          <dt>Scientific notation</dt><dd>a × 10<sup>n</sup>, where 1 ≤ |a| &lt; 10 and n is an integer</dd>
+          <dt>Relative change</dt><dd>(new − original) ÷ original. Multiply by 100 to express it as a percent.</dd>
+          <dt>Weighted average</dt><dd>Multiply each value by its decimal weight and add. The weights sum to 1.</dd>
+          <dt>Prorating</dt><dd>Multiply each bill by its number of payments per year. Divide the annual total by 12 for a monthly average.</dd>
+          <dt>Returns</dt><dd>Total = A/P − 1. Annualized = (A/P)<sup>1/t</sup> − 1 over t years.</dd>
+          <dt>Monthly savings</dt><dd>FV = PMT × [(1 + i)<sup>N</sup> − 1] ÷ i for end-of-month deposits. For a savings goal, PMT = FV × i ÷ [(1 + i)<sup>N</sup> − 1].</dd>
+          <dt>Monthly loan payment</dt><dd>PMT = P × i ÷ [1 − (1 + i)<sup>−N</sup>]. For both payment formulas, i = decimal APR ÷ 12 and N = number of monthly payments.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <div class="gr-toolbar" role="region" aria-label="Review progress and tools">
+      <div class="gr-progress">
+        <div class="gr-progress__label" id="progress-label" aria-live="polite"><strong>0 of 18</strong> correct</div>
+        <div class="gr-bar" aria-hidden="true"><span class="is-correct" id="bar-correct" style="width:0"></span><span class="is-shown" id="bar-shown" style="width:0"></span></div>
+      </div>
+      <div class="gr-actions">
+        <button type="button" class="button" id="new-numbers">New numbers</button>
+        <button type="button" class="button button-secondary" id="reset">Start over</button>
+        <button type="button" class="button button-secondary" id="print">Print</button>
+      </div>
+    </div>
+
+    <div class="gr-filter" role="group" aria-label="Show questions">
+      <button type="button" class="gr-chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="gr-chip" data-filter="todo" aria-pressed="false">Not yet correct</button>
+      <button type="button" class="gr-chip" data-filter="review" aria-pressed="false">Marked to review</button>
+    </div>
+
+    <nav class="gr-filter fr-topics" aria-label="Jump to a topic">
+      <a href="#topic-units">Units</a>
+      <a href="#topic-percent">Percentages</a>
+      <a href="#topic-finance">Savings and loans</a>
+      <a href="#topic-data">Surveys and data types</a>
+    </nav>
+    <div id="review"></div>
+    <noscript><p>This review needs JavaScript to check answers. The <a href="math114-final-review.html">final review hub</a> has course notes and formula references.</p></noscript>
+  </div>
+
+  <nav class="course-sequence-nav" aria-label="MATH 114 navigation">
+    <a href="math114-final-review.html" class="button button-secondary course-sequence-nav__link">&larr; Final review hub</a>
+    <a href="knowledgefinal-part2.html" class="button button-secondary course-sequence-nav__link">Part 2 &rarr;</a>
+    <a href="knowledgegrowth.html" class="button button-secondary course-sequence-nav__link">Growth Models Review &rarr;</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="current-year">2026</span> Andrew H. Volk. Course materials, tools, and academic resources.</p>
+    <nav aria-label="Footer">
+      <a href="/">Courses</a>
+      <a href="/CV.html">About and CV</a>
+      <a href="/club/">Math Club</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://www.youtube.com/learnabundantly">YouTube</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
