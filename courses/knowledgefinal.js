@@ -5,11 +5,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   var LEGACY_STORE = 'math114-final-practice-v1';
   var STORE = LEGACY_STORE + '-part-' + PART;
 
-  function parseNum(raw) {
-    var value = raw.trim().replace(/[−–]/g, '-').replace(/^\$/, '').replace(/%$/, '').trim();
-    if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(value)) return NaN;
-    return Number(value.replace(/,/g, ''));
-  }
+  var gradeAnswer = window.math114Answer.evaluate;
 
   /* Seed 0 gives the starting practice set. */
   function rng(seed) {
@@ -84,6 +80,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   function buildItem(q, data, number) {
     var st = itemState(q.id);
+    if (st.status === 'shown') st.viewed = true;
+    if (q.kind === 'check' && st.status === 'correct' &&
+        !data.parts.every(function (part, index) { return gradeAnswer(st.inputs['p' + index] || '', part).correct; })) {
+      st.status = st.viewed ? 'shown' : '';
+    }
     var art = el('article', 'gr-item');
     art.id = 'q-' + q.id;
     var head = el('h3');
@@ -109,7 +110,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           var inp = document.createElement('input');
           inp.type = 'text'; inp.inputMode = 'decimal'; inp.id = inputId; inp.autocomplete = 'off';
           inp.value = st.inputs[key] || '';
-          inp.addEventListener('input', function () { st.inputs[key] = inp.value; save(); });
+          inp.addEventListener('input', function () { answerChanged(key, inp.value, mark); });
           inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
           row.appendChild(lab);
           row.appendChild(inp);
@@ -128,7 +129,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
             var lab2 = el('label', 'gr-choice'), r = document.createElement('input');
             r.type = 'radio'; r.name = name; r.value = String(ci);
             if (st.inputs[key] === String(ci)) r.checked = true;
-            r.addEventListener('change', function () { st.inputs[key] = r.value; save(); });
+            r.addEventListener('change', function () { answerChanged(key, r.value, mark); });
             lab2.appendChild(r); lab2.appendChild(document.createTextNode(c));
             fs.appendChild(lab2);
           });
@@ -181,12 +182,15 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     showBtn.addEventListener('click', function () {
       var open = sol.hidden;
       setSolution(open);
-      if (open && q.kind === 'check' && st.status !== 'correct') setStatus('shown');
+      if (open && q.kind === 'check') {
+        st.viewed = true;
+        if (st.status !== 'correct') setStatus('shown');
+        else save();
+      }
     });
 
-    function setStatus(s) {
-      st.status = s;
-      if (s === 'shown') st.viewed = true;
+    function setStatus(status) {
+      st.status = status;
       refreshItem();
     }
     function refreshItem() {
@@ -203,37 +207,43 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     }
     showStatus();
 
+    function answerChanged(key, value, mark) {
+      st.inputs[key] = value;
+      mark.textContent = '';
+      mark.className = 'gr-mark';
+      feedback.textContent = '';
+      if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
+      else save();
+    }
+
     function check() {
-      var allRight = true, missing = false, firstWrong = null;
-      marks.forEach(function (m) {
-        var raw = m.get(), ok;
-        if (raw === '') { missing = true; ok = false; m.mark.textContent = ''; m.mark.className = 'gr-mark'; if (!firstWrong) firstWrong = m; allRight = false; return; }
-        if (m.p.type === 'n') {
-          var v = parseNum(raw);
-          var displayed = Number(m.p.answer.toLocaleString('en-US', {
-            maximumFractionDigits: m.p.dp, useGrouping: false
-          }));
-          ok = Number.isFinite(v) && (Math.abs(v - m.p.answer) < 0.5 * Math.pow(10, -m.p.dp) || v === displayed);
-          m.invalid = !Number.isFinite(v);
-        } else { ok = Number(raw) === m.p.answer; }
-        m.mark.textContent = ok ? '✓' : '✗';
-        m.mark.className = 'gr-mark ' + (ok ? 'ok' : 'no');
-        if (!ok) { allRight = false; if (!firstWrong) firstWrong = m; }
+      var results = marks.map(function (entry) {
+        var result = gradeAnswer(entry.get(), entry.p);
+        entry.mark.textContent = result.empty ? '' : (result.correct ? '✓' : '?');
+        entry.mark.className = 'gr-mark' + (result.empty ? '' : (result.correct ? ' ok' : ' no'));
+        return result;
       });
-      if (allRight) {
-        feedback.textContent = 'Correct.';
-        if (!st.viewed || st.status === 'correct') setStatus('correct');
-        else { setStatus('shown'); feedback.textContent = 'Correct. You viewed the solution first.'; }
-      } else if (missing && marks.length > 1) {
-        feedback.textContent = 'Answer every part, then check again.';
-      } else if (missing) {
-        feedback.textContent = 'Enter an answer first.';
-      } else {
-        feedback.textContent = firstWrong.invalid ? 'Enter a number in the marked field.' :
-          (marks.length > 1 ? 'Check the marked parts and try again.' : 'Check your setup and try again.');
+      var firstWrong = results.findIndex(function (result) { return !result.correct; });
+      if (firstWrong === -1) {
+        if (st.viewed && st.status !== 'correct') {
+          feedback.textContent = 'Correct. You viewed the solution first.';
+          setStatus('shown');
+        } else {
+          feedback.textContent = 'Correct.';
+          setStatus('correct');
+        }
+        return;
       }
-      if (!allRight && st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
-      if (!allRight && firstWrong) firstWrong.focus();
+      if (results.some(function (result) { return result.empty; })) {
+        feedback.textContent = marks.length > 1 ? 'Answer every part, then check again.' : 'Enter an answer first.';
+      } else {
+        var result = results[firstWrong];
+        feedback.textContent = result.invalid ? 'Enter a number in the marked field.' :
+          (result.hint || (marks.length > 1 ? 'Check the marked parts and try again.' : 'Check your setup and try again.'));
+      }
+      if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
+      var firstEmpty = results.findIndex(function (result) { return result.empty; });
+      marks[firstEmpty >= 0 ? firstEmpty : firstWrong].focus();
     }
 
     return art;

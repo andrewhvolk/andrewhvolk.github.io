@@ -119,7 +119,7 @@ window.math114FinalPractice = (() => {
       return {
         prompt: 'Write ' + coefficient + ' × 10<sup>−' + places + '</sup> in ordinary notation. Then express ' +
           fmt(large) + ' as a × 10<sup>n</sup>, with 1 ≤ a &lt; 10.',
-        parts: [number('Ordinary notation', Number(small), places + 2), number('Coefficient a', mantissa, 2),
+        parts: [{ ...number('Ordinary notation', Number(small), places + 2), notation: 'ordinary' }, number('Coefficient a', mantissa, 2),
           number('Exponent n', exponent)],
         solution: 'Move the decimal ' + places + ' places to the left for the negative exponent. For the large number, move it ' +
           exponent + ' places left to get the coefficient.' + result(small + ' and ' + mantissa + ' × 10<sup>' + exponent + '</sup>.')
@@ -294,7 +294,7 @@ window.math114FinalPractice = (() => {
     question('correlation', 'data', 'Direction and strength of correlation', pick => {
       const offset = pick([0, 1, 2], 1), upward = pick([true, false], true);
       const near = [2, 4, 4, 6, 8, 8, 9].map((y, j) => [j + 1, upward ? y + offset : 12 - y - offset]);
-      const loose = [[1, 9], [2, 4], [3, 8], [4, 3], [5, 7], [6, 2], [7, 8]]
+      const loose = [[1, 9], [2, 4], [3, 8], [4, 3], [5, 7], [6, 2], [7, 6]]
         .map(([x, y]) => [x, upward ? y + offset : 12 - y - offset]);
       const options = ['Strong positive', 'Weak positive', 'Strong negative', 'Weak negative', 'No clear correlation'];
       return {
@@ -366,8 +366,8 @@ window.math114FinalPractice = (() => {
           '. For scores of ' + (mean + z * sd) + ' and ' + (mean + z2 * sd) +
           ', calculate each z-score and use the table to find its percentile.',
         visual: table(['z-score', 'Percentile'], lookup),
-        parts: [number('First z-score', z, 2), number('First percentile', p, 2),
-          number('Second z-score', z2, 2), number('Second percentile', p2, 2)],
+        parts: [number('First z-score', z, 2), number('First percentile', p, 2, '%'),
+          number('Second z-score', z2, 2), number('Second percentile', p2, 2, '%')],
         solution: 'Subtract the mean and divide by the standard deviation. The table gives the percentage below each standard score.' +
           result('First: z = ' + z + ', percentile ' + p + '. Second: z = ' + z2 + ', percentile ' + p2 + '.')
       };
