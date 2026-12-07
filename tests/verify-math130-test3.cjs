@@ -69,6 +69,60 @@ const functions={sin:Math.sin,cos:Math.cos,tan:Math.tan,csc:a=>1/Math.sin(a),sec
 const sign = (fn,q) => /^(sin|csc)$/.test(fn)?(q<3?1:-1):/^(cos|sec)$/.test(fn)?([1,4].includes(q)?1:-1):([1,3].includes(q)?1:-1);
 function recompute(g,p) {
     const q=p.q, maths=[...q.matchAll(/\$([^$]+)\$/g)].map(m=>m[1]);let answer;
+    const checkFields = expected => expected.forEach((value,i) => close(p.fields[i].answer,value,g.id+'.'+p.fields[i].id));
+    const tenth = value => Number(value.toFixed(1));
+    if (g.id.startsWith('test3_angle_')) {
+        const raw = texNumber(maths[0]), period = g.id.endsWith('radians') ? 2*Math.PI : 360;
+        const reduced = (raw%period+period)%period, folded = Math.min(reduced,period-reduced);
+        checkFields([raw,raw,Math.min(folded,period/2-folded)]);
+        for (const field of p.fields.slice(0,2)) {
+            const value = skills.parseExact(field.answerText);
+            assert.equal(Math.sign(value),field.sign);
+            close((value-raw)/period,Math.round((value-raw)/period),g.id);
+            assert.ok(Math.abs(value-raw)>0.01);
+        }
+        const alternate = p.fields.map((field,i) => i<2 ? field.answerText+(field.sign>0?'+':'-')+(period===360?'2160':'12*pi') : field.answerText);
+        assert.ok(skills.grade(p,alternate).correct);
+        return;
+    }
+    if (g.id === 'test3_rotation_speed') {
+        const radius=num(q,/is ([\d.]+) ft/), rpm=num(q,/turns (\d+) revolutions/), omega=2*Math.PI*rpm;
+        checkFields([omega,omega*radius,omega*radius*60/5280].map(tenth)); return;
+    }
+    if (g.id === 'test3_exact_from_ratio') {
+        const ratio=texNumber(maths[1].split('=')[1]), missing=Math.sqrt(1-ratio*ratio);
+        checkFields([missing,maths[1].includes('\\sin')?ratio/missing:missing/ratio]); return;
+    }
+    if (g.id === 'test3_exact_lengths') {
+        const hyp=texNumber(maths[0]), angle=deg(texNumber(maths[1]));
+        checkFields([hyp*Math.sin(angle),hyp*Math.cos(angle)]); return;
+    }
+    if (g.id === 'test3_triangle_pair') {
+        const [A,b,a2,c2]=maths.slice(1).map(s=>texNumber(s.split('=')[1]));
+        const A2=Math.asin(a2/c2)*180/Math.PI;
+        checkFields([b*Math.tan(deg(A)),b/Math.cos(deg(A)),90-A,A2,90-A2,Math.sqrt(c2*c2-a2*a2)].map(tenth)); return;
+    }
+    if (g.id === 'test3_vector_graph' || g.id === 'test3_vector_from_graph') {
+        const vectors=[...p.svgAltText.matchAll(/starts at \((-?\d+), (-?\d+)\) and ends at \((-?\d+), (-?\d+)\)/g)]
+            .map(([,x,y,tx,ty])=>[tx-x,ty-y]);
+        assert.equal(vectors.length,g.id==='test3_vector_graph'?3:1);
+        if (vectors.length === 1) {
+            const [[x,y]]=vectors;
+            checkFields([x,y,tenth(Math.hypot(x,y)),tenth(angle(x,y))]);
+        } else {
+            const k=num(q,/and \$(\d+)u/);
+            checkFields([0,1].map(i=>vectors.reduce((sum,v)=>sum+v[i],0))
+                .concat([0,1].map(i=>k*vectors[0][i]-vectors[1][i]+vectors[2][i])));
+            assert.ok(p.solutionSvg);
+        }
+        return;
+    }
+    if (g.id === 'test3_vector_resultant') {
+        const components=maths.slice(0,2).map(s=>s.match(/langle(-?\d+),(-?\d+)/).slice(1).map(Number));
+        const k=maths[2].includes('+')?1:-num(maths[2],/-(\d+)v/);
+        const [x,y]=components[0].map((v,i)=>v+k*components[1][i]);
+        checkFields([x,y,tenth(Math.hypot(x,y)),tenth(angle(x,y))]); return;
+    }
     if (p.parameters) {
         const d=p.parameters;
         if(g.id==='trig_values_from_point'){
@@ -225,6 +279,7 @@ function entries(p) {
     return typeof p.a==='object'?Object.values(p.a).map(String):[String(p.a)];
 }
 function roundedEntries(p) {
+    if(p.exactOnly)return entries(p);
     const round=(v,t)=>t>0?v.toFixed(t===0.05?1:t===0.00005?4:Math.round(-Math.log10(t))):String(v);
     if(p.fields)return p.fields.map(f=>f.inputType==='bearing'?`${f.answer.ns} ${f.answer.angle.toFixed(1)} ${f.answer.ew}`:round(f.answer,f.tolerance));
     if(p.inputType==='bearing'||p.inputType==='choice')return entries(p);
@@ -276,7 +331,10 @@ function validate(g,p){
     }
 }
 
-const ids=new Set(skills.generators.map(g=>g.id));assert.equal(ids.size,37);
+const ids=new Set(skills.generators.map(g=>g.id));assert.equal(ids.size,46);
+const focus=skills.buildTest3Focus(skills.generators);
+assert.equal(focus.length,15);
+assert.equal(new Set(focus.map(g=>g.id)).size,15);
 const checklist=vm.runInNewContext(html.match(/const DEFAULT_CHECKLIST = \[[\s\S]*?\n    \];/)[0]+';DEFAULT_CHECKLIST');
 const quizConfig=vm.runInNewContext(html.match(/const QUIZ_CONFIG = \{[\s\S]*?\n    \};/)[0]+';QUIZ_CONFIG');
 for(const row of checklist)assert.ok(ids.has(row.practiceId),'Missing checklist target '+row.id);
@@ -288,7 +346,8 @@ for(const g of skills.generators){
     for(let i=0;i<3000;i++){
         try{const p=g.generate(skills.mulberry32(seed+i));validate(g,p);prompts.add(p.q);samples.push(p);}catch(e){throw new Error(`${g.id}, seed ${seed+i}: ${e.message}`,{cause:e});}
     }
-    assert.ok(prompts.size>=(targets[g.id]||(g.id==='trig_ratio_variables'?60:g.id==='trig_ratios_several'?200:50)),g.id+' only '+prompts.size+' distinct prompts');
+    const graphVariants={test3_vector_from_graph:1,test3_vector_graph:2,test3_angle_radians:20};
+    assert.ok(prompts.size>=(targets[g.id]||graphVariants[g.id]||(g.id==='trig_ratio_variables'?60:g.id==='trig_ratios_several'?200:50)),g.id+' only '+prompts.size+' distinct prompts');
     const proportion=(predicate,lo,hi)=>{const p=samples.filter(predicate).length/samples.length;assert.ok(p>=lo&&p<=hi,`${g.id}: proportion ${p}, expected ${lo} to ${hi}`);};
     if(['angle_coterminal','reference_angle_deg','reference_angle_rad','angle_terminal_quadrant'].includes(g.id)){
         proportion(p=>{const raw=g.id==='angle_coterminal'?p.baseTheta:g.id==='angle_terminal_quadrant'?p.parameters.degrees:texNumber(p.q.match(/\$([^$]+)\$/)[1])*(g.id.endsWith('_rad')?180/Math.PI:1);return Math.abs(raw)<360;},0.4,0.6);
@@ -388,7 +447,7 @@ for(const shared of [true,false]){
     for(let i=0;i<skills.generators.length;i++)assert.equal(JSON.stringify(ctx.pageSkills.generators[i].generate(skills.mulberry32(99))),JSON.stringify(skills.generators[i].generate(skills.mulberry32(99))));
     for(let run=0;run<100;run++)for(const checkpoint of [5,6,7,8,9,10,13]){
         vm.runInContext(checkpoint===13?'startMockExam()':`startMockQuiz(${checkpoint})`,ctx);
-        const total=vm.runInContext('examState.total',ctx);assert.equal(total,checkpoint===13?20:quizConfig[checkpoint].count);
+        const total=vm.runInContext('examState.total',ctx);assert.equal(total,checkpoint===13?15:quizConfig[checkpoint].count);
         for(let i=0;i<total;i++){
             const p=vm.runInContext('currentQuestion',ctx),e=entries(p);
             const controls=p.fields?p.fields.map((_,i)=>'inp-part-'+i):p.inputType==='vector_mag_dir'?['inp-vmag','inp-vdir']:['vector_xy','two_angle_solutions'].includes(p.inputType)?['inp-vx','inp-vy']:['answer-input'];

@@ -934,7 +934,7 @@
   <div class="container">
     <p class="page-shell-header__eyebrow">Fall 2026 · Prof. Young &amp; Prof. Volk</p>
     <h1>Math 130 — Test 3 Review</h1>
-    <p class="subtitle">Sections 5.1 to 5.3, 5.7, 7.1, and 8.4: trigonometry, right-triangle applications, and vectors. Dates and deadlines are on the <a href="/courses/math130.html#test-3">MATH 130 page</a>.</p>
+    <p class="subtitle">Test 3 review for Sections 5.1–5.3, 7.1, and 8.4. Dates and deadlines are on the <a href="/courses/math130.html#test-3">MATH 130 page</a>.</p>
   </div>
 </header>
 
@@ -951,6 +951,22 @@
 
 <!-- SCHEDULE TAB -->
 <div class="tab-content active" id="tab-slides">
+<section class="card card-tier-primary learning-path" aria-labelledby="test3-focus-title">
+  <header class="learning-path__header">
+    <h2 id="test3-focus-title">What to practice first for Test 3</h2>
+    <p>Use the Fall Quiz 13 skills to prioritize your study. Work on paper, show your setup, and round only the final answer.</p>
+  </header>
+  <ol>
+    <li><strong>Angles and exact trig.</strong> Sketch positive and negative angles, give both coterminal angles and the reference angle, recover exact ratios, and find both solutions of a trig equation.</li>
+    <li><strong>Right triangles and applications.</strong> Solve all missing sides and angles. Practice elevation, both bearing components, angular and linear speed, and triangle area.</li>
+    <li><strong>Vectors.</strong> Read arrows from a grid, add and scale vectors, and find components, magnitude, and direction. Sketch the resultants.</li>
+  </ol>
+  <div class="learning-step__actions">
+    <button type="button" onclick="launchUnitExam()">Start focused Test 3 practice</button>
+    <a href="/pdfs/Quiz13Math130Fall2026.pdf">Open Fall Quiz 13 (PDF)</a>
+    <a href="/130Test4.html">Switch to cumulative final practice</a>
+  </div>
+</section>
 <section class="card card-tier-primary learning-path" aria-labelledby="unit3-path-title">
   <header class="learning-path__header">
     <div class="learning-path__eyebrow">Start here · Unit 3 pathway</div>
@@ -992,7 +1008,7 @@
     <article class="learning-step">
       <div class="learning-step__meta">Step 3 · Unit 3D · Section 8.4</div>
       <h3>Vectors</h3>
-      <p>Focus on components, graph/resultant vectors, magnitude, and direction, including adding two vectors given by magnitude and direction. The Dec 4 virtual lesson covers this section, and take-home Quiz 13 tests it.</p>
+      <p>Practice component form, graphical resultants, magnitude, and direction. Include vectors given by magnitude and direction.</p>
       <div class="learning-step__actions">
         <a class="learning-action--primary" href="slides/Math130Unit3D.html" target="_blank" rel="noopener">Learn with 3D</a>
         <button type="button" onclick="openUnitPractice()">Targeted practice</button>
@@ -1002,7 +1018,7 @@
     <article class="learning-step learning-step--assessment">
       <div class="learning-step__meta">Step 4 · Unit 3E · Quiz 13 and Test 3</div>
       <h3>Cumulative Test 3 readiness</h3>
-      <p>Quiz 13 is a take-home cumulative readiness check, posted Dec 4 and due at the start of class Dec 7. Use it to find and fix weak areas before Test 3 on Dec 9.</p>
+      <p>Use Quiz 13 and the focused practice set to find and fix weak areas before Test 3 on Dec 9.</p>
       <div class="learning-step__actions">
         <a class="learning-action--primary" href="slides/Math130Unit3E.html" target="_blank" rel="noopener">Review with 3E</a>
         <button type="button" onclick="launchUnitExam()">Quiz 13 / Test 3 checkpoint</button>
@@ -1186,13 +1202,13 @@
 <!-- Mock Exam CTA -->
 <div id="exam-cta" class="review-callout review-callout--exam review-callout--highlight">
 <h3 class="review-callout__title review-callout__title--exam">🎯 Quiz 13 / Test 3 Readiness Check</h3>
-<p class="review-callout__body review-callout__body--md">20 mixed Unit 3 review questions from Sections 5.1, 5.2, 5.3, 5.7, 7.1, and 8.4. Take-home Quiz 13 is due at the start of class Dec 7; Test 3 is in class Dec 9 for the full period.</p>
-<button class="btn-primary" id="btn-start-exam" onclick="startMockExam()">Start Cumulative Checkpoint</button>
+<p class="review-callout__body review-callout__body--md">15 generated problems covering the main Quiz 13 skills and a few related applications. Sketch and show work on paper, then use the answer checks and worked solutions to find what to review.</p>
+<button class="btn-primary" id="btn-start-exam" onclick="startMockExam()">Start Focused Test 3 Practice</button>
 </div>
 <!-- Mock Quiz CTA -->
 <div id="quiz-cta" class="review-callout review-callout--highlight u-mb-lg review-callout--padded">
 <h3 class="review-callout__title u-text-center">📝 Mock Quiz Mode</h3>
-<p class="review-callout__body review-callout__body--sm u-text-center"><strong>Quiz 12 (Wed, Dec 2) covers Section 7.1.</strong> It has four 25-point airplane problems: climb time, altitude lost on a descent, distance traveled north or south and east or west on a bearing, and the direct distance and bearing to an airfield. Use the Quiz 12 rehearsal below. <strong>Quiz 13</strong> is a take-home Test 3 readiness check due Dec 7. Dates are on the <a href="/courses/math130.html#test-3">MATH 130 page</a>.</p>
+<p class="review-callout__body review-callout__body--sm u-text-center">Use Quiz 11 for Section 5.3 exact trig and Quiz 12 for Section 7.1 aviation applications. Dates are on the <a href="/courses/math130.html#test-3">MATH 130 page</a>.</p>
 <div class="review-option-grid">
 <button class="btn-secondary review-option-button" onclick="startMockQuiz(5)">
 <div class="review-option-title">Quiz 10 practice — Sections 5.1–5.2</div>
@@ -1212,7 +1228,7 @@
 </button>
 <button id="aviation-practice" class="btn-secondary review-option-button" onclick="startMockQuiz(10)">
 <div class="review-option-title">Quiz 12 rehearsal — Section 7.1</div>
-<div class="review-option-copy">Four problems in the Quiz 12 order: climb time, descent loss, both compass components, and distance with a bearing</div>
+<div class="review-option-copy">Climb time, descent loss, both compass components, and distance with a return bearing</div>
 </button>
 </div>
 <p class="u-text-center"><a href="/pdfs/math130-aviation-quiz-practice.pdf">Print aviation practice and worked answers</a></p>
@@ -1345,7 +1361,7 @@
 </div>
 </div>
 </div>
-<script src="assets/js/math130-test3-skills.js?v=20261120-sh011"></script>
+<script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
 <script>
     // --- ICON REFRESH (debounced to prevent redundant DOM walks) ---
     let _iconTimer = null;
@@ -1600,7 +1616,16 @@
             return actual!==null&&expected!==null&&Math.abs((actual-expected+540)%360-180)<=tolerance+1e-10;
         };
         let parts;
-        if (question.fields) parts = question.fields.map((f, i) => f.inputType==='bearing'?bearingClose(entries[i],f.answer,f.tolerance):close(entries[i], f.answer, f.tolerance));
+        if (question.fields) parts = question.fields.map((field, i) => {
+            if (field.inputType === 'bearing') return bearingClose(entries[i], field.answer, field.tolerance);
+            if (field.period) {
+                const value = parseExact(entries[i]);
+                if (value === null || Math.sign(value) !== field.sign) return false;
+                const turns = Math.round((value - field.answer) / field.period);
+                return turns !== 0 && close(entries[i], field.answer + turns * field.period);
+            }
+            return close(entries[i], field.answer, field.tolerance);
+        });
         else if (question.inputType === 'choice') parts = [String(entries[0]) === question.a];
         else if (question.inputType === 'bearing') {
             parts = [bearingClose(entries[0],question.a,question.tol===undefined?0.1:question.tol)];
@@ -2400,7 +2425,198 @@
         }}
     );
 
+    const exactField = (id, label, answer, answerText = String(answer)) => ({id, label, answer, answerText, tolerance: 0});
+    const tenthField = (id, label, answer) => ({
+        id, label, answer: roundTo(answer, 1), answerText: fixed(answer, 1), tolerance: 0
+    });
+
+    function sketchAndCoterminal(r, radians) {
+        const denominator = radians ? pick(r, [4, 6, 12]) : 180;
+        const n = pick(r, [2, 3, 4, 5, 7, 8, 9].filter(k => (2 * k) % denominator !== 0));
+        const degrees = radians ? -180 * (n + 2 * denominator * int(r, 0, 1)) / denominator : int(r, 15, 75) + 90 * int(r, 1, 6);
+        const ref = getReferenceAngleDegrees(degrees);
+        const angle = value => radians ? piFraction(Math.round(value), 180) : value + '^\\circ';
+        const input = value => radians ? value * Math.PI / 180 : value;
+        const normalized = normalizeDegrees(degrees);
+        const pos = degrees === normalized ? normalized + 360 : normalized;
+        const neg = degrees === normalized - 360 ? normalized - 720 : normalized - 360;
+        const expression = value => radians ? Math.round(value) + '*pi/180' : String(value);
+        const period = input(360), base = input(degrees);
+        return {
+            q: `Sketch $${angle(degrees)}$ in standard position on paper. Give a positive and a negative coterminal angle different from the given angle, then give its reference angle. Use ${radians ? 'exact radians' : 'degrees'}.`,
+            inputType: 'parts', exactOnly: true, entryNote: 'Check your paper sketch against the solution diagram.',
+            fields: [
+                {...exactField('positive', 'Positive coterminal angle', base, expression(pos)), period, sign: 1},
+                {...exactField('negative', 'Negative coterminal angle', base, expression(neg)), period, sign: -1},
+                exactField('reference', 'Reference angle', input(ref), expression(ref))
+            ],
+            solution: `Add or subtract full revolutions. Examples are $${angle(pos)}$ and $${angle(neg)}$. The acute angle to the x-axis is $${angle(ref)}$.`,
+            solutionSvg: createBasicAngleSvg({thetaDeg: degrees, labelText: `${degrees}°`, fallbackText: 'Standard-position sketch for ' + degrees + ' degrees.'})
+        };
+    }
+
+    function plottedVectors(vectors, marker = 'test3-grid-arrow') {
+        const max = Math.max(...vectors.flatMap(({x,y,dx,dy}) => [Math.abs(x),Math.abs(y),Math.abs(x+dx),Math.abs(y+dy)]));
+        const interval = Math.max(1, Math.ceil(max / 8));
+        const point = (x, y) => [150 + 14 * x / interval, 145 - 14 * y / interval];
+        const lines = Array.from({length: 17}, (_, i) => {
+            const at = 38 + i * 14;
+            return `M${at} 33V257 M38 ${at - 5}H262`;
+        }).join(' ');
+        const ticks = [-6, -4, -2, 2, 4, 6].map(t => t * interval).map(t => `<text x="${point(t, 0)[0]}" y="160">${t}</text><text x="135" y="${point(0, t)[1] + 4}">${t}</text>`).join('');
+        const svgAltText = vectors.map(({name, x, y, dx, dy}) => `${name} starts at (${x}, ${y}) and ends at (${x + dx}, ${y + dy}).`).join(' ');
+        const arrows = vectors.map(({name, x, y, dx, dy}) => {
+            const [x1, y1] = point(x, y), [x2, y2] = point(x + dx, y + dy);
+            return dx || dy ? `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--diagram-ray)" stroke-width="3" marker-end="url(#${marker})"/><text x="${(x1 + x2) / 2 + 7}" y="${(y1 + y2) / 2 - 7}">${name}</text>`
+                : `<circle cx="${x1}" cy="${y1}" r="4" fill="var(--diagram-ray)"/><text x="${x1 + 7}" y="${y1 - 7}">${name} (zero)</text>`;
+        }).join('');
+        return {
+            svgAltText,
+            svg: `<svg viewBox="0 0 300 280" width="300" height="280" role="img" aria-label="${svgAltText}"><defs><marker id="${marker}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--diagram-ray)"/></marker></defs><rect width="300" height="280" fill="var(--diagram-bg)"/><path d="${lines}" stroke="var(--diagram-axis-label)" opacity=".25"/><path d="M34 145H266 M150 30V260" stroke="var(--diagram-axis-label)"/><g font-size="12" fill="var(--diagram-axis-label)">${ticks}${arrows}</g></svg>`
+        };
+    }
+
+    definitions.push(
+        {id: 'test3_angle_degrees', section: 'Section 5.1', label: 'Sketch, Coterminal Angles, and Reference Angle (Degrees)', generate: r => sketchAndCoterminal(r, false)},
+        {id: 'test3_angle_radians', section: 'Section 5.1', label: 'Sketch, Coterminal Angles, and Reference Angle (Radians)', generate: r => sketchAndCoterminal(r, true)},
+        {id: 'test3_rotation_speed', section: 'Section 5.1', label: 'Angular and Linear Speed with Unit Conversions', generate: r => {
+            const radius = int(r, 4, 11) / 2, rpm = int(r, 9, 26) * 100;
+            const omega = 2 * Math.PI * rpm, feet = radius * omega, mph = feet * 60 / 5280;
+            return {
+                q: `A blade tip is ${radius} ft from the axis of rotation. The rotor turns ${rpm} revolutions per minute. Find angular speed in rad/min and tip speed in ft/min and mi/h. Round to one decimal place. One mile is 5,280 ft.`,
+                inputType: 'parts', fields: [
+                    tenthField('omega', 'Angular speed (rad/min)', omega), tenthField('feet', 'Tip speed (ft/min)', feet), tenthField('mph', 'Tip speed (mi/h)', mph)
+                ],
+                solution: `Convert revolutions to radians: $\\omega=2\\pi(${rpm})\\approx${fixed(omega,1)}$ rad/min. Then $v=${radius}\\omega\\approx${fixed(feet,1)}$ ft/min. Multiply the unrounded result by $60/5280$ to get ${fixed(mph,1)} mi/h.`
+            };
+        }},
+        {id: 'test3_exact_from_ratio', section: 'Section 5.2', label: 'Derive Two Exact Ratios from One Given Ratio', generate: r => {
+            const hyp = int(r, 7, 21), known = int(r, 3, hyp - 1), squared = hyp * hyp - known * known;
+            const sineGiven = r() < 0.5, other = sineGiven ? 'cos' : 'sin';
+            const tan = sineGiven ? known / Math.sqrt(squared) : Math.sqrt(squared) / known;
+            const tanText = sineGiven ? `${known}/sqrt(${squared})` : `sqrt(${squared})/${known}`;
+            const tanTex = sineGiven ? `\\frac{${known}}{\\sqrt{${squared}}}` : `\\frac{\\sqrt{${squared}}}{${known}}`;
+            return {
+                q: `For acute $\\theta$, $\\${sineGiven ? 'sin' : 'cos'}\\theta=${fraction(known,hyp)}$. Find exact $\\${other}\\theta$ and $\\tan\\theta$. Show an identity or right-triangle setup on paper.`,
+                inputType: 'parts', exactOnly: true, entryNote: 'Use exact fractions and sqrt(...).',
+                fields: [exactField(other, other + ' θ', Math.sqrt(squared) / hyp, `sqrt(${squared})/${hyp}`), exactField('tan', 'tan θ', tan, tanText)],
+                solution: `Take the hypotenuse as ${hyp} and the ${sineGiven ? 'opposite' : 'adjacent'} leg as ${known}. The remaining leg is $\\sqrt{${hyp}^2-${known}^2}=\\sqrt{${squared}}$. Then $\\${other}\\theta=\\frac{\\sqrt{${squared}}}{${hyp}}$ and $\\tan\\theta=${tanTex}$.`
+            };
+        }},
+        {id: 'test3_exact_lengths', section: 'Section 5.2', label: 'Find Two Exact Lengths in a Special Right Triangle', generate: r => {
+            const angle = pick(r, [30, 45, 60]), given = int(r, 5, 23);
+            return {
+                q: `A right triangle has hypotenuse $${given}$ and an acute angle of $${angle}^\\circ$. Find the exact opposite and adjacent lengths. Sketch and label the triangle first.`,
+                inputType: 'parts', exactOnly: true, entryNote: 'Use fractions and sqrt(...).',
+                fields: ['sin', 'cos'].map((fn, i) => {
+                    const sqrt = angle === 45 ? 2 : (fn === 'sin' ? angle === 60 : angle === 30) ? 3 : 1;
+                    return exactField(fn, i ? 'Adjacent length' : 'Opposite length', given * trig(fn, angle * Math.PI / 180), sqrt === 1 ? given + '/2' : given + '*sqrt(' + sqrt + ')/2');
+                }),
+                solution: `Opposite $=${given}\\sin(${angle}^\\circ)=${given}\\cdot${exactSpecial('sin',angle)}$. Adjacent $=${given}\\cos(${angle}^\\circ)=${given}\\cdot${exactSpecial('cos',angle)}$. Multiply and simplify these exact expressions.`
+            };
+        }},
+        {id: 'test3_triangle_pair', section: 'Section 7.1', label: 'Solve Two Right Triangles', generate: r => {
+            const A = int(r, 29, 66), b = int(r, 8, 24), a2 = int(r, 12, 38), c2 = a2 + int(r, 7, 26);
+            const a = b * Math.tan(A * Math.PI / 180), c = Math.hypot(a, b), A2 = Math.asin(a2 / c2) * 180 / Math.PI;
+            const b2 = Math.sqrt(c2 ** 2 - a2 ** 2);
+            return {
+                q: `Solve both right triangles with $C=90^\\circ$. Triangle 1 has $A=${A}^\\circ$ and $b=${b}$. Triangle 2 has $a=${a2}$ and $c=${c2}$. Find all missing sides and angles to one decimal place.`,
+                inputType: 'parts',
+                fields: [
+                    tenthField('a1', 'Triangle 1: side a', a), tenthField('c1', 'Triangle 1: side c', c), tenthField('B1', 'Triangle 1: angle B (degrees)', 90-A),
+                    tenthField('A2', 'Triangle 2: angle A (degrees)', A2), tenthField('B2', 'Triangle 2: angle B (degrees)', 90-A2), tenthField('b2', 'Triangle 2: side b', b2)
+                ],
+                solution: `Triangle 1: $a=b\\tan A\\approx${fixed(a,1)}$, $c=b/\\cos A\\approx${fixed(c,1)}$, $B=90^\\circ-A=${90-A}^\\circ$. Triangle 2: $A=\\sin^{-1}(a/c)\\approx${fixed(A2,1)}^\\circ$, $B=90^\\circ-A\\approx${fixed(90-A2,1)}^\\circ$, $b=\\sqrt{c^2-a^2}\\approx${fixed(b2,1)}$.`
+            };
+        }},
+        {id: 'test3_vector_graph', section: 'Section 8.4', label: 'Read and Combine Vectors on a Grid', generate: r => {
+            const u = {name:'u',x:-6,y:3,dx:int(r,2,4),dy:int(r,-3,2)};
+            const v = {name:'v',x:4,y:-2,dx:int(r,-4,-2),dy:int(r,-3,4)};
+            const w = {name:'w',x:2,y:5,dx:int(r,-3,3),dy:-int(r,1,3)};
+            const scale = pick(r, [2, 3]), plus = [u.dx + v.dx + w.dx, u.dy + v.dy + w.dy];
+            const scaled = [scale * u.dx - v.dx + w.dx, scale * u.dy - v.dy + w.dy];
+            return {
+                q: `Read each arrow’s horizontal and vertical change. Sketch both resultants on paper and enter the components of $u+v+w$ and $${scale}u-v+w$.`,
+                ...plottedVectors([u,v,w]), graphOnly:true, inputType:'parts',
+                fields: [
+                    exactField('sx', 'Sum x-component', plus[0]), exactField('sy', 'Sum y-component', plus[1]),
+                    exactField('tx', 'Scaled sum x-component', scaled[0]), exactField('ty', 'Scaled sum y-component', scaled[1])
+                ],
+                solution: `Head minus tail gives $u=\\langle${u.dx},${u.dy}\\rangle$, $v=\\langle${v.dx},${v.dy}\\rangle$, and $w=\\langle${w.dx},${w.dy}\\rangle$. Add in each coordinate to get $\\langle${plus}\\rangle$. For the scaled sum, stretch $u$ by ${scale}, reverse $v$, then place the three vectors tip-to-tail to get $\\langle${scaled}\\rangle$.`,
+                solutionSvg: plottedVectors([
+                    {name:'Sum',x:0,y:0,dx:plus[0],dy:plus[1]},
+                    {name:'Scaled sum',x:0,y:0,dx:scaled[0],dy:scaled[1]}
+                ], 'test3-resultant-arrow').svg
+            };
+        }},
+        {id: 'test3_vector_resultant', section: 'Section 8.4', label: 'Vector Components, Magnitude, and Direction', generate: r => {
+            const sign = pick(r, [-1, 1]), size = int(r, 2, 7);
+            const ux = sign * size, uy = int(r, 2, 7), vx = -sign * int(r, 1, size - 1), vy = int(r, -7, -1);
+            const k = pick(r, [1, -2, -3]), x = ux + k * vx, y = uy + k * vy;
+            const mag = Math.hypot(x,y), dir = normalizeDegrees(Math.atan2(y,x)*180/Math.PI);
+            const expression = k === 1 ? 'u+v' : `u-${-k}v`;
+            return {
+                q: `Let $u=\\langle${ux},${uy}\\rangle$ and $v=\\langle${vx},${vy}\\rangle$. Sketch $r=${expression}$ on paper. Find its components, magnitude, and standard-position direction angle in $[0^\\circ,360^\\circ)$. Round magnitude and direction to one decimal place.`,
+                inputType:'parts', fields: [exactField('x','Resultant x-component',x), exactField('y','Resultant y-component',y), tenthField('mag','Magnitude',mag), tenthField('dir','Direction (degrees)',dir)],
+                solution:`Scale and add components to get $r=\\langle${x},${y}\\rangle$. Its magnitude is $\\sqrt{${paren(x)}^2+${paren(y)}^2}\\approx${fixed(mag,1)}$. The direction from the positive x-axis is ${fixed(dir,1)}° using the signs of both components.`,
+                solutionSvg: additionSvg(ux,uy,k*vx,k*vy).svg
+            };
+        }},
+        {id: 'test3_vector_from_graph', section: 'Section 8.4', label: 'Read a Vector and Find Its Magnitude and Direction', generate: r => {
+            const x0 = int(r, -3, 3), y0 = int(r, -3, 3);
+            const x = pick(r, [-1, 1]) * int(r, 2, 5), y = pick(r, [-1, 1]) * int(r, 1, 5);
+            const mag = Math.hypot(x,y), dir = normalizeDegrees(Math.atan2(y,x)*180/Math.PI);
+            return {
+                q: 'Read the vector on the grid. Find its components, magnitude, and standard-position direction angle. Round magnitude and direction to one decimal place.',
+                ...plottedVectors([{name:'v',x:x0,y:y0,dx:x,dy:y}]), graphOnly:true, inputType:'parts',
+                fields:[exactField('x','x-component',x), exactField('y','y-component',y), tenthField('mag','Magnitude',mag), tenthField('dir','Direction (degrees)',dir)],
+                solution:`Subtract the tail from the head to get $\\langle${x},${y}\\rangle$. The magnitude is $\\sqrt{x^2+y^2}\\approx${fixed(mag,1)}$. Use the quadrant of the component vector to get direction ${fixed(dir,1)}°.`
+            };
+        }}
+    );
+
+    const TEST3_FOCUS_IDS = [
+        'test3_angle_degrees', 'test3_angle_radians', 'test3_exact_from_ratio', 'test3_exact_lengths',
+        'trig_values_from_point', 'solve_trig_equation_special', 'test3_rotation_speed', 'test3_triangle_pair',
+        'angle_of_elevation', 'aviation_bearing_displacement', 'oblique_triangle_area',
+        'test3_vector_from_graph', 'test3_vector_graph', 'test3_vector_resultant', 'vector_from_mag_dir'
+    ];
+
+    function buildTest3Focus(generators) {
+        return TEST3_FOCUS_IDS.map(id => {
+            const generator = generators.find(entry => entry.id === id);
+            if (!generator) throw Error('Missing Test 3 practice generator: ' + id);
+            if (id !== 'trig_values_from_point' && id !== 'solve_trig_equation_special') return generator;
+            return {...generator, generate(r) {
+                const question = generator.generate(r);
+                question.exactOnly = true;
+                question.q = question.q.replace(' or decimals rounded to 4 places', '').replace('exactly or rounded to 4 decimals', 'in exact radians');
+                if (question.fields) {
+                    const {x,y} = question.parameters;
+                    const radius = 'sqrt(' + (x*x+y*y) + ')';
+                    question.exactInputs = [radius, x === 0 ? '0' : y+'/'+radius, x+'/'+radius, y+'/'+x, radius+'/'+y, radius+'/'+x, x+'/'+y];
+                    question.fields.forEach(field => { field.tolerance = 0; });
+                } else {
+                    question.tol = {x:0, y:0};
+                    if (question.units === 'radians') {
+                        question.exactInputs = Object.values(question.a).map(angle => Math.round(12*angle/Math.PI) + '*pi/12');
+                    }
+                }
+                return question;
+            }};
+        });
+    }
+
     const HINTS = {
+    "test3_angle_degrees":"Add or subtract 360° and measure the acute angle to the horizontal axis.",
+    "test3_angle_radians":"Add or subtract whole multiples of 2π and measure the acute angle to the horizontal axis.",
+    "test3_rotation_speed":"One revolution is 2π radians. Multiply the angular speed by the radius for tip speed.",
+    "test3_exact_from_ratio":"Draw a right triangle from the given ratio. Use the Pythagorean theorem to find the missing leg.",
+    "test3_exact_lengths":"Use the special-angle sine and cosine as exact ratios of the hypotenuse.",
+    "test3_triangle_pair":"Use tangent or cosine for the first triangle and inverse sine for the second. In each, A + B = 90°.",
+    "test3_vector_graph":"Read each vector as head minus tail. Scale or reverse the components before adding.",
+    "test3_vector_resultant":"Apply the scalar to both components, add, then use the resultant’s signs to find its direction.",
+    "test3_vector_from_graph":"Subtract tail coordinates from head coordinates before calculating magnitude or direction.",
     "trig_values_from_point":"Find the positive distance r using the Pythagorean theorem. Use signed x and y in the ratios and their reciprocals.",
     "aviation_climb_time":"The vertical component of airspeed uses sine. Divide the required altitude by vertical speed, then convert the time to minutes.",
     "aviation_descent_loss":"Convert the time to hours, find distance along the flight path, then take its vertical component with sine.",
@@ -2441,7 +2657,7 @@
 };
     const generators = definitions.map(definition => ({...definition, generate(r = Math.random) {
         const question = definition.generate(r);
-        question.hint = HINTS[definition.id];
+        question.hint = question.hint || HINTS[definition.id];
         if (['vector_components','vector_mag_direction'].includes(definition.id)) {
             const coordinates = [...question.svgAltText.matchAll(/\((-?\d+),\s*(-?\d+)\)/g)].map(m=>[Number(m[1]),Number(m[2])]);
             question.parameters = {coordinates};
@@ -2454,7 +2670,7 @@
         return question;
     }}));
 
-    const api = { generators, buildCheckpoint, buildSection53Rehearsal, createBasicAngleSvg, mulberry32, parseExact, grade, roundTo, bearingHeading, piFraction, fraction, radical, signedTerm };
+    const api = { generators, buildCheckpoint, buildTest3Focus, buildSection53Rehearsal, createBasicAngleSvg, mulberry32, parseExact, grade, roundTo, bearingHeading, piFraction, fraction, radical, signedTerm };
     return api;
     })();
     const generators = test3Skills.generators;
@@ -3257,7 +3473,7 @@
             if (isCorrect) {
                 feedback.className = 'feedback correct';
                 feedback.innerHTML = `<i data-lucide="check-circle" style="display:inline-block; vertical-align:middle; margin-right:8px;"></i> Correct! ${partSummary}`;
-                if (examState.paperRehearsal) feedback.innerHTML += `<div class="solution-step"><strong>Check your work:</strong> ${currentQuestion.solution}</div>`;
+                if (examState.paperRehearsal || examState.showWork) feedback.innerHTML += `<div class="solution-step"><strong>Check your work:</strong> ${currentQuestion.solution}</div>`;
             } else {
                 feedback.className = 'feedback incorrect';
                 feedback.innerHTML = `
@@ -3313,12 +3529,7 @@
 
     // --- MOCK EXAM MODE ---
     function startMockExam() {
-        const weights = {};
-        DEFAULT_CHECKLIST.filter(item => !item.cat.includes('Supplementary') || item.id === '8sup_1').forEach(item => {
-            const section = item.id === '8sup_1' ? 'Section 8.4' : item.cat;
-            weights[section] = (weights[section] || 0) + 1;
-        });
-        const selected = test3Skills.buildCheckpoint(generators, {count: 20, weights}, Math.random);
+        const selected = test3Skills.buildTest3Focus(generators);
 
         examState = {
             isActive: true,
@@ -3327,7 +3538,8 @@
             results: {},
             score: 0,
             total: selected.length,
-            label: 'Quiz 13 / Test 3 Cumulative Checkpoint'
+            label: 'Focused Test 3 Practice',
+            showWork: true
         };
 
         document.getElementById('exam-cta').style.display = 'none';
@@ -3337,7 +3549,7 @@
         document.getElementById('exam-progress-bar').style.display = 'block';
         document.getElementById('quiz-active-area').style.display = 'block';
 
-        document.getElementById('exam-mode-label').textContent = 'Quiz 13 / Test 3 Cumulative Checkpoint';
+        document.getElementById('exam-mode-label').textContent = examState.label;
         document.getElementById('btn-exit-exam').style.display = 'inline-block';
 
         loadQuestion();
@@ -3559,8 +3771,8 @@
         const params = new URLSearchParams(window.location.search);
         if (params.get('practice') === 'aviation' || params.get('practice') === 'quiz12') { showTab('practice'); startMockQuiz(10); }
         if (params.get('practice') === 'vectors') { showTab('practice'); startMockQuiz(8); }
-        if (params.get('practice') === 'checkpoint') { showTab('practice'); startMockExam(); }
         if (params.get('practice') === 'quiz11') { showTab('practice'); startMockQuiz(6); }
+        if (params.get('practice') === 'checkpoint') { showTab('practice'); startMockExam(); }
         if (params.get('skill') === 'trig_values_from_point') { showTab('practice'); startQuiz('trig_values_from_point'); }
         if (!window.katex || !window.renderMathInElement) {
             if (window.loadLocalKatexAssets) window.loadLocalKatexAssets();

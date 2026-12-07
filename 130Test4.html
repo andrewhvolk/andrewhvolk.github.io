@@ -399,17 +399,19 @@
     <div id="screen-welcome">
         <div class="eyebrow">Math 130 · Final Exam</div>
         <h2 class="welcome-title">Final Exam Blueprint Practice Lab</h2>
-        <p class="subtle">A question-by-question Math 130 final review generator based on the current practice blueprint. Each mission uses changed parameters and gives immediate feedback. Confirm the official Fall exam coverage and formula sheet in Canvas or in class.</p>
+        <p class="subtle">Practice across all three units. Start with the topics you miss most, then work a full mixed session on paper before entering your answers.</p>
         <div class="answer-directions"><strong>Assessment format:</strong> The final is a paper assessment in class. The date and time are on the <a href="/courses/math130.html#final">MATH 130 page</a>.</div>
-        <div class="topic-list" aria-label="Practice lab topics">
-            <div class="topic-pill">Exact trig values & right triangles</div>
-            <div class="topic-pill">Arc length, sectors & angular speed</div>
-            <div class="topic-pill">Angle conversions: radians, degrees & DMS</div>
-            <div class="topic-pill">Functions, intervals, exponents & quadratics</div>
-            <div class="topic-pill">Area formulas & coordinate geometry</div>
-            <div class="topic-pill">Logs, compound interest & applications</div>
-            <div class="topic-pill">Projectiles, rational equations & vectors</div>
-        </div>
+        <fieldset>
+            <legend>Choose what to practice</legend>
+            <label for="final-topic">Start with a full review or focus on a topic</label>
+            <select id="final-topic">
+                <option value="all">Full cumulative review</option>
+                <option value="trig">Exact trig, right triangles, bearings, and vectors</option>
+                <option value="geometry">Angle units, circles, speed, and geometry</option>
+                <option value="algebra">Algebra, functions, and coordinate geometry</option>
+                <option value="applications">Exponential, logarithmic, and applied models</option>
+            </select>
+        </fieldset>
         <div class="mode-grid" aria-label="Practice mode selection">
             <label class="mode-card"><input type="radio" name="practice-mode" value="study" checked> <strong>Study Mode</strong><br><span class="subtle">Progressive hints, full solutions, unlimited similar problems.</span></label>
             <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Timer, hidden hints first, one scored attempt before review.</span></label>
@@ -426,9 +428,10 @@
             </ul>
         </details>
         <div class="review-actions">
-            <button type="button" onclick="startApp()">Start the Final Exam Practice</button>
+            <button type="button" onclick="startApp()">Start Practice</button>
             <button type="button" id="resume-button" class="hidden" onclick="resumeSavedSession()">Resume Saved Session</button>
             <a class="resource-link" href="/math130_final_lecture.html">Open Guided Final Review</a>
+            <a class="resource-link" href="/130Test3.html?practice=checkpoint">Open Focused Test 3 Practice</a>
             <a class="resource-link" href="/courses/math130.html">Return to MATH 130</a>
         </div>
     </div>
@@ -441,6 +444,7 @@
             <strong>Concept Review:</strong> <span id="mission-intro-hint"></span>
         </div>
         <button type="button" onclick="startProblem()">Let's Go!</button>
+        <button type="button" onclick="returnToTopicMenu()">Practice Menu</button>
     </div>
 
     <div id="screen-problem" class="hidden">
@@ -521,12 +525,13 @@
             </ul>
         </div>
         <p style="font-size: 0.9em; margin-top: 24px;">Show this screen to your instructor if requested, then keep practicing any mission you found challenging.</p>
-        <button type="button" onclick="restartLab()">Practice Again</button>
+        <button type="button" onclick="returnToTopicMenu()">Practice Menu</button>
     </div>
 </div>
 </main>
 </div>
 
+<script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -541,6 +546,7 @@
     let timerId = null;
     let sessionStart = null;
     let currentProblemAttemptCount = 0;
+    let practiceOrder = [];
     const storageKey = "math130Test4PracticeState";
 
     function randInt(min, max) {
@@ -634,19 +640,16 @@
     }
 
     function evalLinearExpression(expr, x, y) {
-        let cleaned = String(expr)
-            .replace(/−/g, "-")
-            .replace(/(?<![a-z0-9)])-/g, "+-")
-            .replace(/^\+/, "");
-        if (!cleaned) return NaN;
-        return cleaned.split("+").filter(Boolean).reduce((sum, term) => {
-            const variable = term.includes("x") ? "x" : term.includes("y") ? "y" : null;
-            if (!variable) return sum + (parseNumber(term) ?? NaN);
-            const coeffText = term.replace(variable, "");
-            let coeff = 1;
-            if (coeffText === "-") coeff = -1;
-            else if (coeffText && coeffText !== "+") coeff = parseNumber(coeffText);
-            return sum + coeff * (variable === "x" ? x : y);
+        const cleaned = String(expr).replace(/[−–]/g, "-").replace(/\*/g, "");
+        const terms = cleaned.match(/[+-]?[^+-]+/g) || [];
+        if (!terms.length || terms.join("") !== cleaned) return NaN;
+        return terms.reduce((sum, term) => {
+            const monomial = term.match(/^([+-]?)([\d./]*)([xy])(?:\/(\d+))?$/);
+            if (!monomial) return sum + (parseNumber(term) ?? NaN);
+            const [, sign, coefficient, variable, denominator] = monomial;
+            const factor = coefficient ? parseNumber(coefficient) : 1;
+            if (factor === null || Number(denominator) === 0) return NaN;
+            return sum + (sign === "-" ? -1 : 1) * factor * (variable === "x" ? x : y) / (denominator || 1);
         }, 0);
     }
 
@@ -666,11 +669,14 @@
         const pivot = b.findIndex(v => Math.abs(v) > 0.001);
         if (pivot === -1) return false;
         const ratio = a[pivot] / b[pivot];
-        return a.every((v, i) => Math.abs(v - ratio * b[i]) < 0.001);
+        return Math.abs(ratio) > 1e-9 && a.every((v, i) => Math.abs(v - ratio * b[i]) < 0.001);
     }
 
     function solutionSetEquivalent(input, expected) {
-        const read = text => normalizeText(text).replace(/[{}]/g, "").split(",").map(parseNumber).filter(v => v !== null).sort((a, b) => a - b);
+        const read = text => {
+            const values = normalizeText(text).split(",").map(parseNumber);
+            return values.includes(null) ? [] : values.sort((a, b) => a - b);
+        };
         const a = read(input), b = read(expected);
         return a.length > 0 && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 0.001);
     }
@@ -690,12 +696,21 @@
         });
     }
 
+    function exactAnswerMatches(value, expected, accepted) {
+        if (accepted.includes(normalizeText(value))) return true;
+        if (/\.|\d[eE][+-]?\d/.test(value)) return false;
+        const actual = window.Math130Test3Skills?.parseExact(value);
+        return Number.isFinite(actual) && Math.abs(actual - expected) < 1e-9;
+    }
+
     function getAnswerDirections(problem) {
         if (problem.type === "mc") {
             return "Choose the best answer. After any problem, you can show the solution or generate another version.";
         }
 
         const fields = problem.type === "multi" ? problem.fields : [{ validAnswers: problem.validAnswers }];
+        if (fields.some(field => field.exact)) return "Enter exact fractions or radicals using sqrt(...).";
+        if (fields.some(field => field.bearing)) return "Use a compass heading or a quadrant bearing such as N 34.5 E.";
         const hasTextFields = fields.some(field => field.validAnswers);
         const hasNumericFields = problem.type === "numeric" || fields.some(field => !field.validAnswers);
 
@@ -711,23 +726,27 @@
     const missions = [
         {
             title: "Question 1: Exact Trig Values from a Point",
-            hints: "Find r = √(x²+y²), then use sin = y/r, cos = x/r, tan = y/x, and the reciprocal ratios. Keep the signs from the quadrant.",
+            hints: "Find r = √(x²+y²), then use the signed coordinates and the reciprocal ratios.",
             generateProblem: () => {
-                const points = [[-3, 4], [-5, 12], [8, -15], [-7, -24], [6, -8], [-9, 12], [-8, -15], [5, -12]];
-                const [x, y] = choice(points);
-                const r = Math.sqrt(x * x + y * y);
+                const [x,y] = choice([[-3,5],[-5,12],[8,-13],[-7,-12],[6,-8],[4,9],[-8,-15],[5,-12]]);
+                const square = x*x + y*y, r = Math.sqrt(square);
+                const rt = Number.isInteger(r) ? String(r) : "sqrt(" + square + ")";
+                const ratio = (a,b) => Number.isInteger(r) ? frac(a,b) : (a === r ? rt + "/" + b : a + "/" + rt);
+                const values = [
+                    ["sin",y,r,ratio(y,r)], ["cos",x,r,ratio(x,r)], ["tan",y,x,frac(y,x)],
+                    ["csc",r,y,ratio(r,y)], ["sec",r,x,ratio(r,x)], ["cot",x,y,frac(x,y)]
+                ];
+                const scale = 55 / Math.max(Math.abs(x),Math.abs(y)), px = 150 + scale*x, py = 90 - scale*y;
                 return {
-                    type: "multi",
-                    text: `An angle θ is in standard position and its terminal side passes through P(${x}, ${y}). A right triangle is dropped to the x-axis with horizontal leg |${x}| and vertical leg |${y}|. Find the exact values of all six trig functions.`,
-                    fields: [
-                        { id: "sin", label: "sin θ", validAnswers: [frac(y, r)] },
-                        { id: "cos", label: "cos θ", validAnswers: [frac(x, r)] },
-                        { id: "tan", label: "tan θ", validAnswers: [frac(y, x)] },
-                        { id: "csc", label: "csc θ", validAnswers: [frac(r, y)] },
-                        { id: "sec", label: "sec θ", validAnswers: [frac(r, x)] },
-                        { id: "cot", label: "cot θ", validAnswers: [frac(x, y)] }
-                    ],
-                    solution: `r = √(${x}² + ${y}²) = ${r}. Therefore sin θ = ${frac(y, r)}, cos θ = ${frac(x, r)}, tan θ = ${frac(y, x)}, csc θ = ${frac(r, y)}, sec θ = ${frac(r, x)}, and cot θ = ${frac(x, y)}.`
+                    type:"multi",
+                    text:"The terminal side of θ passes through P(" + x + ", " + y + "). Find the exact values of all six trig functions.",
+                    fields:values.map(([id,a,b,form]) => ({id,label:id+" θ",answer:a/b,exact:true,validAnswers:[form,form.replace("sqrt","√")]})),
+                    diagram:'<svg viewBox="0 0 300 180" role="img" aria-label="Terminal side through P(' + x + ', ' + y + ').">' +
+                        '<path d="M50 90H250 M150 10V170" stroke="#94a3b8"/><path d="M150 90L' + px + ' ' + py +
+                        'V90Z" fill="none" stroke="#2563eb" stroke-width="3"/><circle cx="' + px + '" cy="' + py +
+                        '" r="4" fill="#23395d"/><text x="' + (px+9) + '" y="' + (py-8) + '">P(' + x + ', ' + y + ')</text></svg>',
+                    solution:"r = √((" + x + ")² + (" + y + ")²) = " + rt + ". Use signed coordinates: " +
+                        values.map(([name,,,form]) => name + " θ = " + form).join(", ") + "."
                 };
             }
         },
@@ -792,12 +811,14 @@
             hints: "One wingtip travels in a circle with radius equal to half the wingspan. Convert degrees per second to radians per second before using v = rω.",
             generateProblem: () => {
                 const speed = choice([60, 90, 120, 150, 180]);
-                const span = choice([28, 32, 36, 40, 44]);
-                const radius = span / 2;
+                const feet = choice([27,31,36,39,44]), inches = choice([2,3,5,7,9]);
+                const radius = (feet + inches/12) / 2;
                 const omega = speed * Math.PI / 180;
                 const fps = radius * omega;
                 const mph = fps * 3600 / 5280;
-                return { type: "multi", text: `A trainer aircraft has maximum roll rate ${speed}° per second and wingspan ${span} ft. Find one wingtip's linear speed in ft/s and mph.`, fields: [{ id: "fps", label: "ft/s", answer: round(fps), tolerance: 0.05 }, { id: "mph", label: "mph", answer: round(mph), tolerance: 0.05 }], solution: `Radius = ${radius} ft and ω = ${speed}π/180 = ${round(omega, 3)} rad/s. v = rω = ${round(fps)} ft/s. Convert: ${round(fps)}·3600/5280 = ${round(mph)} mph.` };
+                return {type:"multi",text:`A trainer aircraft rolls at ${speed}° per second. Its wingspan is ${feet} ft ${inches} in. Find one wingtip's linear speed in ft/s and mi/h. Round to three decimal places.`,
+                    fields:[{id:"fps",label:"ft/s",answer:round(fps,3),tolerance:0.0005},{id:"mph",label:"mi/h",answer:round(mph,3),tolerance:0.0005}],
+                    solution:`Radius = (${feet} + ${inches}/12)/2 ft. Convert the roll rate to ω = ${speed}π/180 rad/s. Then v = rω ≈ ${round(fps,3)} ft/s. Multiply the unrounded speed by 3600/5280 to get ${round(mph,3)} mi/h.`};
             }
         },
         {
@@ -831,7 +852,7 @@
                 const min = randInt(10, 55);
                 const sec = randInt(10, 55);
                 const decimal = deg + min / 60 + sec / 3600;
-                return { type: "numeric", text: `Convert ${deg}° ${min}' ${sec}" to decimal degrees. Round to one decimal place.`, answer: round(decimal), tolerance: 0.05, solution: `${deg} + ${min}/60 + ${sec}/3600 = ${round(decimal)}°.` };
+                return { type: "numeric", text: `Convert ${deg}° ${min}' ${sec}" to decimal degrees. Round to four decimal places.`, answer: round(decimal,4), tolerance: 0.00005, solution: `${deg} + ${min}/60 + ${sec}/3600 = ${round(decimal,4)}°.` };
             }
         },
         {
@@ -840,19 +861,27 @@
             generateProblem: () => {
                 const deg = choice([30, 45, 72, 105, 150, 215]);
                 const rad = deg * Math.PI / 180;
-                return { type: "numeric", text: `Convert ${deg}° to radians as a decimal. Round to two decimal places.`, answer: round(rad, 2), tolerance: 0.005, solution: `${deg}°·π/180 = ${round(rad, 2)} radians.` };
+                return { type: "numeric", text: `Convert ${deg}° to radians as a decimal. Round to three decimal places.`, answer: round(rad, 3), tolerance: 0.0005, solution: `${deg}°·π/180 = ${round(rad, 3)} radians.` };
             }
         },
         {
-            title: "Question 11: Rational Function Domain and Evaluation",
-            hints: "A rational function is undefined where the denominator is zero. Substitute carefully for the shifted input.",
+            title: "Question 11: Rational Function Domain and Symbolic Substitution",
+            hints: "Find where the original denominator is zero. Substitute the shifted expression in every occurrence of x.",
             generateProblem: () => {
-                const k = choice([2, 3, 4, 5, 6]);
-                const d = choice([2, 3, 5, -4, -6]);
-                const a = choice([4, 6, 8, 10]);
-                const x = a - d;
-                const value = k * x / (x + d);
-                return { type: "multi", text: `Let f(x) = ${k}x/(x ${d >= 0 ? "+" : "-"} ${Math.abs(d)}). Part a: find the x-value where f is not defined. Part b: evaluate and simplify f(${a} ${d >= 0 ? "-" : "+"} ${Math.abs(d)}).`, fields: [{ id: "excluded", label: "Undefined input", answer: -d, tolerance: 0.001 }, { id: "value", label: "Function value", answer: round(value, 2), tolerance: 0.01 }], solution: `Denominator zero: x + (${d}) = 0, so x = ${-d}. The requested input is ${a} - (${d}) = ${x}. f(${x}) = ${k}(${x})/(${x}+${d}) = ${round(value, 2)}.` };
+                const k = choice([2,3,4,5,6]), d = choice([2,3,5,-4,-6]), n = -k*d;
+                const signed = value => (value < 0 ? " − " : " + ") + Math.abs(value);
+                return {
+                    type:"multi",
+                    text:"Let f(x) = " + k + "x/(x" + signed(d) + "). Find the excluded x-value. Then express f(a" +
+                        signed(-d) + ") in the form m + n/a, where a ≠ 0.",
+                    fields:[
+                        {id:"excluded",label:"Excluded x",answer:-d,tolerance:0},
+                        {id:"m",label:"Constant term m",answer:k,tolerance:0},
+                        {id:"n",label:"Numerator n",answer:n,tolerance:0}
+                    ],
+                    solution:"The denominator of f(x) is zero when x = " + (-d) + ". After substitution the denominator simplifies to a and the numerator to " +
+                        k + "a" + signed(n) + ". Divide each term by a to get " + k + signed(n) + "/a."
+                };
             }
         },
         {
@@ -897,26 +926,22 @@
             hints: "A negative outside exponent flips the fraction and applies the power to every factor. Final answers should have positive exponents only.",
             generateProblem: () => {
                 const a = randInt(1, 3), b = randInt(2, 4), c = randInt(1, 3), n = choice([2, 3]);
-                const correct = `${power("x", n * b)}${power("z", n * c)} / ${power("y", n * a)}`;
-                const options = shuffle([
-                    correct,
-                    `${power("y", n * a)} / ${power("x", n * b)}${power("z", n * c)}`,
-                    `${power("x", b)}${power("z", c)} / ${power("y", a)}`,
-                    `${power("x", n * b)}${power("y", n * a)} / ${power("z", n * c)}`
-                ]);
-                return { type: "mc", text: `Simplify ((x${toSuperscript(-b)} y${toSuperscript(a)}) / z${toSuperscript(c)})${toSuperscript(-n)} with positive exponents only.`, options, correct: options.indexOf(correct), solution: `Flip because of the negative outside exponent: (z${toSuperscript(c)} / (x${toSuperscript(-b)}y${toSuperscript(a)}))${toSuperscript(n)} = (${power("x", b)}${power("z", c)} / ${power("y", a)})${toSuperscript(n)} = ${correct}.` };
+                return {type:"multi",text:`Simplify ((x${toSuperscript(-b)} y${toSuperscript(a)}) / z${toSuperscript(c)})${toSuperscript(-n)} using positive exponents only. Write the result as x^p z^q / y^r, then enter the exponents.`,
+                    fields:[{id:"p",label:"p",answer:n*b,tolerance:0},{id:"q",label:"q",answer:n*c,tolerance:0},{id:"r",label:"r",answer:n*a,tolerance:0}],
+                    solution:`Flip the fraction for the negative outside exponent. Moving x to the numerator gives (${power("x",b)}${power("z",c)} / ${power("y",a)})${toSuperscript(n)}. Multiply every exponent by ${n} to get ${power("x",n*b)}${power("z",n*c)} / ${power("y",n*a)}.`};
             }
         },
         {
-            title: "Question 16: Factorable Quadratic Equation",
-            hints: "Factor the monic quadratic into two binomials, then set each factor equal to zero.",
+            title: "Question 16: Quadratic Formula and Irrational Roots",
+            hints: "Compute b² − 4ac and use both signs in the quadratic formula. Keep the radical until the final rounding step.",
             generateProblem: () => {
-                const r1 = choice([-6, -4, -3, 2, 5]);
-                let r2 = choice([-5, -2, 3, 4, 7]);
-                if (r2 === r1) r2 += 1;
-                const b = -(r1 + r2), c = r1 * r2;
-                const low = Math.min(r1, r2), high = Math.max(r1, r2);
-                return { type: "fitb", text: `Solve x² ${b >= 0 ? "+" : "-"} ${Math.abs(b)}x ${c >= 0 ? "+" : "-"} ${Math.abs(c)} = 0. Enter the solution set.`, validAnswers: [`{${low}, ${high}}`, `{${low},${high}}`, `${low},${high}`, `${high},${low}`], solution: `x² ${b >= 0 ? "+" : "-"} ${Math.abs(b)}x ${c >= 0 ? "+" : "-"} ${Math.abs(c)} factors as (x - (${r1}))(x - (${r2})) = 0, so x = ${r1} or x = ${r2}.` };
+                const b = choice([-13,-11,-7,5,9,15]), delta = choice([5,13,17,21]), c = (b*b-delta)/4;
+                const low = (-b-Math.sqrt(delta))/2, high = (-b+Math.sqrt(delta))/2;
+                return {type:"multi", text:"Solve x² " + (b < 0 ? "− " : "+ ") + Math.abs(b) + "x + " + c +
+                    " = 0. Show the exact roots on paper, then enter them from smaller to larger to three decimal places.",
+                    fields:[{id:"low",label:"Smaller root",answer:round(low,3),tolerance:0.0005},{id:"high",label:"Larger root",answer:round(high,3),tolerance:0.0005}],
+                    solution:"The discriminant is (" + b + ")² − 4(" + c + ") = " + delta +
+                        ". The exact roots are (" + (-b) + " ± √" + delta + ")/2, giving approximately " + round(low,3) + " and " + round(high,3) + "."};
             }
         },
         {
@@ -953,7 +978,7 @@
             generateProblem: () => {
                 const b = choice([2, 3, 4, 5]), m = choice([2, 3, 4]), k = choice([2, 3, 5]);
                 const x = Math.pow(b, m) / k;
-                return { type: "numeric", text: `Solve ${logBase(b, `${k}x`)} = ${m}. Round x to one decimal place.`, answer: round(x), tolerance: 0.05, solution: `Rewrite as ${k}x = ${power(b, m)} = ${Math.pow(b, m)}. Therefore x = ${Math.pow(b, m)}/${k} = ${round(x)}.` };
+                return { type: "numeric", text: `Rewrite ${logBase(b, `${k}x`)} = ${m} in exponential form on paper. Then solve for x to two decimal places.`, answer: round(x,2), tolerance: 0.005, solution: `Rewrite as ${k}x = ${power(b,m)} = ${Math.pow(b,m)}. Therefore x = ${Math.pow(b,m)}/${k} ≈ ${round(x,2)}.` };
             }
         },
         {
@@ -963,7 +988,7 @@
                 const base = choice([2, 3, 5, 7]);
                 const value = choice([10, 18, 25, 40, 75, 100]);
                 const x = Math.log(value) / Math.log(base);
-                return { type: "numeric", text: `Solve ${power(base, "x")} = ${value}. Round x to one decimal place.`, answer: round(x), tolerance: 0.05, solution: `In logarithmic form, x = ${logBase(base, value)} = ln(${value})/ln(${base}) = ${round(x)}.` };
+                return { type: "numeric", text: `Rewrite ${power(base,"x")} = ${value} in logarithmic form on paper. Then solve for x to two decimal places.`, answer: round(x,2), tolerance: 0.005, solution: `In logarithmic form, x = ${logBase(base,value)} = ln(${value})/ln(${base}) ≈ ${round(x,2)}.` };
             }
         },
         {
@@ -991,13 +1016,16 @@
         },
         {
             title: "Question 23: Bearing and Distance to an Airport",
-            hints: "Draw a right triangle. Use the Pythagorean theorem for distance and tangent for the bearing angle east of north.",
+            hints: "Draw the two legs back to the airport. Use the Pythagorean theorem and measure the bearing clockwise from north.",
             generateProblem: () => {
-                const west = choice([12, 18, 24, 30]);
-                const south = choice([5, 9, 14, 20]);
-                const distance = Math.sqrt(west * west + south * south);
-                const angle = Math.atan(west / south) * 180 / Math.PI;
-                return { type: "multi", text: `You are ${west} miles west and ${south} miles south of an airport. Find the straight-line distance to the airport and the bearing angle east of north.`, fields: [{ id: "distance", label: "Distance", answer: round(distance), tolerance: 0.05 }, { id: "bearing", label: "Bearing angle east of north", answer: round(angle), tolerance: 0.05 }], solution: `Distance = √(${west}²+${south}²) = ${round(distance)} miles. From north, tan(θ) = ${west}/${south}, so θ = ${round(angle)}°. Bearing: N ${round(angle)}° E.` };
+                const ew = choice([-1,1]) * choice([12,18,24,30]), ns = choice([-1,1]) * choice([5,9,14,20]);
+                const horizontal = Math.abs(ew), vertical = Math.abs(ns);
+                const distance = Math.hypot(horizontal,vertical);
+                const bearing = (Math.atan2(-ew,-ns)*180/Math.PI+360)%360;
+                const angle = Math.atan2(horizontal,vertical)*180/Math.PI;
+                return {type:"multi",text:`You are ${horizontal} miles ${ew < 0 ? "west" : "east"} and ${vertical} miles ${ns < 0 ? "south" : "north"} of an airport. Find the straight-line distance and the return bearing. Round both to one decimal place.`,
+                    fields:[{id:"distance",label:"Distance (mi)",answer:round(distance),tolerance:0.05},{id:"bearing",label:"Return bearing",answer:bearing,bearing:true}],
+                    solution:`Distance = √(${horizontal}² + ${vertical}²) ≈ ${round(distance)} miles. Reverse both travel directions to return. The angle from the north or south axis is arctan(${horizontal}/${vertical}) ≈ ${round(angle)}°. The return bearing is ${ns < 0 ? "N" : "S"} ${round(angle)}° ${ew < 0 ? "E" : "W"}.`};
             }
         },
         {
@@ -1014,15 +1042,10 @@
             title: "Question 25: Rational Equation",
             hints: "List excluded values first. Clear denominators, solve the resulting equation, then reject any excluded solution.",
             generateProblem: () => {
-                const p = choice([1, 2, 3]);
-                const q = choice([-4, -2, 4, 5]);
-                const x = choice([6, 7, 8, 9]);
-                const a = choice([2, 3, 4, 5]);
-                const c = choice([1, 2, 3]);
-                const constantNum = a * (x - q) + c * (x - p);
-                const constantDen = (x - p) * (x - q);
-                const constant = frac(constantNum, constantDen);
-                return { type: "numeric", text: `Solve the rational equation ${a}/${linearFactor(p)} + ${c}/${linearFactor(q)} = ${constant}. Enter x, and remember to reject excluded values.`, answer: x, tolerance: 0.01, solution: `Excluded values are x = ${p} and x = ${q}. Multiplying by ${linearFactor(p)}${linearFactor(q)} clears denominators: ${a}${linearFactor(q)} + ${c}${linearFactor(p)} = (${constant})${linearFactor(p)}${linearFactor(q)}. Solving gives x = ${x}, which is not excluded.` };
+                const p = choice([1,2,3]), q = choice([-5,-3,5,7]), u = choice([1,3,4]), c = choice([2,3,5]);
+                const numerator = (u+p)*q+c*p, denominator = u+p+c, x = numerator/denominator;
+                return {type:"numeric",text:`Solve (x + ${u})/${linearFactor(p)} + ${c}/${linearFactor(q)} = 1. State excluded values on paper, then enter x as a fraction or round to three decimals.`,
+                    answer:x,tolerance:0.0005,solution:`Exclude x = ${p} and x = ${q}. Subtract 1 from (x + ${u})/${linearFactor(p)} to obtain ${u+p}/${linearFactor(p)}. Clear denominators: ${u+p}${linearFactor(q)} + ${c}${linearFactor(p)} = 0. The result is x = ${frac(numerator,denominator)}, which is allowed.`};
             }
         },
         {
@@ -1041,6 +1064,22 @@
                 if (theta < 0) theta += 360;
                 return { type: "multi", text: `Let u = ⟨${u[0]}, ${u[1]}⟩ and v = ⟨${v[0]}, ${v[1]}⟩. Find r = u + v, |r|, and the direction angle θᵣ from the positive x-axis.`, fields: [{ id: "rx", label: "r x-component", answer: rx, tolerance: 0.001 }, { id: "ry", label: "r y-component", answer: ry, tolerance: 0.001 }, { id: "mag", label: "|r|", answer: round(mag), tolerance: 0.05 }, { id: "theta", label: "θᵣ in degrees", answer: round(theta), tolerance: 0.05 }], solution: `r = ⟨${rx}, ${ry}⟩. |r| = √(${rx}²+${ry}²) = ${round(mag)}. θᵣ = atan2(${ry}, ${rx}) = ${round(theta)}° from the positive x-axis.` };
             }
+        },
+        {
+            title:"Question 27: Parallel Lines and Two Transversals",
+            hints:"Transfer angles along each transversal using the parallel lines. Then use the triangle-angle sum.",
+            generateProblem: () => {
+                const a = randInt(30,49), b = randInt(37,61);
+                const left = 180 - 50 / Math.tan(a*Math.PI/180);
+                const right = 180 + 50 / Math.tan(b*Math.PI/180);
+                return {
+                    type:"multi",
+                    text:`Two transversals form a triangle with the upper of three parallel lines. The upper-left and upper-right inside angles are ${a}° and ${b}°. Find the triangle’s vertex angle γ, the corresponding angle α on the middle parallel for the left transversal, and the corresponding angle β on the bottom parallel for the right transversal.`,
+                    diagram:`<svg viewBox="0 0 360 170" role="img" aria-label="Three horizontal parallel lines. Two transversals meet on the middle line. Angles alpha and beta correspond to the two labeled angles on the top line."><path d="M20 35H340 M20 85H340 M20 135H340" fill="none" stroke="#23395d" stroke-width="2"/><path d="M${left} 35 L${360-left} 135 M${right} 35 L${360-right} 135" fill="none" stroke="#2563eb" stroke-width="3"/><g font-size="13"><text x="${left+15}" y="50">${a}°</text><text x="${right-39}" y="50">${b}°</text><text x="177" y="70">γ</text><text x="194" y="101">α</text><text x="${346-right}" y="151">β</text></g></svg>`,
+                    fields:[{id:"gamma",label:"γ (degrees)",answer:180-a-b,tolerance:0},{id:"alpha",label:"α (degrees)",answer:a,tolerance:0},{id:"beta",label:"β (degrees)",answer:b,tolerance:0}],
+                    solution:`Corresponding angles give α = ${a}° and β = ${b}°. The triangle’s third angle is γ = 180° − ${a}° − ${b}° = ${180-a-b}°.`
+                };
+            }
         }
     ];
 
@@ -1048,22 +1087,32 @@
         return missions.map(() => ({ attempts: 0, correct: 0, firstTryCorrect: 0, stuck: 0, misses: 0 }));
     }
 
+    const topicMissions = {
+        trig: [1,2,22,23,26],
+        geometry: [3,4,5,6,7,8,9,10,12,14,18,27],
+        algebra: [11,13,15,16,17,25],
+        applications: [19,20,21,24]
+    };
+    const fullOrder = missions.map((_, index) => index);
+
     function getSelectedMode() {
         return document.querySelector('input[name="practice-mode"]:checked')?.value || "study";
     }
 
     function saveSession() {
-        const state = { currentMissionIndex, correctCount, attemptedCount, practiceMode, missionStats, reviewQueue, sessionStart };
+        const state = { currentMissionIndex, correctCount, attemptedCount, practiceMode, missionStats, reviewQueue, sessionStart, practiceOrder };
         localStorage.setItem(storageKey, JSON.stringify(state));
         updateResumeButton();
     }
 
     function restoreSessionState(state) {
-        currentMissionIndex = state.currentMissionIndex ?? 0;
+        practiceOrder = Array.isArray(state.practiceOrder) && state.practiceOrder.length ? state.practiceOrder : fullOrder;
+        currentMissionIndex = !state.practiceOrder && state.currentMissionIndex === 26 && state.missionStats?.length === 26
+            ? missions.length : state.currentMissionIndex ?? practiceOrder[0];
         correctCount = state.correctCount ?? 0;
         attemptedCount = state.attemptedCount ?? 0;
         practiceMode = state.practiceMode || "study";
-        missionStats = Array.isArray(state.missionStats) && state.missionStats.length === missions.length ? state.missionStats : initialMissionStats();
+        missionStats = initialMissionStats().map((initial,index) => state.missionStats?.[index] || initial);
         reviewQueue = Array.isArray(state.reviewQueue) ? state.reviewQueue : [];
         sessionStart = state.sessionStart || Date.now();
     }
@@ -1138,6 +1187,7 @@
     }
 
     function revealNextHint() {
+        if (practiceMode === "test" && !currentProblemHadAttempt) return;
         const mission = missions[currentMissionIndex];
         const levels = getHintLevels(mission);
         const box = document.getElementById("hint-level");
@@ -1151,6 +1201,7 @@
     }
 
     function classifyInputError(input, field) {
+        if (field.bearing) return "Check the compass directions and the angle measured from north or south.";
         if (field.validAnswers) {
             if (String(input.value).trim() === "") return "This field is blank. Enter the requested notation before submitting.";
             if (field.validAnswers.some(ans => String(ans).includes("=") || String(ans).includes("[") || String(ans).includes("("))) return "The idea may be close, but the notation is not equivalent to the requested equation, interval, or set.";
@@ -1168,7 +1219,12 @@
     function renderProblemDiagram(problem) {
         const target = document.getElementById("problem-diagram");
         const title = missions[currentMissionIndex].title.toLowerCase();
-        let svg = "";
+        let svg = problem.diagram || "";
+        if (svg) {
+            target.innerHTML = svg;
+            target.classList.remove("hidden");
+            return;
+        }
         if (title.includes("trig") || title.includes("right triangle") || title.includes("descent") || title.includes("bearing")) {
             svg = `<svg viewBox="0 0 320 150" role="img"><path d="M40 120 L260 120 L260 35 Z" fill="#dbeafe" stroke="#23395d" stroke-width="3"/><path d="M245 120 L245 105 L260 105" fill="none" stroke="#23395d" stroke-width="2"/><text x="132" y="140">adjacent</text><text x="268" y="82">opposite</text><text x="140" y="70">hypotenuse</text><path d="M72 120 A32 32 0 0 1 96 98" fill="none" stroke="#d97706" stroke-width="3"/></svg>`;
         } else if (title.includes("arc") || title.includes("sector") || title.includes("radians") || title.includes("degrees")) {
@@ -1208,7 +1264,9 @@
             reviewQueue = report.weakest.map(item => item.i);
         }
         if (!reviewQueue.length) return;
-        currentMissionIndex = reviewQueue.shift();
+        practiceOrder = reviewQueue.slice();
+        currentMissionIndex = practiceOrder[0];
+        reviewQueue = [];
         showMissionIntro();
         saveSession();
     }
@@ -1223,16 +1281,17 @@
 
     function renderMissionProgress(targetId) {
         const target = document.getElementById(targetId);
-        target.innerHTML = missions.map((mission, index) => {
-            const state = index < currentMissionIndex ? "done" : index === currentMissionIndex ? "active" : "";
-            return `<span class="mission-dot ${state}" title="${mission.title}">${index + 1}</span>`;
+        const active = practiceOrder.indexOf(currentMissionIndex);
+        target.innerHTML = practiceOrder.map((index, position) => {
+            const state = position < active ? "done" : position === active ? "active" : "";
+            return `<span class="mission-dot ${state}" title="${missions[index].title}">${position + 1}</span>`;
         }).join("");
     }
 
     function updateStats() {
         document.getElementById("stat-correct").innerText = correctCount;
         document.getElementById("stat-attempted").innerText = attemptedCount;
-        document.getElementById("stat-mission").innerText = `${Math.min(currentMissionIndex + 1, missions.length)} / ${missions.length}`;
+        document.getElementById("stat-mission").innerText = `${practiceOrder.indexOf(currentMissionIndex) + 1} / ${practiceOrder.length}`;
         renderMasteryDashboard();
         saveSession();
     }
@@ -1240,8 +1299,11 @@
     function startApp() {
         correctCount = 0;
         attemptedCount = 0;
-        currentMissionIndex = 0;
         practiceMode = getSelectedMode();
+        const topic = document.getElementById("final-topic").value;
+        const selected = topicMissions[topic]?.map(n => n-1) || fullOrder;
+        practiceOrder = practiceMode === "test" ? shuffle(selected) : selected;
+        currentMissionIndex = practiceOrder[0];
         missionStats = initialMissionStats();
         reviewQueue = [];
         sessionStart = Date.now();
@@ -1258,9 +1320,13 @@
             showCertificate();
             return;
         }
+        if (practiceMode === "test") {
+            startProblem();
+            return;
+        }
         const mission = missions[currentMissionIndex];
         renderMissionProgress("mission-progress-intro");
-        document.getElementById("mission-title").innerText = mission.title;
+        document.getElementById("mission-title").innerText = mission.title.replace(/^Question \d+: /, "");
         document.getElementById("mission-intro-hint").innerText = mission.hints;
         document.getElementById("screen-mission-intro").classList.remove("hidden");
         saveSession();
@@ -1273,8 +1339,10 @@
         updateStats();
         startTimer();
         document.getElementById("screen-problem").classList.remove("hidden");
-        document.getElementById("problem-mission-title").innerText = mission.title;
-        document.getElementById("problem-hint").innerText = practiceMode === "test" ? "Try this without help first; reveal hints only after a serious attempt." : "Try the setup first, then reveal a hint if needed.";
+        document.getElementById("problem-mission-title").innerText = practiceMode === "test"
+            ? `Problem ${practiceOrder.indexOf(currentMissionIndex)+1} of ${practiceOrder.length}`
+            : mission.title.replace(/^Question \d+: /, "");
+        document.getElementById("problem-hint").innerText = practiceMode === "test" ? "Work without hints, then check your answer." : "Try the setup first, then reveal a hint if needed.";
         loadAnother();
     }
 
@@ -1286,7 +1354,7 @@
         const hintBox = document.getElementById("hint-level");
         const hintBtn = document.getElementById("hint-button");
         if (hintBox) { hintBox.innerText = ""; hintBox.classList.add("hidden"); }
-        if (hintBtn) { hintBtn.innerText = "Reveal Hint 1"; hintBtn.disabled = false; }
+        if (hintBtn) { hintBtn.innerText = "Reveal Hint 1"; hintBtn.disabled = practiceMode === "test"; }
         document.getElementById("feedback").innerText = "";
         document.getElementById("solution").classList.add("hidden");
         document.getElementById("solution").innerHTML = "";
@@ -1458,7 +1526,12 @@
         fields.forEach(field => {
             const input = document.getElementById(`input-${field.id}`);
             let ok = false;
-            if (field.validAnswers) {
+            if (field.exact) {
+                ok = exactAnswerMatches(input.value, field.answer, field.validAnswers);
+            } else if (field.bearing) {
+                const bearing = window.Math130Test3Skills?.bearingHeading(input.value);
+                ok = Number.isFinite(bearing) && Math.abs((bearing-field.answer+540)%360-180) <= 0.05 + 1e-10;
+            } else if (field.validAnswers) {
                 ok = textAnswerMatches(input.value, field.validAnswers);
             } else {
                 const value = parseNumber(input.value);
@@ -1489,7 +1562,7 @@
 
     function nextMission() {
         document.getElementById("input-submit").disabled = false;
-        currentMissionIndex++;
+        currentMissionIndex = practiceOrder[practiceOrder.indexOf(currentMissionIndex) + 1] ?? missions.length;
         showMissionIntro();
     }
 
@@ -1503,10 +1576,9 @@
         saveSession();
     }
 
-    function restartLab() {
+    function returnToTopicMenu() {
         hideAll();
         clearInterval(timerId);
-        localStorage.removeItem(storageKey);
         updateResumeButton();
         document.getElementById("screen-welcome").classList.remove("hidden");
     }
