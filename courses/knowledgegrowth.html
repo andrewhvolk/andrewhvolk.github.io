@@ -43,14 +43,14 @@
     .gr-item { border: 1px solid var(--border-subtle); border-left: 4px solid var(--border-subtle); border-radius: 0.6rem; background: var(--bg-surface); padding: 0.9rem 1.1rem; margin: 0 0 0.85rem; }
     .gr-item[data-status="correct"] { border-left-color: var(--emerald-main); }
     .gr-item[data-status="shown"] { border-left-color: var(--warning-main); }
-    .gr-item[data-status="review"] { border-left-color: var(--danger-main); }
+    .gr-item[data-marked="true"] { border-left-color: var(--danger-main); }
     .gr-item h3 { margin: 0 0 0.4rem; font-size: 1rem; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
     .gr-num { color: var(--primary-main); font-variant-numeric: tabular-nums; }
     .gr-badge { margin-left: auto; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.1rem 0.5rem; border-radius: 999px; }
     .gr-badge:empty { display: none; }
     .gr-item[data-status="correct"] .gr-badge { color: var(--emerald-main); border: 1px solid var(--emerald-main); }
     .gr-item[data-status="shown"] .gr-badge { color: var(--warning-main); border: 1px solid var(--warning-main); }
-    .gr-item[data-status="review"] .gr-badge { color: var(--danger-main); border: 1px solid var(--danger-main); }
+    .gr-item[data-marked="true"] .gr-badge { color: var(--danger-main); border: 1px solid var(--danger-main); }
     .gr-prompt { margin: 0 0 0.6rem; line-height: 1.6; }
     .gr-parts { display: grid; gap: 0.6rem; margin: 0 0 0.6rem; }
     .gr-part { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
@@ -189,6 +189,7 @@
     </nav>
   </div>
 </footer>
+<script src="knowledge-answer.js"></script>
 <script>
 document.getElementById('current-year').textContent = new Date().getFullYear();
 (function () {
@@ -206,14 +207,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   function money(x) { return '$' + fmt(x, 2); }
   function dollars(x) { return Math.abs(x - Math.round(x)) < 1e-9 ? '$' + fmt(x, 0) : money(x); }
   function sup(e) { return '<sup>' + e + '</sup>'; }
-  function round(x, dp) { var k = Math.pow(10, dp); return Math.round(x * k) / k; }
-  function parseNum(s) {
-    if (s == null) return NaN;
-    var t = String(s).trim().replace(/[−–]/g, '-').replace(/[$,\s≈~]/g, '').replace(/%$/, '');
-    t = t.replace(/[a-zA-Z]+$/, '');
-    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
-    return parseFloat(t);
-  }
+  var gradeAnswer = window.math114Answer.evaluate;
 
   /* ---------- seeded choices: seed 0 gives the original numbers ---------- */
   function rng(seed) {
@@ -273,7 +267,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     { id: 'mold', topic: 'exp', title: 'Counting doubling periods', kind: 'check', make: function (pick) {
       var n0 = pick([20, 30, 40, 60, 80], 50), per = pick([2, 3, 4, 8], 6), k = pick([3, 4, 5], 4), t = per * k, ans = n0 * Math.pow(2, k);
       return { prompt: 'A mold culture starts with ' + n0 + ' spores and doubles every ' + per + ' hours. How many spores are there after ' + t + ' hours?',
-        parts: [{ type: 'n', label: 'Spores', answer: ans, dp: 0, traps: [[n0 * 2 * k, 'That adds the same amount each period. Doubling multiplies by 2 each period.'], [n0 * Math.pow(2, t), 'Count doubling periods, not hours: divide the time by the doubling time first.']] }],
+        parts: [{ type: 'n', label: 'Spores', unit: 'spores', answer: ans, dp: 0, traps: [[n0 * 2 * k, 'That adds the same amount each period. Doubling multiplies by 2 each period.'], [n0 * Math.pow(2, t), 'Count doubling periods, not hours: divide the time by the doubling time first.']] }],
         solution: '<ol><li>Q<sub>0</sub> = ' + n0 + ' spores and T<sub>double</sub> = ' + per + ' hours, so t/T<sub>double</sub> = ' + t + ' ÷ ' + per + ' = ' + k + ' doublings.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(k) + ' = ' + n0 + ' × ' + Math.pow(2, k) + '.</li></ol><p class="gr-final">' + fmt(ans, 0) + ' spores</p>' }; } },
 
     { id: 'plant', topic: 'exp', title: 'Counting doublings from day 1', kind: 'check', make: function (pick) {
@@ -285,7 +279,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     { id: 'money', topic: 'exp', title: 'Percent growth', kind: 'check', make: function (pick) {
       var P = pick([400, 600, 800, 1000, 1200], 500), r = pick([3, 4, 5, 6], 8), t = pick([2, 4, 5], 3), f = 1 + r / 100, ans = P * Math.pow(f, t);
       return { prompt: 'You start with ' + dollars(P) + ' and it grows by ' + r + '% each year. How much do you have after ' + t + ' years?',
-        parts: [{ type: 'n', label: 'Amount', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[P * (1 + r / 100 * t), 'That adds the same interest every year (linear growth). Each year multiplies by the growth factor.']] }],
+        parts: [{ type: 'n', label: 'Amount', prefix: '$', answer: ans, dp: 2, hint: 'nearest cent', traps: [[P * (1 + r / 100 * t), 'That adds the same interest every year (linear growth). Each year multiplies by the growth factor.']] }],
         solution: '<ol><li>Q<sub>0</sub> = ' + dollars(P) + ' and r = ' + trim(r / 100, 2) + ', so the growth factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(P) + ' × ' + trim(f, 2) + sup(t) + ' ≈ ' + dollars(P) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'fraction', topic: 'exp', title: 'A fractional number of doublings', kind: 'check', make: function (pick) {
@@ -293,7 +287,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       if (t % T === 0) t += 1;
       var ans = A * Math.pow(2, t / T);
       return { prompt: dollars(A) + ' doubles every ' + T + ' years. What is it worth after ' + t + ' years?',
-        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use the time divided by the doubling time as the exponent.']] }],
+        parts: [{ type: 'n', label: 'Value', prefix: '$', answer: ans, dp: 2, hint: 'nearest cent', traps: [[A * Math.pow(2, Math.floor(t / T)), 'The number of doublings does not have to be a whole number. Use the time divided by the doubling time as the exponent.']] }],
         solution: '<ol><li>T<sub>double</sub> = ' + T + ' years, so t/T<sub>double</sub> = ' + t + ' ÷ ' + T + ' = ' + trim(t / T, 4) + '. The number of doublings does not have to be a whole number.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + dollars(A) + ' × 2' + sup(t + '/' + T) + ' ≈ ' + dollars(A) + ' × ' + trim(Math.pow(2, t / T), 4) + '.</li></ol><p class="gr-final">about ' + money(ans) + '</p>' }; } },
 
     { id: 'units', topic: 'exp', title: 'Matching units before you divide', kind: 'check', make: function (pick) {
@@ -301,21 +295,21 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var hrs = Math.floor(total / 60), mins = total % 60, ans = n0 * Math.pow(2, total / per);
       var when = (hrs ? hrs + ' hour' + (hrs > 1 ? 's' : '') : '') + (hrs && mins ? ' ' : '') + (mins ? mins + ' minutes' : '');
       return { prompt: n0 + ' bacteria double every ' + per + ' minutes. About how many are there after ' + when + '?',
-        parts: [{ type: 'n', label: 'Bacteria', answer: Math.round(ans), dp: 0, tol: 1, hint: 'nearest whole number', traps: [[n0 * Math.pow(2, (hrs * 100 + mins) / per), 'Convert the whole time to minutes first; ' + hrs + ' hours is ' + hrs * 60 + ' minutes.']] }],
+        parts: [{ type: 'n', label: 'Bacteria', unit: 'bacteria', answer: ans, dp: 0, hint: 'nearest whole number', traps: [[n0 * Math.pow(2, (hrs * 100 + mins) / per), 'Convert the whole time to minutes first; ' + hrs + ' hours is ' + hrs * 60 + ' minutes.']] }],
         solution: '<ol><li>Match the units: ' + when + ' = ' + total + ' minutes.</li><li>Doublings: t/T<sub>double</sub> = ' + total + ' ÷ ' + per + ' = ' + trim(total / per, 2) + '.</li><li>Q = Q<sub>0</sub> × 2' + sup('t/T<sub>double</sub>') + ' = ' + n0 + ' × 2' + sup(trim(total / per, 2)) + ' ≈ ' + n0 + ' × ' + trim(Math.pow(2, total / per), 2) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' bacteria</p>' }; } },
 
     { id: 'rule70', topic: 'doubling', title: 'Using the Rule of 70', kind: 'check', make: function (pick) {
       var r = pick([2, 4, 7, 10, 3.5], 5), ans = 70 / r;
       return { prompt: 'An investment grows at an average of ' + r + '% per year. Use the Rule of 70 to estimate its doubling time.',
-        parts: [{ type: 'n', label: 'Doubling time', unit: 'years', answer: round(ans, 1), dp: 1, hint: 'one decimal place', traps: [[r / 70, 'Divide 70 by the percent rate, not the rate by 70.'], [70 / (r / 100), 'Use the percent itself (' + r + '), not the decimal.']] }],
+        parts: [{ type: 'n', label: 'Doubling time', unit: 'years', answer: ans, dp: 1, hint: 'one decimal place', traps: [[r / 70, 'Divide 70 by the percent rate, not the rate by 70.'], [70 / (r / 100), 'Use the percent itself (' + r + '), not the decimal.']] }],
         solution: '<p class="gr-formula">T<sub>double</sub> ≈ 70 ÷ P = 70 ÷ ' + r + '</p><p>P is the growth rate written as a percent, not a decimal.</p><p class="gr-final">about ' + trim(ans, 1) + ' years</p>' }; } },
 
     { id: 'factor', topic: 'doubling', title: 'Rule of 70 and the growth factor', kind: 'check', make: function (pick) {
       var r = pick([1, 5, 7, 20, 25], 2), t = pick([10, 15, 30, 40], 20), T = 70 / r, g = Math.pow(2, t / T), valid = r < 15 ? 0 : 1;
       return { prompt: 'A quantity grows ' + r + '% per year. Use the Rule of 70 to find its doubling time and its growth factor over ' + t + ' years. Is the rule reliable here?',
         parts: [
-          { type: 'n', label: 'Doubling time', unit: 'years', answer: round(T, 1), dp: 1, hint: 'one decimal place' },
-          { type: 'n', label: 'Growth factor', answer: round(g, 2), dp: 2, tol: 0.015, hint: 'two decimal places' },
+          { type: 'n', label: 'Doubling time', unit: 'years', answer: T, dp: 1, hint: 'one decimal place' },
+          { type: 'n', label: 'Growth factor', answer: g, dp: 2, hint: 'two decimal places' },
           { type: 'c', label: 'Reliable?', choices: ['Yes', 'No'], answer: valid }
         ],
         solution: '<ol><li>T<sub>double</sub> ≈ 70 ÷ ' + r + ' ≈ ' + trim(T, 1) + ' years.</li><li>Growth factor over t = ' + t + ' years: 2' + sup('t/T<sub>double</sub>') + ' = 2' + sup(t + '/' + trim(T, 2)) + ' ≈ ' + trim(g, 2) + '.</li><li>' + (valid === 0 ? 'Reliable, because ' + r + '% is below about 15%.' : 'Not reliable, because ' + r + '% is above about 15%. The exact doubling time is T<sub>double</sub> = log 2 ÷ log(' + trim(1 + r / 100, 2) + ') ≈ ' + trim(Math.log(2) / Math.log(1 + r / 100), 2) + ' years.') + '</li></ol>' }; } },
@@ -327,7 +321,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     { id: 'halflife', topic: 'decay', title: 'Half-life with a fractional number of periods', kind: 'check', make: function (pick) {
       var m = pick([8, 20, 50, 100], 10), H = pick([10, 20, 40, 8], 30), k = pick([0.5, 2.5, 3.5], 1.5), t = H * k, ans = m * Math.pow(0.5, k);
       return { prompt: m + ' g of an isotope has a half-life of ' + H + ' years. How much remains after ' + t + ' years?',
-        parts: [{ type: 'n', label: 'Remaining', unit: 'g', answer: round(ans, 2), dp: 2, hint: 'two decimal places', traps: [[m * Math.pow(0.5, Math.floor(k)), 'The number of half-lives can be a fraction. Use ' + k + ' as the exponent.']] }],
+        parts: [{ type: 'n', label: 'Remaining', unit: 'g', answer: ans, dp: 2, hint: 'two decimal places', traps: [[m * Math.pow(0.5, Math.floor(k)), 'The number of half-lives can be a fraction. Use ' + k + ' as the exponent.']] }],
         solution: '<ol><li>Q<sub>0</sub> = ' + m + ' g and T<sub>half</sub> = ' + H + ' years, so t/T<sub>half</sub> = ' + t + ' ÷ ' + H + ' = ' + k + ' half-lives.</li><li>Q = Q<sub>0</sub> × (1/2)' + sup('t/T<sub>half</sub>') + ' = ' + m + ' × (1/2)' + sup(k) + ' ≈ ' + m + ' × ' + trim(Math.pow(0.5, k), 4) + '.</li></ol><p class="gr-final">about ' + trim(ans, 2) + ' g</p>' }; } },
 
     { id: 'car', topic: 'decay', title: 'Percent decay', kind: 'check', make: function (pick) {
@@ -335,7 +329,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       return { prompt: 'A ' + dollars(V) + ' car loses ' + r + '% of its value each year. Is the decay linear or exponential, and what is the car worth after ' + t + ' years?',
         parts: [
           { type: 'c', label: 'Type of decay', choices: ['Linear', 'Exponential'], answer: 1 },
-          { type: 'n', label: 'Value', prefix: '$', answer: round(ans, 2), dp: 2, hint: 'nearest cent', traps: [[V * (1 - r / 100 * t), 'That subtracts the same dollar amount each year (linear). Each year multiplies by the decay factor.']] }
+          { type: 'n', label: 'Value', prefix: '$', answer: ans, dp: 2, hint: 'nearest cent', traps: [[V * (1 - r / 100 * t), 'That subtracts the same dollar amount each year (linear). Each year multiplies by the decay factor.']] }
         ],
         solution: '<ol><li>The car loses the same <em>percent</em> each year, a relative change, so the decay is exponential.</li><li>r = −' + trim(r / 100, 2) + ', so the decay factor is 1 + r = ' + trim(f, 2) + '.</li><li>Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' = ' + dollars(V) + ' × ' + trim(f, 2) + sup(t) + ' = ' + dollars(V) + ' × ' + trim(Math.pow(f, t), 6) + '.</li></ol><p class="gr-final">exponential; ' + money(ans) + '</p>' }; } },
 
@@ -348,7 +342,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     { id: 'perday', topic: 'rates', title: 'Converting a yearly rate', kind: 'check', make: function (pick) {
       var M = pick([0.8, 2.5, 3.1, 1.9], 1.2), ans = M * 1e6 / 365;
       return { prompt: 'A country adds about ' + trim(M, 1) + ' million people per year. About how many people is that per day?',
-        parts: [{ type: 'n', label: 'People per day', answer: Math.round(ans), dp: 0, tol: 2, traps: [[M * 1e6 / 12, 'That is the number per month. A year has 365 days.'], [M * 1e6 / 52, 'That is the number per week. A year has 365 days.']] }],
+        parts: [{ type: 'n', label: 'People per day', unit: 'people per day', answer: ans, dp: 0, hint: 'nearest whole number', traps: [[M * 1e6 / 12, 'That is the number per month. A year has 365 days.'], [M * 1e6 / 52, 'That is the number per week. A year has 365 days.']] }],
         solution: '<ol><li>A year has 365 days.</li><li>' + fmt(M * 1e6, 0) + ' ÷ 365 ≈ ' + fmt(ans, 1) + '.</li></ol><p class="gr-final">about ' + fmt(Math.round(ans), 0) + ' people per day</p>' }; } },
 
     { id: 'powers', topic: 'rates', title: 'Powers of ten', kind: 'check', make: function (pick) {
@@ -364,8 +358,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var simple = P * (1 + r / 100 * Y), comp = P * Math.pow(1 + r / 100, Y);
       return { prompt: 'You invest ' + dollars(P) + ' for ' + Y + ' years at an APR of ' + r + '%. Find the balance with simple interest and with interest compounded once a year. Which balance grows linearly?',
         parts: [
-          { type: 'n', label: 'Simple interest balance', prefix: '$', answer: round(simple, 2), dp: 2, tol: 0.5, traps: [[comp, 'That is the compound interest balance. Simple interest pays ' + r + '% of the original ' + dollars(P) + ' every year.'], [P * r / 100 * Y, 'That is the interest alone. Add it to the principal to get the balance.']] },
-          { type: 'n', label: 'Compound interest balance', prefix: '$', answer: round(comp, 2), dp: 2, tol: 0.5, hint: 'nearest cent', traps: [[simple, 'That is the simple interest balance. Compounding multiplies by 1 + APR each year.']] },
+          { type: 'n', label: 'Simple interest balance', prefix: '$', answer: simple, dp: 2, hint: 'nearest cent', traps: [[comp, 'That is the compound interest balance. Simple interest pays ' + r + '% of the original ' + dollars(P) + ' every year.'], [P * r / 100 * Y, 'That is the interest alone. Add it to the principal to get the balance.']] },
+          { type: 'n', label: 'Compound interest balance', prefix: '$', answer: comp, dp: 2, hint: 'nearest cent', traps: [[simple, 'That is the simple interest balance. Compounding multiplies by 1 + APR each year.']] },
           { type: 'c', label: 'Grows linearly', choices: ['Simple interest', 'Compound interest'], answer: 0 }
         ],
         solution: '<ol><li>Simple interest: ' + dollars(P) + ' × ' + trim(r / 100, 3) + ' × ' + Y + ' = ' + money(P * r / 100 * Y) + ' in interest, so the balance is ' + money(simple) + '. The same ' + money(P * r / 100) + ' is added every year, so the balance grows <strong>linearly</strong>.</li><li>Compound interest: A = P × (1 + APR)' + sup('Y') + ' = ' + dollars(P) + ' × ' + trim(1 + r / 100, 3) + sup(Y) + ' ≈ ' + money(comp) + '. Each year multiplies by ' + trim(1 + r / 100, 3) + ', so the balance grows <strong>exponentially</strong>: this is Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' with Q<sub>0</sub> = ' + dollars(P) + ' and r = ' + trim(r / 100, 3) + '.</li><li>Compounding earns ' + money(comp - simple) + ' more, because each year\'s interest also earns interest.</li></ol><p class="gr-final">simple ' + money(simple) + '; compound ' + money(comp) + '; simple interest grows linearly</p>' }; } },
@@ -375,8 +369,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var i = r / 100 / 12, m = P * Math.pow(1 + i, 12 * Y), a = P * Math.pow(1 + r / 100, Y);
       return { prompt: 'You deposit ' + dollars(P) + ' in an account with an APR of ' + r + '%. Find the balance after ' + Y + ' years if interest is compounded monthly, and if it is compounded once a year.',
         parts: [
-          { type: 'n', label: 'Compounded monthly', prefix: '$', answer: round(m, 2), dp: 2, tol: 0.5, hint: 'nearest cent', traps: [[P * Math.pow(1 + r / 100, 12 * Y), 'Divide the APR by 12 to get the monthly rate before you raise it to a power.'], [P * Math.pow(1 + i, Y), 'The exponent is the number of compounding periods: n × Y = 12 × ' + Y + ' = ' + 12 * Y + '.'], [a, 'That is the balance with yearly compounding.']] },
-          { type: 'n', label: 'Compounded once a year', prefix: '$', answer: round(a, 2), dp: 2, tol: 0.5, hint: 'nearest cent' }
+          { type: 'n', label: 'Compounded monthly', prefix: '$', answer: m, dp: 2, hint: 'nearest cent', traps: [[P * Math.pow(1 + r / 100, 12 * Y), 'Divide the APR by 12 to get the monthly rate before you raise it to a power.'], [P * Math.pow(1 + i, Y), 'The exponent is the number of compounding periods: n × Y = 12 × ' + Y + ' = ' + 12 * Y + '.'], [a, 'That is the balance with yearly compounding.']] },
+          { type: 'n', label: 'Compounded once a year', prefix: '$', answer: a, dp: 2, hint: 'nearest cent' }
         ],
         solution: '<ol><li>Monthly: the rate per month is APR ÷ 12 = ' + trim(r / 100, 4) + ' ÷ 12 ≈ ' + trim(i, 6) + ', and there are n × Y = ' + 12 * Y + ' months. A = ' + dollars(P) + ' × (1 + ' + trim(r / 100, 4) + '/12)' + sup(12 * Y) + ' ≈ ' + money(m) + '.</li><li>Once a year: A = ' + dollars(P) + ' × ' + trim(1 + r / 100, 4) + sup(Y) + ' ≈ ' + money(a) + '.</li><li>Monthly compounding earns ' + money(m - a) + ' more at the same APR. In the model Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ', the rate per period is r = APR/n and the number of periods is t = nY.</li></ol><p class="gr-final">monthly ' + money(m) + '; yearly ' + money(a) + '</p>' }; } },
 
@@ -385,8 +379,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var apy = (Math.pow(1 + r / 100 / n, n) - 1) * 100, cont = (Math.exp(r / 100) - 1) * 100;
       return { prompt: 'A bank offers an APR of ' + r + '% compounded ' + c[2] + '. What is the APY? What would the APY be with continuous compounding at the same APR?',
         parts: [
-          { type: 'n', label: 'APY', unit: '%', answer: round(apy, 2), dp: 2, tol: 0.006, hint: 'two decimal places', traps: [[r, 'That is the APR. The APY includes the effect of compounding, so it is higher whenever interest compounds more than once a year.']] },
-          { type: 'n', label: 'APY with continuous compounding', unit: '%', answer: round(cont, 2), dp: 2, tol: 0.006, hint: 'two decimal places', traps: [[r, 'Continuous compounding gives the largest APY for a given APR. Use e^APR − 1.']] }
+          { type: 'n', label: 'APY', unit: '%', answer: apy, dp: 2, hint: 'two decimal places', traps: [[r, 'That is the APR. The APY includes the effect of compounding, so it is higher whenever interest compounds more than once a year.']] },
+          { type: 'n', label: 'APY with continuous compounding', unit: '%', answer: cont, dp: 2, hint: 'two decimal places', traps: [[r, 'Continuous compounding gives the largest APY for a given APR. Use e^APR − 1.']] }
         ],
         solution: '<ol><li>APY = (1 + APR/n)' + sup('n') + ' − 1 = (1 + ' + trim(r / 100, 3) + '/' + n + ')' + sup(n) + ' − 1 ≈ ' + trim(apy / 100, 5) + ', or ' + trim(apy, 2) + '%.</li><li>Continuous: APY = e' + sup('APR') + ' − 1 = e' + sup(trim(r / 100, 3)) + ' − 1 ≈ ' + trim(cont / 100, 5) + ', or ' + trim(cont, 2) + '%.</li><li>The APY is the actual yearly growth rate: the r in Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' with t in years. Compare accounts by their APY.</li></ol><p class="gr-final">APY ≈ ' + trim(apy, 2) + '%; continuous ≈ ' + trim(cont, 2) + '%</p>' }; } },
 
@@ -394,7 +388,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var c = pick([[20000, 3, 5], [15000, 5, 8], [25000, 6, 18], [50000, 2.5, 20]], [10000, 4, 10]), A = c[0], r = c[1], Y = c[2];
       var f = Math.pow(1 + r / 100 / 12, 12 * Y), P = A / f;
       return { prompt: 'How much must you deposit today, at an APR of ' + r + '% compounded monthly, to have ' + dollars(A) + ' in ' + Y + ' years?',
-        parts: [{ type: 'n', label: 'Deposit today', prefix: '$', answer: round(P, 2), dp: 2, tol: 1, hint: 'nearest cent', traps: [[A * f, 'That grows ' + dollars(A) + ' forward in time. You need the amount that grows into ' + dollars(A) + ', so divide by the growth factor.'], [A / Math.pow(1 + r / 100, Y), 'That compounds once a year. Use the monthly rate APR/12 and 12 × ' + Y + ' periods.']] }],
+        parts: [{ type: 'n', label: 'Deposit today', prefix: '$', answer: P, dp: 2, hint: 'nearest cent', traps: [[A * f, 'That grows ' + dollars(A) + ' forward in time. You need the amount that grows into ' + dollars(A) + ', so divide by the growth factor.'], [A / Math.pow(1 + r / 100, Y), 'That compounds once a year. Use the monthly rate APR/12 and 12 × ' + Y + ' periods.']] }],
         solution: '<ol><li>Solve A = P × (1 + APR/n)' + sup('nY') + ' for P: P = A ÷ (1 + APR/n)' + sup('nY') + '.</li><li>Growth factor: (1 + ' + trim(r / 100, 4) + '/12)' + sup(12 * Y) + ' ≈ ' + trim(f, 5) + '.</li><li>P = ' + dollars(A) + ' ÷ ' + trim(f, 5) + ' ≈ ' + money(P) + '.</li></ol><p>Working backward from a future value runs the exponential model in reverse: the same factor that grows P into A shrinks A back to P.</p><p class="gr-final">about ' + money(P) + '</p>' }; } },
 
     { id: 'returns', topic: 'interest', title: 'Total and annual return', kind: 'check', make: function (pick) {
@@ -402,8 +396,8 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var total = (A - P) / P * 100, annual = (Math.pow(A / P, 1 / Y) - 1) * 100;
       return { prompt: 'An investment of ' + dollars(P) + ' grows to ' + dollars(A) + ' in ' + Y + ' years. What are the total return and the annual return?',
         parts: [
-          { type: 'n', label: 'Total return', unit: '%', answer: round(total, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[A / P * 100, 'That is the ending value as a percent of the start. Subtract the starting amount first: (A − P) ÷ P.']] },
-          { type: 'n', label: 'Annual return', unit: '%', answer: round(annual, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[total / Y, 'Dividing the total return by the number of years ignores compounding. Use (A ÷ P)^(1/Y) − 1.']] }
+          { type: 'n', label: 'Total return', unit: '%', answer: total, dp: 1, hint: 'one decimal place', traps: [[A / P * 100, 'That is the ending value as a percent of the start. Subtract the starting amount first: (A − P) ÷ P.']] },
+          { type: 'n', label: 'Annual return', unit: '%', answer: annual, dp: 1, hint: 'one decimal place', traps: [[total / Y, 'Dividing the total return by the number of years ignores compounding. Use (A ÷ P)^(1/Y) − 1.']] }
         ],
         solution: '<ol><li>Total return = (A − P) ÷ P × 100% = (' + dollars(A) + ' − ' + dollars(P) + ') ÷ ' + dollars(P) + ' × 100% = ' + trim(total, 1) + '%.</li><li>Annual return = (A ÷ P)' + sup('1/Y') + ' − 1 = (' + trim(A / P, 4) + ')' + sup('1/' + Y) + ' − 1 ≈ ' + trim(annual / 100, 4) + ', or ' + trim(annual, 1) + '%.</li><li>The annual return is the yearly rate r in Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ' that turns ' + dollars(P) + ' into ' + dollars(A) + ' in ' + Y + ' years. It is the same skill as finding r from two data points in Module 14.</li></ol><p class="gr-final">total ' + trim(total, 1) + '%; annual about ' + trim(annual, 1) + '%</p>' }; } },
 
@@ -411,16 +405,16 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       var c = pick([[1500, 4500, 5], [8000, 12000, 4], [3000, 6000, 7], [500, 2000, 9]], [2000, 5000, 6]), P = c[0], A = c[1], r = c[2];
       var Y = Math.log(A / P) / Math.log(1 + r / 100), simpleY = (A / P - 1) / (r / 100);
       var doubling = A === 2 * P ? ' The Rule of 70 estimate for doubling, 70 ÷ ' + r + ' = ' + trim(70 / r, 1) + ' years, agrees closely.' : '';
-      return { prompt: 'You invest ' + dollars(P) + ' at an APR of ' + r + '% compounded once a year. How many years until the balance reaches ' + dollars(A) + '?',
-        parts: [{ type: 'n', label: 'Time', unit: 'years', answer: round(Y, 1), dp: 1, tol: 0.06, hint: 'one decimal place', traps: [[simpleY, 'That assumes simple interest, adding the same amount each year. Compound growth gets there sooner.']] }],
+      return { prompt: 'You invest ' + dollars(P) + ' at an APR of ' + r + '% compounded once a year. Using the exponential model, estimate in years when the balance reaches ' + dollars(A) + '.',
+        parts: [{ type: 'n', label: 'Time', unit: 'years', answer: Y, dp: 1, hint: 'one decimal place', traps: [[simpleY, 'That assumes simple interest, adding the same amount each year. Compound growth gets there sooner.']] }],
         solution: '<ol><li>Set ' + dollars(P) + ' × ' + trim(1 + r / 100, 3) + sup('Y') + ' = ' + dollars(A) + ', so ' + trim(1 + r / 100, 3) + sup('Y') + ' = ' + trim(A / P, 4) + '.</li><li>Take logs: Y = log(' + trim(A / P, 4) + ') ÷ log(' + trim(1 + r / 100, 3) + ') ≈ ' + trim(Y, 2) + ' years.' + doubling + '</li><li>This is the formula sheet\'s Years = log(1 + total return) ÷ log(1 + annual return), the same as Module 14\'s t = log(Q/Q<sub>0</sub>) ÷ log(1 + r).</li></ol><p class="gr-final">about ' + trim(Y, 1) + ' years</p>' }; } },
 
     { id: 'dollar', topic: 'interest', title: 'Inflation and the value of a dollar', kind: 'check', make: function (pick) {
       var c = pick([[2, 5], [3, 15], [4, 20], [5.5, 25]], [3.5, 10]), pct = c[0], t = c[1], r = -pct / 100, v = 1000 * Math.pow(1 + r, t);
       return { prompt: 'Suppose inflation causes the value of a dollar to decrease at a rate of ' + pct + '% per year. To model the value with Q = Q<sub>0</sub> × (1 + r)' + sup('t') + ', what is r? What will ' + dollars(1000) + ' of today\'s money be worth after ' + t + ' years?',
         parts: [
-          { type: 'n', label: 'r', answer: round(r, 4), dp: 3, tol: 0.0004, traps: [[-r, 'The value is decreasing, so r is negative.'], [-pct, 'Write the rate as a decimal: ' + pct + '% is ' + trim(pct / 100, 4) + '.'], [1 + r, 'That is the decay factor 1 + r, not r.']] },
-          { type: 'n', label: 'Value', prefix: '$', answer: round(v, 2), dp: 2, tol: 0.5, hint: 'nearest cent' }
+          { type: 'n', label: 'r', answer: r, dp: 3, hint: 'signed decimal rate', traps: [[-r, 'The value is decreasing, so r is negative.'], [-pct, 'Write the rate as a decimal: ' + pct + '% is ' + trim(pct / 100, 4) + '.'], [1 + r, 'That is the decay factor 1 + r, not r.']] },
+          { type: 'n', label: 'Value', prefix: '$', answer: v, dp: 2, hint: 'nearest cent' }
         ],
         solution: '<ol><li>A decrease means r is negative: r = −' + trim(pct / 100, 4) + ', so the decay factor is 1 + r = ' + trim(1 + r, 4) + '.</li><li>Q = ' + dollars(1000) + ' × ' + trim(1 + r, 4) + sup(t) + ' ≈ ' + money(v) + '.</li><li>Inflation is exponential decay of buying power, the same model as a car losing a fixed percent of its value each year.</li></ol><p class="gr-final">r = ' + trim(r, 4) + '; about ' + money(v) + '</p>' }; } }
   ];
@@ -478,6 +472,11 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   function buildItem(q, data, number) {
     var st = itemState(q.id);
+    if (st.status === 'shown') st.viewed = true;
+    if (q.kind === 'check' && st.status === 'correct' &&
+        !data.parts.every(function (part, index) { return gradeAnswer(st.inputs['p' + index] || '', part).correct; })) {
+      st.status = st.viewed ? 'shown' : '';
+    }
     var art = el('article', 'gr-item');
     art.id = 'q-' + q.id; art.dataset.status = st.status;
     var head = el('h3');
@@ -502,7 +501,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
           var inp = document.createElement('input');
           inp.type = 'text'; inp.inputMode = 'decimal'; inp.id = inputId; inp.autocomplete = 'off';
           inp.value = st.inputs[key] || '';
-          inp.addEventListener('input', function () { st.inputs[key] = inp.value; save(); });
+          inp.addEventListener('input', function () { answerChanged(key, inp.value, mark); });
           inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
           row.appendChild(lab);
           if (p.prefix) row.appendChild(el('span', 'gr-unit', p.prefix));
@@ -519,7 +518,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
             var lab2 = el('label', 'gr-choice'), r = document.createElement('input');
             r.type = 'radio'; r.name = name; r.value = String(ci);
             if (st.inputs[key] === String(ci)) r.checked = true;
-            r.addEventListener('change', function () { st.inputs[key] = r.value; save(); });
+            r.addEventListener('change', function () { answerChanged(key, r.value, mark); });
             lab2.appendChild(r); lab2.appendChild(document.createTextNode(c));
             fs.appendChild(lab2);
           });
@@ -553,6 +552,16 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
       sol.appendChild(self);
     }
     art.appendChild(sol);
+    if (q.kind === 'check') {
+      var reviewBtn = el('button', 'button button-secondary', 'Mark to review');
+      reviewBtn.type = 'button';
+      reviewBtn.addEventListener('click', function () {
+        st.marked = !st.marked;
+        refreshItem();
+        feedback.textContent = st.marked ? 'Marked to review.' : 'Review mark removed.';
+      });
+      controls.insertBefore(reviewBtn, feedback);
+    }
 
     function setSolution(open) {
       sol.hidden = !open;
@@ -562,42 +571,68 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     showBtn.addEventListener('click', function () {
       var open = sol.hidden;
       setSolution(open);
-      if (open && q.kind === 'check' && st.status !== 'correct') setStatus('shown');
+      if (open && q.kind === 'check') {
+        st.viewed = true;
+        if (st.status !== 'correct') setStatus('shown');
+        else save();
+      }
     });
 
-    function setStatus(s) { st.status = s; art.dataset.status = s; badgeText(); save(); updateProgress(); }
-    function badgeText() { badge.textContent = { correct: 'Correct', shown: 'Solution viewed', review: 'Review' }[st.status] || ''; }
-    badgeText();
+    function setStatus(status) {
+      st.status = status;
+      refreshItem();
+    }
+    function refreshItem() {
+      showStatus();
+      save();
+      updateProgress();
+    }
+    function showStatus() {
+      art.dataset.status = st.status;
+      art.dataset.marked = String(Boolean(st.marked || st.status === 'review'));
+      if (reviewBtn) reviewBtn.setAttribute('aria-pressed', String(Boolean(st.marked)));
+      var label = { correct: 'Correct', shown: 'Solution viewed', review: 'Review' }[st.status] || '';
+      badge.textContent = [label, st.marked ? 'Review' : ''].filter(Boolean).join(' · ');
+    }
+    showStatus();
+
+    function answerChanged(key, value, mark) {
+      st.inputs[key] = value;
+      mark.textContent = '';
+      mark.className = 'gr-mark';
+      feedback.textContent = '';
+      if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
+      else save();
+    }
 
     function check() {
-      var allRight = true, missing = false, firstWrong = null;
-      marks.forEach(function (m) {
-        var raw = m.get(), ok;
-        if (raw === '') { missing = true; ok = false; m.mark.textContent = ''; m.mark.className = 'gr-mark'; if (!firstWrong) firstWrong = m; allRight = false; return; }
-        if (m.p.type === 'n') {
-          var v = parseNum(raw);
-          m.trap = null;
-          var tol = m.p.tol != null ? m.p.tol : Math.max(0.5 * Math.pow(10, -m.p.dp), Math.abs(m.p.answer) * 0.005);
-          ok = !isNaN(v) && Math.abs(v - m.p.answer) <= tol + 1e-9;
-          if (!ok && !isNaN(v) && m.p.traps) m.p.traps.forEach(function (tr) { if (!m.trap && Math.abs(v - tr[0]) <= Math.max(tol, Math.abs(tr[0]) * 0.005) + 1e-9) m.trap = tr[1]; });
-          if (!ok && isNaN(v)) m.trap = 'Enter a number, such as 1250 or 3.54.';
-        } else { ok = Number(raw) === m.p.answer; }
-        m.mark.textContent = ok ? '✓' : '✗';
-        m.mark.className = 'gr-mark ' + (ok ? 'ok' : 'no');
-        if (!ok) { allRight = false; if (!firstWrong) firstWrong = m; }
+      var results = marks.map(function (entry) {
+        var result = gradeAnswer(entry.get(), entry.p);
+        entry.mark.textContent = result.empty ? '' : (result.correct ? '✓' : '?');
+        entry.mark.className = 'gr-mark' + (result.empty ? '' : (result.correct ? ' ok' : ' no'));
+        return result;
       });
-      if (allRight) {
-        feedback.textContent = 'Correct.';
-        if (st.status !== 'shown') setStatus('correct'); else { feedback.textContent = 'Correct. (You viewed the solution first.)'; }
-      } else if (missing && marks.length > 1) {
-        feedback.textContent = 'Answer every part, then check again.';
-      } else if (missing) {
-        feedback.textContent = 'Enter an answer first.';
-      } else {
-        var trap = null; marks.forEach(function (m) { if (!trap && m.trap) trap = m.trap; });
-        feedback.textContent = 'Not yet. ' + (trap || (marks.length > 1 ? 'Fix the parts marked ✗.' : 'Check your setup, or show the solution.'));
+      var firstWrong = results.findIndex(function (result) { return !result.correct; });
+      if (firstWrong === -1) {
+        if (st.viewed && st.status !== 'correct') {
+          feedback.textContent = 'Correct. You viewed the solution first.';
+          setStatus('shown');
+        } else {
+          feedback.textContent = 'Correct.';
+          setStatus('correct');
+        }
+        return;
       }
-      if (!allRight && firstWrong) firstWrong.focus();
+      if (results.some(function (result) { return result.empty; })) {
+        feedback.textContent = marks.length > 1 ? 'Answer every part, then check again.' : 'Enter an answer first.';
+      } else {
+        var result = results[firstWrong];
+        feedback.textContent = result.invalid ? 'Enter a number in the marked field.' :
+          (result.hint || (marks.length > 1 ? 'Check the marked parts and try again.' : 'Check your setup and try again.'));
+      }
+      if (st.status === 'correct') setStatus(st.viewed ? 'shown' : '');
+      var firstEmpty = results.findIndex(function (result) { return result.empty; });
+      marks[firstEmpty >= 0 ? firstEmpty : firstWrong].focus();
     }
 
     return art;
@@ -607,7 +642,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
     var shown = 0;
     root.querySelectorAll('.gr-item').forEach(function (art) {
       var s = art.dataset.status, f = state.filter;
-      var vis = f === 'all' || (f === 'todo' && s !== 'correct') || (f === 'review' && s === 'review');
+      var vis = f === 'all' || (f === 'todo' && s !== 'correct') || (f === 'review' && art.dataset.marked === 'true');
       art.hidden = !vis; if (vis) shown += 1;
     });
     root.querySelectorAll('.gr-topic').forEach(function (h) {
@@ -633,7 +668,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   /* ---------- toolbar ---------- */
   document.getElementById('new-numbers').addEventListener('click', function () {
     var seed; do { seed = 1 + Math.floor(Math.random() * 1e6); } while (seed === state.seed);
-    state = { seed: seed, items: {}, filter: state.filter };
+    state = { seed: seed, items: {}, filter: 'all' };
     save(); render();
     document.getElementById('review').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
