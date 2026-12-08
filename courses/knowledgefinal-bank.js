@@ -20,7 +20,7 @@ window.math114FinalPractice = (() => {
   const question = (id, topic, title, make) => ({ id, topic, title, kind: 'check', make });
   const model = (id, topic, title, make) => ({ id, topic, title, kind: 'self', make });
   const sum = values => values.reduce((total, x) => total + x, 0);
-  const cents = amount => Math.round(amount * 100) / 100;
+  const loanPayment = (principal, rate, payments) => principal * rate / (1 - (1 + rate) ** -payments);
 
   function table(headers, rows) {
     return '<table class="fr-table"><thead><tr>' +
@@ -209,22 +209,23 @@ window.math114FinalPractice = (() => {
     question('loan', 'finance', 'Loan payment, total cost, and interest share', pick => {
       const principal = pick([11500, 16800, 23500, 29500], 15600), apr = pick([4.8, 5.4, 6.6, 7.2], 6),
         years = pick([3, 4, 6, 7], 5), i = apr / 1200, n = 12 * years;
-      const payment = cents(principal * i / (1 - (1 + i) ** -n)), total = payment * n, interest = total - principal;
+      const payment = loanPayment(principal, i, n), total = payment * n, interest = total - principal;
       return {
         prompt: 'Borrow $' + fmt(principal) + ' at a fixed ' + apr + '% APR for ' + years +
-          ' years with monthly payments. Round the payment to cents before multiplying by the number of payments. Find total paid, interest paid, and the principal and interest shares of total paid (nearest tenth of a percent). Assume each payment is the rounded amount.',
+          ' years with monthly payments. Find the monthly payment, total paid, interest paid, and the principal and interest shares of total paid. Keep full precision during calculations. Round final dollar answers to cents and percent shares to the nearest tenth of a percent.',
         parts: [number('Monthly payment', payment, 2, 'dollars'), number('Total paid', total, 2, 'dollars'),
           number('Interest paid', interest, 2, 'dollars'), number('Principal share', 100 * principal / total, 1, '%'),
           number('Interest share', 100 * interest / total, 1, '%')],
-        solution: 'With a monthly rate of ' + i + ' and ' + n + ' payments, use P × i ÷ [1 − (1 + i)<sup>−N</sup>]. Multiply the rounded payment by ' +
-          n + ' for total paid. Subtract the principal for interest, then divide each portion by total paid.' +
+        solution: 'With a monthly rate of ' + i + ' and ' + n + ' payments, use P × i ÷ [1 − (1 + i)<sup>−N</sup>]. The formula gives about $' +
+          fmt(payment, 6) + ' per month. Multiply the unrounded calculator result by ' + n +
+          ' for total paid. Subtract the principal for interest, then divide each portion by total paid.' +
           result(money(payment) + ' per month, ' + money(total) + ' total, ' + money(interest) + ' interest. Principal is ' +
           pct(100 * principal / total) + ' and interest is ' + pct(100 * interest / total) + ' of total paid.')
       };
     }),
     question('loan-choice', 'finance', 'Choosing a loan term', pick => {
       const short = pick([2, 3, 4, 5], 4), long = short + 3, principal = pick([12000, 17000, 21000], 18000);
-      const i = 0.005, payment = years => cents(principal * i / (1 - (1 + i) ** (-12 * years)));
+      const i = 0.005, payment = years => loanPayment(principal, i, 12 * years);
       return {
         prompt: 'Compare two $' + fmt(principal) + ' loans at the same fixed 6% APR. One lasts ' + short +
           ' years and the other lasts ' + long + ' years. Both require monthly payments.',
