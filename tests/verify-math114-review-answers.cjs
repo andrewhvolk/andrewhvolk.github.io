@@ -50,9 +50,12 @@ const loan = find(part1, 'loan');
 assertGrade('$301.59', loan.parts[0], true);
 assertGrade('$18,095.50', loan.parts[1], true);
 assertGrade('$2,495.50', loan.parts[2], true);
-assertGrade('$18,095.40', loan.parts[1], false);
-assertGrade('$2,495.40', loan.parts[2], false);
+assertGrade('$18,095.40', loan.parts[1], true);
+assertGrade('$2,495.40', loan.parts[2], true);
+assertGrade('$18,095.45', loan.parts[1], false);
+assertGrade('$2,495.45', loan.parts[2], false);
 assert(loan.solution.includes('$18,095.50 total, $2,495.50 interest'));
+assert(loan.solution.includes('$18,095.40 total, $2,495.40 interest'));
 assert.equal(find(part2, 'normal-rule').parts[1].answer, 2.5);
 assert.equal(find(part2, 'line-graph').parts[1].answer, (4-1)/(4-0));
 assert.equal(find(growthBank.bank, 'plant').parts[0].answer, 2*2**(6-1));
@@ -80,7 +83,12 @@ for (const [number, entries, topics, stride] of [
           const display = rounded(part.answer, part.dp);
           const adjacent = (display + 10**-part.dp).toFixed(part.dp);
           assertGrade(display.toFixed(part.dp), part, true);
-          assertGrade(adjacent, part, false);
+          if (part.alternate !== undefined) {
+            assertGrade(rounded(part.alternate, part.dp).toFixed(part.dp), part, true);
+          }
+          const wrong = Number(adjacent) === rounded(part.alternate ?? part.answer, part.dp)
+            ? (display - 10**-part.dp).toFixed(part.dp) : adjacent;
+          assertGrade(wrong, part, false);
         }
         checked++;
       }

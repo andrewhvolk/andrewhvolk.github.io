@@ -62,7 +62,8 @@
     if (part.type === 'c') return { correct: String(raw) === String(part.answer) };
     var value = parseNumber(raw, part);
     if (!Number.isFinite(value)) return { correct: false, invalid: true };
-    var correct = matchesNumber(value, part.answer, part.dp);
+    var correct = matchesNumber(value, part.answer, part.dp) ||
+      matchesNumber(value, part.alternate, part.dp);
     var trap = !correct && part.traps && part.traps.find(function (entry) {
       return matchesNumber(value, entry[0], part.dp);
     });
