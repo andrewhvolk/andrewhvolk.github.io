@@ -48,30 +48,32 @@
             label(...point(cx, cy, 54, theta / 2), angleLabel);
         return drawing(`Circle with central angle ${angleLabel}, radius ${radiusLabel}, and highlighted ${sector ? 'sector' : 'arc'}.`, body, caption);
     }
-    function wingtip(span = 'wingspan', rate = '') {
-        return drawing('The wingtip rotates about the aircraft center; the radius is half the full wingspan.',
+    function wingtip(span = 'wingspan', rate = '', showRadius = true) {
+        return drawing(showRadius ? 'The wingtip rotates about the aircraft center; the radius is half the full wingspan.' : `Aircraft rotating about its center with full wingspan ${span}.`,
             '<circle cx="180" cy="125" r="83" opacity=".3"/>' + line(97, 125, 263, 125, 'stroke-width="7"') +
-            '<circle cx="180" cy="125" r="5" fill="currentColor"/>' + line(180, 125, 263, 125, 'stroke="var(--diagram-accent, #2563eb)" stroke-width="4"') +
+            '<circle cx="180" cy="125" r="5" fill="currentColor"/>' + (showRadius ? line(180, 125, 263, 125, 'stroke="var(--diagram-accent, #2563eb)" stroke-width="4"') : '') +
             line(97, 225, 263, 225) + line(97, 218, 97, 232) + line(263, 218, 263, 232) +
-            label(180, 253, span) + label(225, 111, 'r') + label(180, 25, rate) + label(180, 157, 'center'),
-            'Full wingspan = diameter; center to one wingtip = radius.', 280);
+            label(180, 253, span) + (showRadius ? label(225, 111, 'r') : '') + label(180, 25, rate) + label(180, 157, 'center'),
+            showRadius ? 'Full wingspan = diameter; center to one wingtip = radius.' : 'Wingspan is measured from wingtip to wingtip.', 280);
     }
     function trapezoid(top, bottom, h, unit = 'ft', slant = null) {
-        const scale = Math.min(225 / bottom, 125 / h), left = 48, y = 180, inset = (bottom - top) / 2 * scale, rt = left + bottom * scale;
-        const high = y - h * scale, a = left + inset, b = rt - inset;
+        const dimensions = slant && typeof slant === 'object' ? slant : {left:slant};
+        const scale = Math.min(215 / bottom, 125 / h), left = 60, y = 180, inset = (dimensions.offset ?? (bottom - top) / 2) * scale, rt = left + bottom * scale;
+        const high = y - h * scale, a = left + inset, b = a + top * scale;
         return drawing(`Trapezoid: parallel bases ${top} and ${bottom} ${unit}, perpendicular height ${h} ${unit}.`,
             path(`M${left} ${y}L${n(a)} ${n(high)}H${n(b)}L${n(rt)} ${y}Z`, 'fill="currentColor" fill-opacity=".06"') +
             path(`M${n(b)} ${n(high)}H${n(rt + 20)}V${y}H${n(rt)}`, 'stroke-dasharray="5 5"') + path(`M${n(rt + 8)} ${n(high)}V${n(high + 12)}H${n(rt + 20)}`) +
             label((a + b) / 2, high - 14, top + ' ' + unit) + label((left + rt) / 2, y + 29, bottom + ' ' + unit) +
-            label(rt + 27, (high + y) / 2 + 7, h, 'start') + (slant == null ? '' : label(left - 5, (high + y) / 2 + 7, slant, 'end')),
-            slant == null ? `Perpendicular height: ${h} ${unit}.` : `Height: ${h} ${unit}; slanted side: ${slant} ${unit}.`);
+            label(rt + 27, (high + y) / 2 + 7, h, 'start') + (dimensions.left == null ? '' : label(left - 5, (high + y) / 2 + 7, dimensions.left, 'end')) +
+            (dimensions.right == null ? '' : label((b + rt) / 2 - 12, (high + y) / 2 - 5, dimensions.right, 'end')),
+            `Dimensions are in ${unit}. The square marks the perpendicular height.`);
     }
-    function heron(a, b, c, unit = 'ft') {
+    function heron(a, b, c, unit = 'ft', guidance = true) {
         const x = (a * a + c * c - b * b) / (2 * c), h = Math.sqrt(a * a - x * x), scale = Math.min(240 / c, 140 / h);
         const left = 55, y = 190, right = left + c * scale, topX = left + x * scale, topY = y - h * scale;
         return drawing(`Triangle with sides ${a}, ${b}, and ${c} ${unit}.`, path(`M${left} ${y}L${n(topX)} ${n(topY)}L${n(right)} ${y}Z`, 'fill="currentColor" fill-opacity=".06"') +
             label((left + topX) / 2 - 13, (y + topY) / 2 - 9, a, 'end') + label((topX + right) / 2 + 12, (topY + y) / 2 - 9, b, 'start') + label((left + right) / 2, y + 28, c),
-            `All side lengths are in ${unit}. Use Heron's formula.`);
+            `All side lengths are in ${unit}.` + (guidance ? " Use Heron's formula." : ''));
     }
     function parallel(a, b) {
         const y1 = 55, y2 = 125, y3 = 195, ax = 40 + 140 / Math.tan(a * Math.PI / 180), dx = 255, fx = dx + 140 / Math.tan(b * Math.PI / 180);

@@ -430,7 +430,7 @@
         </fieldset>
         <div class="mode-grid" aria-label="Practice mode selection">
             <label class="mode-card"><input type="radio" name="practice-mode" value="study" checked> <strong>Study Mode</strong><br><span class="subtle">Progressive hints, full solutions, unlimited similar problems.</span></label>
-            <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Elapsed timer, hidden hints first, one scored attempt per question. The final rehearsal follows exam order.</span></label>
+            <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Elapsed timer, hidden hints first, one scored attempt per question. The final rehearsal follows exam order and shows only the figures supplied with those question types.</span></label>
         </div>
         <details class="formula-panel" open>
             <summary>Formula reference used during practice</summary>
@@ -549,8 +549,8 @@
 </div>
 
 <script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
-<script src="assets/js/math130-final-diagrams.js?v=20261211-visuals"></script>
-<script src="assets/js/math130-final-exam.js?v=20261211-visuals"></script>
+<script src="assets/js/math130-final-diagrams.js?v=20261211-tc-alignment"></script>
+<script src="assets/js/math130-final-exam.js?v=20261211-tc-alignment"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -1290,7 +1290,7 @@
 
     function renderProblemDiagram(problem) {
         const target = document.getElementById("problem-diagram");
-        const svg = problem.diagram || "";
+        const svg = examRehearsal && practiceMode === "test" ? problem.testDiagram || "" : problem.diagram || "";
         target.innerHTML = svg;
         target.classList.toggle("hidden", !svg);
     }

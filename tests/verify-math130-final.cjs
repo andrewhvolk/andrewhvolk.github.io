@@ -11,11 +11,15 @@ const missions = bank.createMissions(skills.mulberry32(1301211));
 assert.equal(missions.length, 21);
 assert.equal(bank.totalPoints, 105);
 const signs = new Set(), carry = new Set(), intervalOrders = new Set();
+// The TC paper's response requirements, in question order. Null denotes notation.
+const fieldPrecision = [[null,null,null,null,null,null],[1,1,1,1],[3],[3],[3],[4],[3],[1,1],[null,null],[3],[null],[3,3],[3],[3],[3,3,3,null],[0,0],[null,2],[null,2],[1],[null,3],[0,0,1,1]];
 function near(actual, expected, tolerance = 0.00051) { assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} versus ${expected}`); }
 for (let sample = 0; sample < 160; sample++) for (let i = 0; i < missions.length; i++) {
     const q = missions[i].generateProblem(), p = q.parameters, f = q.fields;
     assert.equal(q.examNumber, i + 1);
     assert.equal(q.points, bank.points[i]);
+    assert.deepEqual(f.map(field => field.dp ?? null), fieldPrecision[i], 'TC response count and precision, question '+(i+1));
+    assert.equal(Boolean(q.testDiagram), [1,4,8,16].includes(i+1), 'Only TC figure questions include a Test Mode diagram');
     for (const field of f) if (typeof field.answer === 'number') assert.ok(Number.isFinite(field.answer));
     switch (i + 1) {
         case 1:
@@ -48,11 +52,14 @@ for (let sample = 0; sample < 160; sample++) for (let i = 0; i < missions.length
             assert.ok(!bank.monomialMatches(`x^${exponents[0]}*y^${exponents[1]}*z^${exponents[2]}`, exponents));
             assert.ok(!bank.monomialMatches(q.result + '+1', exponents)); break;
         }
-        case 12: for (const field of f) near(field.answer ** 2 + p.b * field.answer + p.c, 0, .004); break;
+        case 12:
+            assert.ok(p.b<0 && Number.isInteger(p.c) && p.c>0);
+            for (const field of f) { assert.ok(field.answer>0); near(field.answer ** 2 + p.b * field.answer + p.c, 0, .004); } break;
         case 13: {
             const x = ((p.u + p.p) * p.q + p.k * p.p) / (p.u + p.p + p.k);
             near((x + p.u) / (x - p.p) + p.k / (x - p.q), 1, 1e-9);
-            assert.notEqual(x, p.p); assert.notEqual(x, p.q); near(f[2].answer, x); signs.add(Math.sign(p.k)); break;
+            assert.notEqual(x, p.p); assert.notEqual(x, p.q); near(f[0].answer, x); signs.add(Math.sign(p.k));
+            assert.equal(p.u,0); assert.equal(p.k,-1); assert.ok(p.p>0 && p.q<0); assert.ok(x<0); break;
         }
         case 14: near(f[0].answer, p.P * Math.exp(4 * (p.end - p.start) * Math.log(1 + p.rate / 400))); break;
         case 15: near(f[0].answer, Math.hypot(p.x2 - p.x1, p.y2 - p.y1)); near(f[1].answer, (p.x1 + p.x2) / 2); near(f[2].answer, (p.y1 + p.y2) / 2); assert.equal(f.length, 4); break;
@@ -61,6 +68,7 @@ for (let sample = 0; sample < 160; sample++) for (let i = 0; i < missions.length
         case 18: near(f[1].answer, Math.log(p.N) / Math.log(p.b), .0051); break;
         case 19: near(f[0].answer, Math.atan(p.loss / 6076) * 180 / Math.PI, .051); break;
         case 20: {
+            assert.ok(p.ew<0 && p.ns<0, 'TC airport position is west and south');
             near(f[1].answer, Math.hypot(p.ew, p.ns));
             const heading = f[0].answer * Math.PI / 180;
             near(Math.sin(heading) * f[1].answer, -p.ew, .001); near(Math.cos(heading) * f[1].answer, -p.ns, .001); break;
@@ -68,7 +76,7 @@ for (let sample = 0; sample < 160; sample++) for (let i = 0; i < missions.length
         case 21: assert.equal(f[0].answer, p.ux + p.vx); assert.equal(f[1].answer, p.uy + p.vy); near(f[2].answer, Math.hypot(f[0].answer, f[1].answer), .051); assert.ok(f[3].answer > 90 && f[3].answer < 180); break;
     }
 }
-assert.equal(signs.size, 2); assert.equal(carry.size, 2); assert.equal(intervalOrders.size, 2);
+assert.deepEqual([...signs],[-1]); assert.deepEqual([...carry],[true]); assert.deepEqual([...intervalOrders],[true]);
 for (const bad of ['x^6y^8/z^4junk', 'x^6y^8/z^4+1', 'x^6y^8z^-4', 'x^6y^8/z^4*x^0', '2x^6y^8/z^4', 'x^6y^8/z^4;process.exit()'])
     assert.ok(!bank.monomialMatches(bad, [6, 8, -4]), bad);
 assert.ok(bank.monomialMatches('(x^3*y^4)^2/(z^2)^2', [6, 8, -4]));
@@ -93,6 +101,7 @@ function entries(q, partial = false) {
 }
 element('final-topic').value = 'exam'; run('startApp()');
 assert.equal(run('practiceOrder.length'), 21); assert.equal(run('currentProblemObj.examNumber'), 1);
+assert.match(element('problem-diagram').innerHTML,/Right triangle/);
 const originalQuestion = run('currentProblemObj');
 entries(originalQuestion, true); run('checkInputAnswer()');
 assert.equal(run('missionStats[currentMissionIndex].practicePoints'), 1);
@@ -103,6 +112,7 @@ assert.equal(run('attemptedCount'), 1);
 run('resumeSavedSession()'); assert.equal(run('currentProblemObj.examNumber'), 2, 'Resume advances past the scored question');
 for (let i = 2; i <= 21; i++) {
     const q = run('currentProblemObj'); assert.equal(q.examNumber, i);
+    assert.equal(Boolean(element('problem-diagram').innerHTML),[1,4,8,16].includes(i),'TC Test Mode figures only');
     entries(q); run('checkInputAnswer()'); assert.equal(run('currentProblemLocked'), true);
     assert.equal(run('missionStats[currentMissionIndex].practicePoints'), q.points);
     run('nextMission()');
@@ -110,10 +120,13 @@ for (let i = 2; i <= 21; i++) {
 assert.match(element('cert-score').innerText, /100 \/ 105/);
 assert.equal(run('attemptedCount'), 21);
 mode = 'study'; run('startApp(); startProblem()');
+assert.match(element('problem-diagram').innerHTML,/Right triangle/);
 entries(run('currentProblemObj'), true); run('checkInputAnswer()');
 assert.equal(run('currentProblemLocked'), false);
 entries(run('currentProblemObj')); run('checkInputAnswer()');
 assert.equal(run('missionStats[currentMissionIndex].practicePoints'), 6, 'Study corrections earn the remaining practice points');
+run('nextMission(); startProblem()');
+assert.ok(element('problem-diagram').innerHTML.includes('Right triangle'),'Study mode retains supporting diagrams');
 element('final-topic').value = 'all'; run('startApp()'); assert.equal(run('practiceOrder.length'), 27);
 assert.equal(run('examRehearsal'), false);
 assert.ok(run('equationsEquivalent("8x+15y=20", "y=-8/15x+4/3")'));

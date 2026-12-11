@@ -85,7 +85,8 @@
                             case 21: q.diagram = D.vectors([p.ux,p.uy],[p.vx,p.vy]); break;
                         }
                     }
-                    return { ...q, points: points[index], examNumber: index + 1 };
+                    const testDiagram = index + 1 === 4 ? D.wingtip(`${p.feet} ft ${p.inches} in`,`${p.rate}°/sec`,false) : [1, 8, 16].includes(index + 1) ? q.diagram : '';
+                    return { ...q, testDiagram, points: points[index], examNumber: index + 1 };
                 } });
         }
         add('Exact Trig from a Right Triangle', 'trig', 'Find the missing leg with the Pythagorean theorem. Use opposite, adjacent, hypotenuse and reciprocals.', () => {
@@ -110,8 +111,8 @@
                 [numeric('s', 'Arc length (inches)', answer)], `s = ${r}(${degrees}π/180) = ${round(answer)} inches.`, { parameters: { r, degrees } });
         });
         add('Wingtip Linear Speed', 'geometry', 'Convert feet and inches to feet, halve the wingspan, and multiply by the roll rate in rad/sec.', () => {
-            const feet = pick([24, 28, 31, 34]), inches = pick([2, 5, 7, 9]), rate = pick([360, 450, 540, 630]), r = (feet + inches / 12) / 2;
-            return problem(`An aircraft rolls at ${rate}°/sec. Its wingspan is ${feet} ft ${inches} in. Find the linear speed of one wingtip in ft/sec, to three decimal places.`,
+            const feet = pick([24, 28, 31, 34]), inches = pick([2, 5, 7, 9]), rate = pick([360, 540, 720, 900]), r = (feet + inches / 12) / 2;
+            return problem(`An aircraft rolls at ${rate}°/sec (${rate / 360} rotations per second). Its full wingspan is ${feet} ft ${inches} in. Find the linear speed of one wingtip in ft/sec, to three decimal places.`,
                 [numeric('fps', 'Linear speed (ft/sec)', r * rate * Math.PI / 180)],
                 `r = (${feet} + ${inches}/12)/2 ft; ω = ${rate}π/180 rad/sec. v = rω = ${round(r * rate * Math.PI / 180)} ft/sec.`, { parameters: { feet, inches, rate } });
         });
@@ -121,8 +122,8 @@
                 `(${n}π/${d})(180/π) = ${round(n * 180 / d)}°.`, { parameters: { n, d } });
         });
         add('DMS to Decimal Degrees', 'geometry', 'Use D + M/60 + S/3600. A seconds value above 59 carries into minutes.', () => {
-            const d = int(65, 155), m = int(15, 48), s = int(10, 75), value = d + m / 60 + s / 3600;
-            return problem(`Convert ${d}° ${m}′ ${s}″ to decimal degrees, rounded to four decimal places. If needed, carry excess seconds into minutes.`,
+            const d = int(65, 155), m = int(15, 48), s = int(60, 79), value = d + m / 60 + s / 3600;
+            return problem(`Convert ${d}° ${m}′ ${s}″ to decimal degrees, rounded to four decimal places.`,
                 [numeric('decimal', 'Decimal degrees', value, 4)],
                 `${s >= 60 ? `${s} seconds = 1 minute ${s - 60} seconds. ` : ''}${d} + ${m}/60 + ${s}/3600 = ${round(value, 4)}°.`, { parameters: { d, m, s } });
         });
@@ -133,18 +134,19 @@
         });
         add('Areas from Diagrams', 'geometry', 'Read both bases and the perpendicular height. For three triangle sides, use the semiperimeter and Heron’s formula.', () => {
             const top = int(8, 15), extra = pick([6, 8, 10]), bottom = top + extra, h = int(85, 145) / 10;
-            const slant = round(Math.hypot(h, extra / 2), 1), [a, b, c] = pick([[13, 17, 24], [9, 16, 20], [14, 19, 25], [10, 17, 21]]);
+            const offset = extra * .35, slant = round(Math.hypot(h, offset), 1), rightSlant = round(Math.hypot(h, extra - offset), 1);
+            const [a, b, c] = pick([[13, 17, 24], [9, 16, 20], [14, 19, 25], [10, 17, 21]]);
             const s = (a + b + c) / 2, area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-            const diagram = D.pair(D.trapezoid(top, bottom, h, 'ft', slant), D.heron(a, b, c));
+            const diagram = D.pair(D.trapezoid(top, bottom, h, 'ft', {left:slant,right:rightSlant,offset}), D.heron(a, b, c, 'ft', false));
             return problem('Find the area of each figure to one decimal place. Dimensions are in feet; diagrams are not to scale.',
                 [numeric('trapezoid', '(a) Trapezoid area (ft²)', (top + bottom) * h / 2, 1), numeric('triangle', '(b) Triangle area (ft²)', area, 1)],
                 `(a) A = ½(${top} + ${bottom})(${h}) = ${round((top + bottom) * h / 2, 1)} ft². ` +
                 `(b) s = (${a} + ${b} + ${c})/2 = ${s}; A = √(${s}(${s - a})(${s - b})(${s - c})) = ${round(area, 1)} ft².`,
-                { diagram, parameters: { top, bottom, h, a, b, c } });
+                { diagram, parameters: { top, bottom, h, a, b, c, offset, slant, rightSlant } });
         });
         add('Union and Intersection', 'algebra', 'Draw the intervals. Track each endpoint separately for the union and the overlap.', () => {
-            const a = int(-7, -2), b = int(1, 4), c = int(6, 9), d = int(11, 15), reversed = random() < 0.5;
-            const A = reversed ? `[${b}, ${d})` : `(${a}, ${c}]`, B = reversed ? `(${a}, ${c}]` : `[${b}, ${d})`;
+            const a = int(-7, -2), b = int(1, 4), c = int(6, 9), d = int(11, 15), reversed = true;
+            const A = `[${b}, ${d})`, B = `(${a}, ${c}]`;
             return problem(`Let A = ${A} and B = ${B}. Find A ∪ B and A ∩ B in interval notation.`,
                 [{ id: 'union', label: 'A ∪ B', validAnswers: [`(${a}, ${d})`] }, { id: 'intersection', label: 'A ∩ B', validAnswers: [`[${b}, ${c}]`] }],
                 `The combined interval is (${a}, ${d}); the shared interval is [${b}, ${c}].`, { parameters: { a, b, c, d, reversed } });
@@ -163,18 +165,17 @@
                 { parameters: { upper, lower, n }, result });
         });
         add('Quadratic Equation', 'algebra', 'Use the quadratic formula and both signs. Keep the radical until the last step.', () => {
-            const b = pick([-13, -11, -7, 5, 9]), delta = pick([5, 13, 17, 21]), c = (b * b - delta) / 4;
+            const b = -pick([5, 7, 11, 13, 15]), delta = pick([5, 13, 17, 21]), c = (b * b - delta) / 4;
             const low = (-b - Math.sqrt(delta)) / 2, high = (-b + Math.sqrt(delta)) / 2;
             return problem(`Solve x²${signed(b)}x${signed(c)} = 0. Show the quadratic formula on paper; enter the smaller and larger roots to three decimal places.`,
                 [numeric('low', 'Smaller root', low), numeric('high', 'Larger root', high)],
                 `b² − 4ac = ${delta}. x = (${-b} ± √${delta})/2, so x ≈ ${round(low)} or ${round(high)}.`, { parameters: { b, c, delta } });
         });
         add('Rational Equation', 'algebra', 'State both restrictions. Clear denominators with their product, keeping the sign on the second fraction.', () => {
-            let p, q, u, k, denominator;
-            do { p = int(1, 4); q = pick([-7, -5, 5, 7]); u = int(0, 3); k = pick([-4, -3, -1, 1, 3, 4]); denominator = u + p + k; } while (denominator === 0);
+            const p = int(2, 5), q = -pick([3, 5, 6, 7]), u = 0, k = -1, denominator = p - 1;
             const numerator = (u + p) * q + k * p, x = numerator / denominator;
-            return problem(`Solve (x${u ? signed(u) : ''})/${factor(p)}${signed(k)}/${factor(q)} = 1. Enter the two excluded values and the solution. Use fractions or three decimal places.`,
-                [numeric('excluded1', 'Excluded value from first denominator', p, 0), numeric('excluded2', 'Excluded value from second denominator', q, 0), numeric('x', 'Solution x', x)],
+            return problem(`Solve x/${factor(p)} − 1/${factor(q)} = 1. Show your work on paper, then enter the solution as a fraction or to three decimal places.`,
+                [numeric('x', 'Solution x', x)],
                 `Exclude x = ${p} and x = ${q}. After subtracting 1, (${u + p})/${factor(p)}${signed(k)}/${factor(q)} = 0. ` +
                 `Clear denominators: ${u + p}${factor(q)}${signed(k)}${factor(p)} = 0. Thus x = ${fraction(numerator, denominator)} ≈ ${round(x)}, which is allowed.`,
                 { parameters: { p, q, u, k } });
@@ -221,7 +222,7 @@
                 [numeric('angle', 'Descent angle (degrees)', angle, 1)], `θ = arctan(${loss}/6076) = ${round(angle, 1)}°.`, { parameters: { loss } });
         });
         add('Bearing and Distance to an Airport', 'trig', 'Reverse the position offsets to point toward the airport. Bearings are measured from north or south.', () => {
-            const ew = pick([-1, 1]) * pick([18, 28, 36, 48]), ns = pick([-1, 1]) * pick([12, 16, 22, 32]);
+            const ew = -pick([18, 28, 36, 48]), ns = -pick([12, 16, 22, 32]);
             const distance = Math.hypot(ew, ns), angle = Math.atan2(Math.abs(ew), Math.abs(ns)) * 180 / Math.PI;
             const heading = (Math.atan2(-ew, -ns) * 180 / Math.PI + 360) % 360;
             return problem(`You are ${Math.abs(ew)} miles ${ew < 0 ? 'west' : 'east'} and ${Math.abs(ns)} miles ${ns < 0 ? 'south' : 'north'} of an airport. Find the direct bearing and distance to the airport. Round to three decimal places.`,

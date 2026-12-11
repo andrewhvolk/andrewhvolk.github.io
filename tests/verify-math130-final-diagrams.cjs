@@ -19,6 +19,15 @@ for (const [o, a, h] of [[5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [1
     assert.ok(m); const vertical = Number(m[1]) - Number(m[2]), horizontal = Number(m[3]) - 60;
     near(vertical / horizontal, o / a); near(Math.hypot(horizontal, vertical) / horizontal, h / a);
 }
+{
+    const svg = D.trapezoid(10,16,12,'ft',{left:12.2,right:12.6,offset:2.1});
+    const m = svg.match(/d="M60 (\d+)L([\d.]+) ([\d.]+)H([\d.]+)L([\d.]+) (\d+)Z"/);
+    assert.ok(m); const bottom=Number(m[1]),left=Number(m[2]),top=Number(m[3]),right=Number(m[4]),end=Number(m[5]),scale=(end-60)/16;
+    near((right-left)/scale,10); near((bottom-top)/scale,12);
+    near(Math.hypot(left-60,bottom-top)/scale,12.2,.051);
+    near(Math.hypot(end-right,bottom-top)/scale,12.6,.051);
+    assert.match(svg,/>12\.2<\/text>/); assert.match(svg,/>12\.6<\/text>/);
+}
 for (const ew of [-48, -12, 12, 48]) for (const ns of [-32, -9, 9, 32]) {
     const l = lines(D.bearing(ew, ns))[2];
     assert.equal(Math.sign(l.x2 - l.x1), -Math.sign(ew));
