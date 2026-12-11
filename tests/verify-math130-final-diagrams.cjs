@@ -68,6 +68,9 @@ for (const ew of [-48, -12, 12, 48]) for (const ns of [-32, -9, 9, 32]) {
     assert.equal(Math.sign(l.x2 - l.x1), -Math.sign(ew));
     assert.equal(Math.sign(l.y2 - l.y1), Math.sign(ns));
     near(Math.abs((l.y2 - l.y1) / (l.x2 - l.x1)), Math.abs(ns / ew));
+    // The "you" label sits on the side away from the route so the arrow never crosses it.
+    const you = D.bearing(ew, ns).match(/<text x="([\d.]+)" y="[\d.]+" text-anchor="(\w+)" >you<\/text>/);
+    assert.ok(you); assert.equal(Math.sign(Number(you[1]) - 180), Math.sign(ew)); assert.equal(you[2], ew > 0 ? 'start' : 'end');
 }
 for (const [u, v] of [[[9, 12], [-15, 4]], [[-4, -7], [6, -3]], [[0, 0], [-3, 8]], [[4, 4], [4, 4]]]) {
     const html = D.vectors(u, v);

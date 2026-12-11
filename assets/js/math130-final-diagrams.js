@@ -166,7 +166,7 @@
             label(ox, 28, 'N') + label(ox, 257, 'S') + label(32, oy + 6, 'W') + label(330, oy + 6, 'E') +
             arrow(ox, oy, px, py, 'stroke="var(--diagram-accent, #2563eb)" stroke-width="3"') +
             path(`M${ox} ${oy}H${n(px)}V${n(py)}`, 'stroke-dasharray="4 5"') + angleArc(ox, oy, 35, base, target) +
-            label(...point(ox, oy, 56, mid), 'θ') + label(px, py < oy ? py - 13 : py + 25, 'airport') + label(ox - 10, oy + 24, 'you', 'end'),
+            label(...point(ox, oy, 56, mid), 'θ') + label(px, py < oy ? py - 13 : py + 25, 'airport') + label(ox + (dx < 0 ? 10 : -10), oy + 24, 'you', dx < 0 ? 'start' : 'end'),
             `Return: ${Math.abs(dx)} mi ${dx > 0 ? 'east' : 'west'}, ${Math.abs(dy)} mi ${dy > 0 ? 'north' : 'south'}.`, 280);
     }
     function descent(loss, forward, unit = 'ft') {
