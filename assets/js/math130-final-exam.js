@@ -167,7 +167,7 @@
         add('Quadratic Equation', 'algebra', 'Use the quadratic formula and both signs. Keep the radical until the last step.', () => {
             const b = -pick([5, 7, 11, 13, 15]), delta = pick([5, 13, 17, 21]), c = (b * b - delta) / 4;
             const low = (-b - Math.sqrt(delta)) / 2, high = (-b + Math.sqrt(delta)) / 2;
-            return problem(`Solve x²${signed(b)}x${signed(c)} = 0. Show the quadratic formula on paper; enter the smaller and larger roots to three decimal places.`,
+            return problem(`Solve x²${signed(b)}x${signed(c)} = 0. Show your work on paper; enter the smaller and larger roots to three decimal places.`,
                 [numeric('low', 'Smaller root', low), numeric('high', 'Larger root', high)],
                 `b² − 4ac = ${delta}. x = (${-b} ± √${delta})/2, so x ≈ ${round(low)} or ${round(high)}.`, { parameters: { b, c, delta } });
         });

@@ -54,6 +54,7 @@ for (let sample = 0; sample < 160; sample++) for (let i = 0; i < missions.length
         }
         case 12:
             assert.ok(p.b<0 && Number.isInteger(p.c) && p.c>0);
+            assert.doesNotMatch(q.text,/Show the quadratic formula/,'The TC paper does not mandate a solving method');
             for (const field of f) { assert.ok(field.answer>0); near(field.answer ** 2 + p.b * field.answer + p.c, 0, .004); } break;
         case 13: {
             const x = ((p.u + p.p) * p.q + p.k * p.p) / (p.u + p.p + p.k);
