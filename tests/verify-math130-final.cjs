@@ -87,16 +87,20 @@ const html = fs.readFileSync(path.join(root, '130Test4.html'), 'utf8');
 const source = html.slice(html.indexOf('    let currentMissionIndex'), html.indexOf('</script>', html.indexOf('    let currentMissionIndex')));
 const elements = new Map(), storage = new Map();
 function element(id) {
-    if (!elements.has(id)) elements.set(id, { value: '', style: {}, classList: { add() {}, remove() {}, toggle() {} }, appendChild() {}, addEventListener() {}, querySelector() { return null; }, focus() {} });
+    if (!elements.has(id)) elements.set(id, { value: '', style: {}, classList: { add() {}, remove() {}, toggle() {} }, appendChild() {}, addEventListener() {}, setAttribute() {}, querySelector() { return null; }, focus() { this.focused = true; } });
     return elements.get(id);
 }
 let mode = 'test';
 const ctx = vm.createContext({ window: { Math130FinalExam: bank, Math130FinalDiagrams: diagrams, Math130Test3Skills: skills },
-    document: { getElementById: element, createElement: () => element(Symbol()), querySelector: () => ({ value: mode }), querySelectorAll: () => [], addEventListener() {} },
+    document: { getElementById: element, createElement: () => element(Symbol()), querySelector: () => ({ value: mode }), querySelectorAll: selector => selector === "#input-fields input" ? pageInputs() : [], addEventListener() {} },
     localStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key) || null, removeItem: key => storage.delete(key) },
     setInterval: () => 1, clearInterval() {}, setTimeout() {}, console });
 vm.runInContext(source, ctx);
 const run = code => vm.runInContext(code, ctx);
+function pageInputs() {
+    const q = run('currentProblemObj');
+    return (q?.fields || [{id:'answer'}]).map(field => element('input-' + field.id));
+}
 function entries(q, partial = false) {
     q.fields.forEach((f, i) => { element('input-' + f.id).value = partial && i > 0 ? 'wrong' : f.monomial ? q.result : f.validAnswers ? f.validAnswers[0] : String(f.answer); });
 }
@@ -104,6 +108,11 @@ element('final-topic').value = 'exam'; run('startApp()');
 assert.equal(run('practiceOrder.length'), 21); assert.equal(run('currentProblemObj.examNumber'), 1);
 assert.match(element('problem-diagram').innerHTML,/Right triangle/);
 const originalQuestion = run('currentProblemObj');
+run('checkInputAnswer()');
+assert.equal(run('attemptedCount'), 0, 'Blank entries must not consume a test attempt');
+assert.equal(run('currentProblemLocked'), false);
+assert.match(element('feedback').innerText, /each field/);
+assert.equal(element('problem-mission-title').focused, true, 'Starting lands on the question, without an extra intro');
 entries(originalQuestion, true); run('checkInputAnswer()');
 assert.equal(run('missionStats[currentMissionIndex].practicePoints'), 1);
 assert.equal(run('currentProblemLocked'), true);
@@ -119,7 +128,13 @@ for (let i = 2; i <= 21; i++) {
     run('nextMission()');
 }
 assert.match(element('cert-score').innerText, /100 \/ 105/);
+assert.match(element('cert-review').innerHTML, /1 \/ 6 practice points/, 'Follow-up topics show partial credit clearly');
 assert.equal(run('attemptedCount'), 21);
+run('startReviewQueue()');
+assert.equal(run('practiceMode'), 'study');
+assert.equal(run('practiceOrder.length'), 1, 'Only missed topics enter the follow-up review');
+assert.equal(run('attemptedCount'), 0, 'Follow-up review starts its own attempt count');
+assert.match(element('practice-points').innerText, /0 \/ 6.*0 \/ 1 questions/);
 mode = 'study'; run('startApp(); startProblem()');
 assert.match(element('problem-diagram').innerHTML,/Right triangle/);
 entries(run('currentProblemObj'), true); run('checkInputAnswer()');

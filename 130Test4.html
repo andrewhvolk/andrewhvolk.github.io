@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math 130 Final Exam Blueprint Practice Lab</title>
+    <title>Math 130 Final Exam Practice</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
@@ -389,6 +389,95 @@
             .problem-card { padding: 8px; }
             #app-container button { padding-left: 12px; padding-right: 12px; }
         }
+
+        /* Keep setup short and put the question before optional tools. */
+        .test4-lab-main { display: block; padding: 28px 20px 56px; }
+        .practice-shell { max-width: 860px; margin: 0 auto; }
+        .practice-heading { margin: 0 0 22px; }
+        .practice-heading h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; margin: 0 0 8px; color: var(--primary); }
+        .practice-heading p { margin: 0; }
+        .practice-heading .eyebrow { margin-bottom: 8px; }
+        #app-container { max-width: none; padding: 28px; text-align: left; box-shadow: 0 8px 24px rgb(15 23 42 / 5%); }
+        #app-container > section { margin: 0; }
+        #app-container h2 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 20px; }
+        #app-container h2:focus, #feedback:focus { outline: none; }
+        #app-container p { margin-top: 0; }
+        #app-container button { min-height: 44px; margin: 0; background: #2d5b8c; }
+        #app-container button:hover:not(:disabled) { background: #234972; transform: none; box-shadow: none; }
+        #app-container button:disabled { background: #94a3b8; }
+        #app-container .button-secondary { color: var(--secondary); background: transparent; border: 1px solid var(--border); font-weight: 600; }
+        #app-container .button-secondary:hover:not(:disabled) { background: var(--soft-blue); box-shadow: none; }
+        #app-container :focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+        #app-container a { color: var(--secondary); }
+        .setup-field > label, .mode-fieldset legend { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        .step-number { display: inline-grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: var(--soft-blue); color: var(--secondary); font-size: .85rem; }
+        #final-topic { width: 100%; min-height: 48px; padding: 10px 12px; margin: 12px 0 6px; font: inherit; background: var(--lab-surface); color: var(--dark); border: 1px solid var(--border); border-radius: 8px; }
+        #topic-description { font-size: .95rem; margin-bottom: 22px; }
+        .mode-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 12px 0 0; }
+        .mode-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 10px; }
+        .mode-card input { accent-color: #2d5b8c; }
+        .mode-card .subtle { font-size: .95rem; line-height: 1.45; }
+        .start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 22px 0; }
+        #start-summary { margin: 0; font-size: .95rem; }
+        .saved-session { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px; margin-bottom: 24px; border-radius: 10px; border: 1px solid var(--lab-info-border); background: var(--lab-info); }
+        #saved-session-summary { margin: 4px 0 0; font-size: .9rem; }
+        .formula-panel, .mastery-panel { padding: 14px 16px; margin: 16px 0 0; }
+        .formula-panel summary, .mastery-panel summary { font-weight: 600; min-height: 24px; }
+        .formula-panel[open] > :not(summary) { margin-top: 12px; }
+        .practice-guide { border-width: 1px 0 0; border-radius: 0; padding: 16px 0 0; background: transparent; }
+        .practice-guide li { margin: 8px 0; }
+        .practice-resources { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: .95rem; }
+        .practice-resources a { display: inline-flex; align-items: center; min-height: 36px; }
+        .session-nav { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 20px; }
+        #app-container .session-nav button { padding: 6px 10px; }
+        .timer-badge { font-size: .9rem; padding: 4px 0; border: 0; background: transparent; white-space: nowrap; color: var(--muted); }
+        .mission-progress { display: block; margin: 0 0 16px; font-size: .9rem; color: var(--muted); }
+        .mission-progress progress { display: block; width: 100%; height: 7px; margin-top: 8px; accent-color: #2d5b8c; border: 0; border-radius: 8px; }
+        .problem-card { margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+        #problem-text { font-size: 1.1rem; font-weight: 600; line-height: 1.6; }
+        .diagram-panel { margin: 12px 0 20px; padding: 12px; }
+        .math-diagram svg { max-width: 380px; }
+        .answer-directions { font-size: .9rem; font-weight: 400; padding: 10px 12px; }
+        .input-grid { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-bottom: 16px; }
+        .input-grid:has(> label:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        #app-container .input-grid input { width: 100%; margin: 0; background: var(--lab-surface); color: var(--dark); }
+        #app-container .option-btn { background: var(--lab-surface); color: var(--dark); margin-bottom: 10px; }
+        #app-container .option-btn:hover:not(:disabled) { background: var(--soft-blue); }
+        .feedback { min-height: 0; margin-top: 14px; font-weight: 600; }
+        .feedback:empty { margin: 0; }
+        .field-status { font-size: .85rem; font-weight: 400; }
+        .question-help { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 14px; }
+        #hint-tools { flex: 1 1 140px; }
+        .hint-level { font-size: .95rem; font-weight: 400; }
+        .question-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 4px; }
+        .solution-box { margin-top: 18px; line-height: 1.65; }
+        .stats-row { margin: 16px 0; gap: 8px; }
+        .stat-card { padding: 8px; }
+        .stat-number { font-size: 1.2rem; }
+        .mastery-list li { font-size: .95rem; }
+        .certificate { padding: 0; border: 0; background: transparent; }
+        .result-score { font-size: 1.2rem; font-weight: 600; color: var(--primary); }
+        .review-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        :root[data-theme="dark"] body.review-page { --success: #86efac; --danger: #fca5a5; --soft-green: #173b2c; --soft-red: #432429; --soft-amber: #352e1d; }
+        @media (max-width: 650px) {
+            .test4-lab-main { padding: 20px 12px 40px; }
+            #app-container { padding: 18px; }
+            .practice-heading { margin-bottom: 18px; }
+            .mode-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .start-row { align-items: stretch; flex-direction: column; gap: 8px; }
+            #start-summary { text-align: center; }
+            .saved-session { flex-direction: column; align-items: stretch; }
+            .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .input-grid:has(> label:nth-child(6):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .mastery-list li { flex-direction: column; gap: 2px; }
+            .report-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 380px) {
+            #app-container { padding: 14px; }
+            #app-container h2 { font-size: 1.4rem; }
+            .session-nav { flex-wrap: wrap; }
+        }
     </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -401,148 +490,126 @@
     <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme"></button>
   </div>
 </nav>
-<header class="page-shell-header review-page-header">
-  <div class="container">
-    <p class="page-shell-header__eyebrow">Fall 2026</p>
-    <h1>Math 130 — Final Exam</h1>
-    <p class="subtitle">Interactive practice for the final exam, with generated questions, immediate feedback, and guided solutions. The date and time are on the <a href="/courses/math130.html#final">MATH 130 page</a>.</p>
-  </div>
-</header>
 <main class="test4-lab-main">
-<div id="app-container">
-    <div id="screen-welcome">
-        <div class="eyebrow">Math 130 · Final Exam</div>
-        <h2 class="welcome-title">Final Exam Blueprint Practice Lab</h2>
-        <p class="subtle">Practice the Fall final's 21 question types with new numbers, or choose broader cumulative practice. Work on paper and show every setup before entering answers.</p>
-        <div class="answer-directions"><strong>Assessment format:</strong> The final is a paper assessment in class. The date and time are on the <a href="/courses/math130.html#final">MATH 130 page</a>.</div>
-        <p class="subtle">Round to three decimal places unless a question specifies otherwise. Exact trig values stay exact. The final rehearsal uses 105 practice points; partial credit is divided equally among a question's entries and does not assess written work.</p>
-        <fieldset>
-            <legend>Choose what to practice</legend>
-            <label for="final-topic">Start with a full review or focus on a topic</label>
-            <select id="final-topic">
-                <option value="exam">Fall final rehearsal · 21 questions</option>
-                <option value="all">Broader cumulative review · 27 missions</option>
-                <option value="trig">Exact trig, right triangles, bearings, and vectors</option>
-                <option value="geometry">Angle units, circles, speed, and geometry</option>
-                <option value="algebra">Algebra, functions, and coordinate geometry</option>
-                <option value="applications">Exponential, logarithmic, and applied models</option>
-            </select>
-        </fieldset>
-        <div class="mode-grid" aria-label="Practice mode selection">
-            <label class="mode-card"><input type="radio" name="practice-mode" value="study" checked> <strong>Study Mode</strong><br><span class="subtle">Progressive hints, full solutions, unlimited similar problems.</span></label>
-            <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Elapsed timer, hidden hints first, one scored attempt per question. The final rehearsal follows exam order and shows only the figures supplied with those question types.</span></label>
-        </div>
-        <details class="formula-panel" open>
-            <summary>Formula reference used during practice</summary>
-            <ul class="formula-list">
-                <li>Heron: A = √(s(s - a)(s - b)(s - c))</li>
-                <li>Semiperimeter: s = (a + b + c)/2</li>
-                <li>Triangle area: A = ½bc sin(A)</li>
-                <li>Arc length: s = rθ</li>
-                <li>Sector area: A = ½r²θ</li>
-                <li>Circumference: C = 2πr</li>
-            </ul>
-        </details>
-        <div class="review-actions">
-            <button type="button" onclick="startApp()">Start Practice</button>
-            <button type="button" id="resume-button" class="hidden" onclick="resumeSavedSession()">Resume Saved Session</button>
-            <a class="resource-link" href="/math130_final_lecture.html">Open Guided Final Review</a>
-            <a class="resource-link" href="/130Test3.html?practice=checkpoint">Open Focused Test 3 Practice</a>
-            <a class="resource-link" href="/courses/math130.html">Return to MATH 130</a>
-        </div>
+<div class="practice-shell">
+    <div class="practice-heading">
+        <p class="eyebrow">Math 130 · Fall 2026</p>
+        <h1>Final exam practice</h1>
+        <p class="subtle">Work on paper, enter your answers, and learn from the feedback.</p>
     </div>
-
-    <div id="screen-mission-intro" class="hidden">
-        <div class="mission-progress" id="mission-progress-intro"></div>
-        <h2 id="mission-title"></h2>
-        <p class="subtle">Review the concept, then generate as many similar problems as you need.</p>
-        <div class="hint-box">
-            <strong>Concept Review:</strong> <span id="mission-intro-hint"></span>
-        </div>
-        <button type="button" onclick="startProblem()">Let's Go!</button>
-        <button type="button" onclick="returnToTopicMenu()">Practice Menu</button>
-    </div>
-
-    <div id="screen-problem" class="hidden">
-        <div class="mission-progress" id="mission-progress-problem"></div>
-        <h2 id="problem-mission-title"></h2>
-
-        <div class="stats-row">
-            <div class="stat-card"><span class="stat-number" id="stat-correct">0</span><span class="stat-label">Correct</span></div>
-            <div class="stat-card"><span class="stat-number" id="stat-attempted">0</span><span class="stat-label">Attempted</span></div>
-            <div class="stat-card"><span class="stat-number" id="stat-mission">— / —</span><span class="stat-label">Mission</span></div>
-        </div>
-        <p><span class="timer-badge" id="timer-badge">⏱ <span id="timer-display">Study mode</span></span></p>
-        <p id="practice-points" class="subtle" aria-live="polite"></p>
-
-        <details class="formula-panel">
-            <summary>Open formula sheet</summary>
-            <ul class="formula-list">
-                <li>Heron: A = √(s(s - a)(s - b)(s - c))</li>
-                <li>Semiperimeter: s = (a + b + c)/2</li>
-                <li>Triangle area: A = ½bc sin(A)</li>
-                <li>Arc length: s = rθ</li>
-                <li>Sector area: A = ½r²θ</li>
-                <li>Circumference: C = 2πr</li>
-            </ul>
-        </details>
-
-        <div class="hint-box">
-            <strong>Progressive Hint:</strong> <span id="problem-hint">Try the setup first, then reveal a hint if needed.</span>
-            <div class="hint-controls">
-                <button type="button" id="hint-button" onclick="revealNextHint()">Reveal Hint 1</button>
-                <div id="hint-level" class="hint-level hidden"></div>
+    <div id="app-container">
+        <section id="screen-welcome" aria-labelledby="setup-title">
+            <div id="saved-session" class="saved-session hidden">
+                <div><strong>Pick up where you left off</strong><p id="saved-session-summary" class="subtle"></p></div>
+                <button type="button" id="resume-button" onclick="resumeSavedSession()">Resume practice</button>
             </div>
-        </div>
-
-        <details class="mastery-panel">
-            <summary>Current mastery dashboard</summary>
-            <ul id="mastery-list" class="mastery-list"></ul>
-        </details>
-
-        <div class="problem-card">
-            <div id="problem-diagram" class="diagram-panel hidden" aria-label="Problem diagram"></div>
-            <p id="problem-text"></p>
-            <div id="answer-directions" class="answer-directions"></div>
-            <div id="options-container" class="hidden"></div>
-            <div id="input-container" class="hidden">
-                <div id="input-fields" class="input-grid"></div>
-                <button type="button" id="input-submit" onclick="checkInputAnswer()">Submit Answer</button>
+            <h2 id="setup-title" tabindex="-1">Choose your practice</h2>
+            <div class="setup-field">
+                <label for="final-topic"><span class="step-number">1</span> What would you like to review?</label>
+                <select id="final-topic" aria-describedby="topic-description" onchange="updateSetupSummary()">
+                    <option value="exam">Final exam review · 21 questions</option>
+                    <option value="all">Broader cumulative review · 27 topics</option>
+                    <option value="trig">Trig, right triangles, bearings &amp; vectors</option>
+                    <option value="geometry">Angles, circles, speed &amp; geometry</option>
+                    <option value="algebra">Algebra, functions &amp; coordinates</option>
+                    <option value="applications">Exponential, logarithmic &amp; applied models</option>
+                </select>
+                <p id="topic-description" class="subtle"></p>
             </div>
-            <button type="button" id="stuck-button" onclick="showSolutionAndContinue()">I'm Stuck — Show Solution</button>
-            <div id="feedback" class="feedback" aria-live="polite"></div>
-            <div id="solution" class="solution-box hidden"></div>
-            <div id="action-buttons" class="hidden">
-                <button type="button" id="another-button" onclick="loadAnother()">Try Another Like This</button>
-                <button type="button" class="button-success" onclick="nextMission()">Move to Next Mission</button>
+            <fieldset class="mode-fieldset">
+                <legend><span class="step-number">2</span> How would you like to practice?</legend>
+                <div class="mode-grid">
+                    <label class="mode-card"><span><input type="radio" name="practice-mode" value="study" checked onchange="updateSetupSummary()"> <strong>Study</strong></span><span class="subtle">Hints, worked solutions, and retries. Go at your own pace.</span></label>
+                    <label class="mode-card"><span><input type="radio" name="practice-mode" value="test" onchange="updateSetupSummary()"> <strong>Test yourself</strong></span><span class="subtle">One scored attempt per question, with an elapsed timer. Hints are off.</span></label>
+                </div>
+            </fieldset>
+            <div class="start-row">
+                <button type="button" id="start-button" onclick="startApp()">Start practice</button>
+                <p id="start-summary" class="subtle" aria-live="polite"></p>
             </div>
-        </div>
-    </div>
+            <details class="formula-panel practice-guide">
+                <summary>Before you start</summary>
+                <ul>
+                    <li>Show your setup and steps on paper. Round to three decimal places unless the question says otherwise; keep exact trig values exact.</li>
+                    <li>The 21-question final review follows the exam's question types with new numbers. Test mode follows exam order and supplies the same types of figures.</li>
+                    <li>The final review has 105 practice points. Credit is split among each question's entries; the online score checks answers only.</li>
+                    <li>The final exam is on paper in class. <a href="/courses/math130.html#final">Check the exam date and time</a>.</li>
+                </ul>
+            </details>
+            <nav class="practice-resources" aria-label="Review resources">
+                <a href="/math130_final_lecture.html">Guided review slides</a>
+                <a href="/courses/test4-formulas.html">Formula reference</a>
+                <a href="/130Test3.html?practice=checkpoint">Test 3 practice</a>
+            </nav>
+        </section>
 
-    <div id="screen-certificate" class="hidden certificate">
-        <div class="cert-title">Certificate of Final Exam Practice Completion</div>
-        <p>You completed the Math 130 Final Exam Blueprint Practice Lab.</p>
-        <p id="cert-score" style="font-weight: bold; color: var(--primary); font-size: 1.15em;"></p>
-        <div id="cert-report" class="report-grid"></div>
-        <div id="cert-review" class="mastery-panel"></div>
-        <div class="review-actions">
-            <button type="button" onclick="startReviewQueue()">Review Weakest Topics</button>
-            <button type="button" onclick="clearSavedSession()">Clear Saved Progress</button>
-        </div>
-        <div class="hint-box">
-            <strong>On-test formula reminders:</strong>
-            <p class="subtle" style="margin: 6px 0 10px;">The final supplies these geometry formulas. The compound-interest formula appears with its question.</p>
-            <ul class="formula-list">
-                <li>Heron: A = √(s(s - a)(s - b)(s - c))</li>
-                <li>Semiperimeter: s = (a + b + c)/2</li>
-                <li>Triangle area: A = ½bc sin(A)</li>
-                <li>Arc length: s = rθ</li>
-                <li>Sector area: A = ½r²θ</li>
-                <li>Circumference: C = 2πr</li>
-            </ul>
-        </div>
-        <p style="font-size: 0.9em; margin-top: 24px;">Show this screen to your instructor if requested, then keep practicing any mission you found challenging.</p>
-        <button type="button" onclick="returnToTopicMenu()">Practice Menu</button>
+        <section id="screen-problem" class="hidden" aria-labelledby="problem-mission-title">
+            <div class="session-nav">
+                <button type="button" class="button-secondary" onclick="returnToTopicMenu()">← Practice menu</button>
+                <span class="timer-badge" id="timer-badge"><span id="timer-display">Study mode</span></span>
+            </div>
+            <div class="mission-progress" id="mission-progress-problem"></div>
+            <h2 id="problem-mission-title" tabindex="-1"></h2>
+            <div class="problem-card">
+                <p id="problem-text"></p>
+                <div id="problem-diagram" class="diagram-panel hidden" aria-label="Problem diagram"></div>
+                <div id="answer-directions" class="answer-directions"></div>
+                <div id="options-container" class="hidden"></div>
+                <div id="input-container" class="hidden">
+                    <div id="input-fields" class="input-grid"></div>
+                    <button type="button" id="input-submit" onclick="checkInputAnswer()">Check answer</button>
+                </div>
+                <div id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1"></div>
+                <div class="question-help">
+                    <div id="hint-tools">
+                        <button type="button" id="hint-button" class="button-secondary" onclick="revealNextHint()">Show a hint</button>
+                        <div id="hint-level" class="hint-level hidden"></div>
+                    </div>
+                    <button type="button" id="stuck-button" class="button-secondary" onclick="showSolutionAndContinue()">Show solution</button>
+                </div>
+                <div id="solution" class="solution-box hidden"></div>
+                <div id="action-buttons" class="hidden question-actions">
+                    <button type="button" id="next-button" onclick="nextMission()">Next question →</button>
+                    <button type="button" id="another-button" class="button-secondary" onclick="loadAnother()">Try a similar question</button>
+                </div>
+            </div>
+            <details class="formula-panel">
+                <summary>Formula sheet</summary>
+                <ul class="formula-list">
+                    <li>Heron: A = √(s(s − a)(s − b)(s − c))</li>
+                    <li>Semiperimeter: s = (a + b + c)/2</li>
+                    <li>Triangle area: A = ½bc sin(A)</li>
+                    <li>Arc length: s = rθ</li>
+                    <li>Sector area: A = ½r²θ</li>
+                    <li>Circumference: C = 2πr</li>
+                </ul>
+                <p class="subtle">Use radians in the arc length and sector area formulas. The compound-interest formula is supplied with its question.</p>
+            </details>
+            <details class="mastery-panel">
+                <summary>Session progress and scores</summary>
+                <p id="practice-points" class="subtle"></p>
+                <div class="stats-row">
+                    <div class="stat-card"><span class="stat-number" id="stat-correct">0</span><span class="stat-label">Correct answers</span></div>
+                    <div class="stat-card"><span class="stat-number" id="stat-attempted">0</span><span class="stat-label">Answer attempts</span></div>
+                    <div class="stat-card"><span class="stat-number" id="stat-mission">— / —</span><span class="stat-label">Question</span></div>
+                </div>
+                <ul id="mastery-list" class="mastery-list"></ul>
+            </details>
+        </section>
+
+        <section id="screen-certificate" class="hidden certificate" aria-labelledby="results-title">
+            <p class="eyebrow">Session complete</p>
+            <h2 id="results-title" tabindex="-1">Your practice results</h2>
+            <p id="cert-score" class="result-score"></p>
+            <div id="cert-report" class="report-grid"></div>
+            <div id="cert-review" class="mastery-panel"></div>
+            <div class="review-actions">
+                <button type="button" id="review-button" onclick="startReviewQueue()">Review missed topics</button>
+                <button type="button" class="button-secondary" onclick="returnToTopicMenu()">Choose more practice</button>
+            </div>
+            <p class="subtle">Keep your written work. Use the <a href="/math130_final_lecture.html">guided review slides</a> to revisit a method.</p>
+            <button type="button" class="button-secondary" onclick="clearSavedSession()">Clear saved progress</button>
+        </section>
     </div>
 </div>
 </main>
@@ -1148,9 +1215,10 @@
 
     function practicePointsLabel() {
         if (!examRehearsal) return "";
-        const earned = examOrder.reduce((sum, index) => sum + (missionStats[index]?.practicePoints ?? 0), 0);
-        const scored = examOrder.filter(index => missionStats[index]?.practicePoints != null).length;
-        return `Practice points: ${round(earned, 2)} / ${window.Math130FinalExam.totalPoints} · ${scored} / 21 questions scored. Written work is assessed separately.`;
+        const earned = practiceOrder.reduce((sum, index) => sum + (missionStats[index]?.practicePoints ?? 0), 0);
+        const total = practiceOrder.reduce((sum, index) => sum + (missions[index].points || 0), 0);
+        const scored = practiceOrder.filter(index => missionStats[index]?.practicePoints != null).length;
+        return `Practice points: ${round(earned, 2)} / ${total} · ${scored} / ${practiceOrder.length} questions scored. Written work is assessed separately.`;
     }
 
     const topicMissions = {
@@ -1192,7 +1260,6 @@
         if (!raw) return;
         restoreSessionState(JSON.parse(raw));
         showMissionIntro();
-        startTimer();
     }
 
     function clearSavedSession() {
@@ -1202,8 +1269,17 @@
     }
 
     function updateResumeButton() {
-        const btn = document.getElementById("resume-button");
-        if (btn) btn.classList.toggle("hidden", !localStorage.getItem(storageKey));
+        const raw = localStorage.getItem(storageKey);
+        let saved;
+        try { saved = raw ? JSON.parse(raw) : null; } catch (_) { saved = null; }
+        const available = saved && Array.isArray(saved.practiceOrder) && saved.practiceOrder.length && Array.isArray(saved.missionStats);
+        document.getElementById("saved-session").classList.toggle("hidden", !available);
+        if (!available) return;
+        let position = saved.practiceOrder.indexOf(saved.currentMissionIndex);
+        if (saved.practiceMode === "test" && saved.examRehearsal && saved.missionStats[saved.currentMissionIndex]?.practicePoints != null) position++;
+        const complete = saved.currentMissionIndex >= missions.length || position >= saved.practiceOrder.length;
+        document.getElementById("resume-button").innerText = complete ? "View results" : "Resume practice";
+        document.getElementById("saved-session-summary").innerText = `${saved.practiceMode === "test" ? "Test yourself" : "Study"} · ${complete ? "Completed" : `Question ${position + 1} of ${saved.practiceOrder.length}`}`;
     }
 
     function formatElapsed(ms) {
@@ -1218,13 +1294,13 @@
         const display = document.getElementById("timer-display");
         if (!display) return;
         if (practiceMode !== "test") {
-            display.innerText = "Study mode";
+            display.innerText = "Go at your own pace";
             return;
         }
         sessionStart = sessionStart || Date.now();
-        timerId = setInterval(() => {
-            display.innerText = `Test mode · ${formatElapsed(Date.now() - sessionStart)}`;
-        }, 1000);
+        const tick = () => { display.innerText = `Elapsed ${formatElapsed(Date.now() - sessionStart)}`; };
+        tick();
+        timerId = setInterval(tick, 1000);
     }
 
     function getMissionAccuracy(index) {
@@ -1239,7 +1315,7 @@
             const mission = missions[index];
             const stat = missionStats[index];
             const accuracy = getMissionAccuracy(index);
-            const label = accuracy === null ? "Not tried" : `${accuracy}% (${stat.correct}/${stat.attempts})`;
+            const label = accuracy === null ? "Not tried" : `${stat.correct}/${stat.attempts} fully correct attempts`;
             const cls = accuracy === null ? "" : accuracy >= 80 ? "mastery-good" : "mastery-low";
             return `<li><span>${position + 1}. ${mission.title.replace(/^Question \d+: /, "")}</span><span class="${cls}">${label}</span></li>`;
         }).join("");
@@ -1251,8 +1327,8 @@
 
     function getHintLevels(mission) {
         return [
-            "Start by identifying what is given, what is asked, and the correct formula or relationship.",
             mission.hints,
+            "Identify what is given and what is asked. Write the formula or relationship before substituting.",
             "Write one clean setup line before calculating, keep units attached, and round only at the final step."
         ];
     }
@@ -1298,7 +1374,7 @@
     function buildStudyReport() {
         const tried = missionStats.filter(s => s.attempts > 0);
         const strongest = practiceOrder.map(i => ({ i, acc: getMissionAccuracy(i) })).filter(x => x.acc !== null).sort((a, b) => b.acc - a.acc).slice(0, 3);
-        const weakest = practiceOrder.map(i => ({ i, acc: getMissionAccuracy(i), misses: missionStats[i].misses + missionStats[i].stuck })).filter(x => x.acc !== null || x.misses).sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.misses - a.misses).slice(0, 3);
+        const weakest = practiceOrder.map(i => ({ i, acc: getMissionAccuracy(i), misses: missionStats[i].misses + missionStats[i].stuck })).filter(x => (x.acc !== null && x.acc < 100) || x.misses).sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.misses - a.misses).slice(0, 3);
         return { tried, strongest, weakest };
     }
 
@@ -1306,11 +1382,16 @@
         const report = buildStudyReport();
         const elapsed = sessionStart ? formatElapsed(Date.now() - sessionStart) : "—";
         document.getElementById("cert-report").innerHTML = `
-            <div class="report-card"><strong>Mode</strong><br>${practiceMode === "test" ? "Timed Test Mode" : "Guided Study Mode"}</div>
+            <div class="report-card"><strong>Mode</strong><br>${practiceMode === "test" ? "Test yourself" : "Study"}</div>
             <div class="report-card"><strong>Elapsed</strong><br>${elapsed}</div>
-            <div class="report-card"><strong>First-try correct</strong><br>${missionStats.reduce((s, m) => s + m.firstTryCorrect, 0)} missions</div>`;
-        const rows = report.weakest.map(item => `<li>${missions[item.i].title.replace(/^Question \d+: /, "")} — ${getMissionAccuracy(item.i) ?? 0}%</li>`).join("") || "<li>No weak areas recorded yet. Try more problems for a stronger diagnostic.</li>";
-        document.getElementById("cert-review").innerHTML = `<strong>Recommended review queue</strong><ul>${rows}</ul>`;
+            <div class="report-card"><strong>First-try correct</strong><br>${practiceOrder.reduce((sum, index) => sum + missionStats[index].firstTryCorrect, 0)} questions</div>`;
+        const rows = report.weakest.map(item => {
+            const stat = missionStats[item.i];
+            const result = examRehearsal ? `${round(stat.practicePoints ?? 0, 2)} / ${missions[item.i].points} practice points` : `${stat.correct} / ${stat.attempts} fully correct attempts`;
+            return `<li>${missions[item.i].title.replace(/^Question \d+: /, "")} — ${result}</li>`;
+        }).join("") || "<li>You answered every question correctly on the first try. Choose more practice to keep reviewing.</li>";
+        document.getElementById("cert-review").innerHTML = `<strong>${report.weakest.length ? "Topics to revisit" : "Well done"}</strong><ul>${rows}</ul>`;
+        document.getElementById("review-button").classList.toggle("hidden", !report.weakest.length);
         report.weakest.forEach(item => addReviewMission(item.i));
         saveSession();
     }
@@ -1324,6 +1405,10 @@
         practiceMode = "study";
         practiceOrder = reviewQueue.slice();
         currentMissionIndex = practiceOrder[0];
+        correctCount = 0;
+        attemptedCount = 0;
+        missionStats = initialMissionStats();
+        sessionStart = Date.now();
         reviewQueue = [];
         showMissionIntro();
         saveSession();
@@ -1332,7 +1417,6 @@
 
     function hideAll() {
         document.getElementById("screen-welcome").classList.add("hidden");
-        document.getElementById("screen-mission-intro").classList.add("hidden");
         document.getElementById("screen-problem").classList.add("hidden");
         document.getElementById("screen-certificate").classList.add("hidden");
     }
@@ -1340,10 +1424,7 @@
     function renderMissionProgress(targetId) {
         const target = document.getElementById(targetId);
         const active = practiceOrder.indexOf(currentMissionIndex);
-        target.innerHTML = practiceOrder.map((index, position) => {
-            const state = position < active ? "done" : position === active ? "active" : "";
-            return `<span class="mission-dot ${state}" title="${missions[index].title}">${position + 1}</span>`;
-        }).join("");
+        target.innerHTML = `<span>${practiceMode === "test" ? "Test yourself" : "Study"} · Question ${active + 1} of ${practiceOrder.length}</span><progress value="${active}" max="${practiceOrder.length}" aria-label="Questions completed">${active} of ${practiceOrder.length}</progress>`;
     }
 
     function updateStats() {
@@ -1374,22 +1455,12 @@
     }
 
     function showMissionIntro() {
-        hideAll();
         if (!missionStats.length) missionStats = initialMissionStats();
         if (currentMissionIndex >= missions.length) {
             showCertificate();
             return;
         }
-        if (practiceMode === "test") {
-            startProblem();
-            return;
-        }
-        const mission = missions[currentMissionIndex];
-        renderMissionProgress("mission-progress-intro");
-        document.getElementById("mission-title").innerText = mission.title.replace(/^Question \d+: /, "");
-        document.getElementById("mission-intro-hint").innerText = mission.hints;
-        document.getElementById("screen-mission-intro").classList.remove("hidden");
-        saveSession();
+        startProblem();
     }
 
     function startProblem() {
@@ -1399,10 +1470,11 @@
         updateStats();
         startTimer();
         document.getElementById("screen-problem").classList.remove("hidden");
-        document.getElementById("problem-mission-title").innerText = practiceMode === "test"
-            ? `Problem ${practiceOrder.indexOf(currentMissionIndex)+1} of ${practiceOrder.length}`
-            : mission.title.replace(/^Question \d+: /, "");
-        document.getElementById("problem-hint").innerText = practiceMode === "test" ? "Work without hints, then check your answer." : "Try the setup first, then reveal a hint if needed.";
+        document.getElementById("problem-mission-title").innerText = mission.title.replace(/^Question \d+: /, "");
+        document.getElementById("hint-tools").classList.toggle("hidden", practiceMode === "test");
+        document.getElementById("input-submit").innerText = practiceMode === "test" ? "Submit answer" : "Check answer";
+        document.getElementById("stuck-button").innerText = practiceMode === "test" ? (examRehearsal ? "Skip question (0 points)" : "Skip question") : "Show solution";
+        document.getElementById("next-button").innerText = practiceOrder.indexOf(currentMissionIndex) === practiceOrder.length - 1 ? "See results →" : "Next question →";
         loadAnother(true);
     }
 
@@ -1414,7 +1486,8 @@
         const hintBox = document.getElementById("hint-level");
         const hintBtn = document.getElementById("hint-button");
         if (hintBox) { hintBox.innerText = ""; hintBox.classList.add("hidden"); }
-        if (hintBtn) { hintBtn.innerText = "Reveal Hint 1"; hintBtn.disabled = practiceMode === "test"; }
+        if (hintBtn) { hintBtn.innerText = "Show a hint"; hintBtn.disabled = practiceMode === "test"; }
+        document.getElementById("hint-tools").classList.toggle("hidden", practiceMode === "test");
         document.getElementById("feedback").innerText = "";
         document.getElementById("solution").classList.add("hidden");
         document.getElementById("solution").innerHTML = "";
@@ -1462,15 +1535,23 @@
                 input.type = currentProblemObj.type === "fitb" ? "text" : "text";
                 input.id = `input-${field.id}`;
                 input.autocomplete = "off";
-                input.addEventListener("keypress", event => {
-                    if (event.key === "Enter") checkInputAnswer();
+                input.addEventListener("keydown", event => {
+                    if (event.key !== "Enter") return;
+                    event.preventDefault();
+                    const inputs = Array.from(document.querySelectorAll("#input-fields input"));
+                    const next = inputs[inputs.indexOf(input) + 1];
+                    if (next) next.focus(); else checkInputAnswer();
                 });
+                input.setAttribute("aria-describedby", `answer-directions status-${field.id}`);
+                const status = document.createElement("span");
+                status.id = `status-${field.id}`;
+                status.className = "field-status";
                 label.appendChild(input);
+                label.appendChild(status);
                 inputFields.appendChild(label);
             });
-            const firstInput = inputFields.querySelector("input");
-            if (firstInput) firstInput.focus();
         }
+        document.getElementById("problem-mission-title").focus();
     }
 
     function disableProblemControls() {
@@ -1482,9 +1563,12 @@
     }
 
     function revealSolution() {
-        document.getElementById("solution").innerHTML = `<strong>Solution:</strong> ${currentProblemObj.solution}`;
+        const points = examRehearsal ? `<p class="subtle">This question: ${round(missionStats[currentMissionIndex].practicePoints ?? 0, 2)} / ${missions[currentMissionIndex].points} practice points.</p>` : "";
+        document.getElementById("solution").innerHTML = `${points}<strong>Solution:</strong> ${currentProblemObj.solution}`;
         document.getElementById("solution").classList.remove("hidden");
         document.getElementById("action-buttons").classList.remove("hidden");
+        document.getElementById("hint-tools").classList.add("hidden");
+        document.getElementById("feedback").focus();
     }
 
     function showSuccess() {
@@ -1521,7 +1605,7 @@
             revealSolution();
             return;
         }
-        setTimeout(() => { if (!currentProblemLocked) feedback.innerText = ""; }, 3600);
+
     }
 
     function showSolutionAndContinue() {
@@ -1538,7 +1622,7 @@
             updateStats();
         }
         disableProblemControls();
-        document.getElementById("feedback").innerHTML = `<span class="incorrect">No worries — study the solution, try another version, or move on.</span>`;
+        document.getElementById("feedback").innerHTML = `<span class="incorrect">${practiceMode === "test" ? "Question skipped. Review the solution, then continue." : "Review the solution, then try a similar question or continue."}</span>`;
         revealSolution();
     }
 
@@ -1568,6 +1652,13 @@
 
     function checkInputAnswer() {
         if (!currentProblemObj || currentProblemLocked) return;
+        const inputs = Array.from(document.querySelectorAll("#input-fields input"));
+        const blank = inputs.find(input => !input.value.trim());
+        if (blank) {
+            document.getElementById("feedback").innerText = `Enter an answer in each field before submitting. To continue without answering, choose ${practiceMode === "test" ? "Skip question" : "Show solution"}.`;
+            blank.focus();
+            return;
+        }
 
         if (currentProblemObj.type === "fitb") {
             const input = document.getElementById("input-answer");
@@ -1578,7 +1669,6 @@
             } else {
                 showRetry(classifyInputError(input, { validAnswers: currentProblemObj.validAnswers }));
                 if (!currentProblemLocked) {
-                    input.value = "";
                     input.focus();
                 }
             }
@@ -1606,6 +1696,8 @@
                 ok = value !== null && Math.abs(value - field.answer) <= (field.tolerance ?? 0.05) + 1e-10;
             }
             if (ok) matchedFields++;
+            input.setAttribute("aria-invalid", String(!ok));
+            document.getElementById(`status-${field.id}`).innerText = ok ? "Correct" : "Check this entry";
             input.style.borderColor = ok ? "var(--success)" : "var(--danger)";
             input.style.backgroundColor = ok ? "var(--soft-green)" : "var(--soft-red)";
             if (!ok) {
@@ -1639,9 +1731,9 @@
     function showCertificate() {
         hideAll();
         clearInterval(timerId);
-        const pct = attemptedCount ? Math.round((correctCount / attemptedCount) * 100) : 0;
-        document.getElementById("cert-score").innerText = `${practicePointsLabel()} Session score: ${correctCount} correct out of ${attemptedCount} attempts (${pct}%).`;
+        document.getElementById("cert-score").innerText = `${practicePointsLabel()} Fully correct answers: ${correctCount} out of ${attemptedCount} attempts.`;
         document.getElementById("screen-certificate").classList.remove("hidden");
+        document.getElementById("results-title").focus();
         renderCertificateReport();
         saveSession();
     }
@@ -1651,9 +1743,26 @@
         clearInterval(timerId);
         updateResumeButton();
         document.getElementById("screen-welcome").classList.remove("hidden");
+        document.getElementById("setup-title").focus();
     }
 
-    document.addEventListener("DOMContentLoaded", updateResumeButton);
+    function updateSetupSummary() {
+        const topic = document.getElementById("final-topic").value;
+        const descriptions = {
+            exam: "The final's 21 question types, in exam order, with new numbers.",
+            all: "A wider review of the course, including topics beyond this final.",
+            trig: "5 topics: exact values, right triangles, descent, bearings, and vectors.",
+            geometry: "12 topics: angle units, circle measurements, speed, and plane geometry.",
+            algebra: "6 topics: equations, intervals, exponents, and coordinate geometry.",
+            applications: "4 topics: exponential and logarithmic models and their applications."
+        };
+        const count = topic === "exam" ? examOrder.length : topicMissions[topic]?.length || fullOrder.length;
+        document.getElementById("topic-description").innerText = descriptions[topic];
+        document.getElementById("start-summary").innerText = `${count} questions · ${getSelectedMode() === "test" ? "One scored attempt each" : "Hints and retries available"}`;
+        document.getElementById("start-button").innerText = getSelectedMode() === "test" ? "Start test practice" : "Start studying";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => { updateResumeButton(); updateSetupSummary(); });
 </script>
 
 </body>
