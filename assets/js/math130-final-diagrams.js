@@ -36,8 +36,10 @@
                 line(right - 28 * Math.cos(angle / 2), bottom - 28 * Math.sin(angle / 2), right + 13, bottom - 22, 'stroke-width="1"') + label(right + 23, bottom - 24, angleLabel));
         return drawing(`Right triangle, ${oppositeLabel} opposite ${angleLabel}, ${adjacentLabel} adjacent, hypotenuse ${hypotenuseLabel}.`, body, caption);
     }
-    function exactTriangle(o, h) {
-        return triangle({ opposite: o, hypotenuse: h, oppositeLabel: o, adjacentLabel: '?', hypotenuseLabel: h, angleLabel: 'θ', caption: 'Find the missing leg; θ is the acute angle at the right.' });
+    function exactTriangle(o, h, missing = 'adjacent') {
+        const a = n(Math.sqrt(h * h - o * o)), unknown = side => missing === side;
+        return triangle({ opposite: o, hypotenuse: h, oppositeLabel: unknown('opposite') ? '?' : o, adjacentLabel: unknown('adjacent') ? '?' : a,
+            hypotenuseLabel: unknown('hypotenuse') ? '?' : h, angleLabel: 'θ', caption: 'Find the missing side first; θ is the acute angle at the right.' });
     }
     function arc({ degrees, radiusLabel = 'r', angleLabel = 'θ', arcLabel = 's', caption = '', sector = false }) {
         const theta = degrees * Math.PI / 180, cx = 180, cy = 130, r = 90, end = point(cx, cy, r, theta);
@@ -55,6 +57,20 @@
             line(97, 225, 263, 225) + line(97, 218, 97, 232) + line(263, 218, 263, 232) +
             label(180, 253, span) + (showRadius ? label(225, 111, 'r') : '') + label(180, 25, rate) + label(180, 157, 'center'),
             showRadius ? 'Full wingspan = diameter; center to one wingtip = radius.' : 'Wingspan is measured from wingtip to wingtip.', 280);
+    }
+    // A rotating object: a full tip-to-tip span is a diameter, while a single blade length is already a radius.
+    function rotation(measure, rate = '', { radiusGiven = false, tip = 'tip' } = {}) {
+        const cx = 180, cy = 125, r = 83;
+        const blades = radiusGiven ? [0, 2 * Math.PI / 3, 4 * Math.PI / 3].map((angle, i) => line(cx, cy, ...point(cx, cy, r, angle), i ? 'stroke-width="5" opacity=".55"' : 'stroke-width="5"')).join('')
+            : line(cx - r, cy, cx + r, cy, 'stroke-width="5"');
+        const dimension = radiusGiven ? line(cx, 225, cx + r, 225) + line(cx, 218, cx, 232) + line(cx + r, 218, cx + r, 232) + label(cx + r / 2, 253, measure)
+            : line(cx - r, 225, cx + r, 225) + line(cx - r, 218, cx - r, 232) + line(cx + r, 218, cx + r, 232) + label(cx, 253, measure);
+        return drawing(radiusGiven ? `Blades rotating about the hub center at ${rate}; each blade, ${measure} long, is a radius from the center to the ${tip}.`
+            : `Rotation about the center at ${rate}; the ${tip}-to-${tip} distance, ${measure}, is a diameter, so the radius is half of it.`,
+            `<circle cx="${cx}" cy="${cy}" r="${r}" opacity=".3"/>` + blades + `<circle cx="${cx}" cy="${cy}" r="5" fill="currentColor"/>` +
+            line(cx, cy, cx + r, cy, 'stroke="var(--diagram-accent, #2563eb)" stroke-width="4"') + dimension +
+            label(cx + 45, cy - 14, 'r') + label(cx, 25, rate) + (radiusGiven ? label(cx + 12, cy + 30, 'center', 'start') : label(cx, cy + 32, 'center')),
+            radiusGiven ? 'One blade length, measured from the hub center, is the radius.' : `Tip-to-tip distance = diameter; center to one ${tip} = radius.`, 280);
     }
     function trapezoid(top, bottom, h, unit = 'ft', slant = null) {
         const dimensions = slant && typeof slant === 'object' ? slant : {left:slant};
@@ -75,17 +91,32 @@
             label((left + topX) / 2 - 13, (y + topY) / 2 - 9, a, 'end') + label((topX + right) / 2 + 12, (topY + y) / 2 - 9, b, 'start') + label((left + right) / 2, y + 28, c),
             `All side lengths are in ${unit}.` + (guidance ? " Use Heron's formula." : ''));
     }
-    function parallel(a, b) {
+    function parallel(a, b, marks = [['ABH', a], ['DFC', b]]) {
         const y1 = 55, y2 = 125, y3 = 195, ax = 40 + 140 / Math.tan(a * Math.PI / 180), dx = 255, fx = dx + 140 / Math.tan(b * Math.PI / 180);
         const bx = (ax + 40) / 2, ex = (dx + fx) / 2;
         const body = line(20, y1, 340, y1) + line(20, y2, 340, y2) + line(20, y3, 340, y3) +
             line(40, y3, ax + 12, y1 - 12 * Math.tan(a * Math.PI / 180), 'stroke="var(--diagram-accent, #2563eb)"') +
             line(dx, y1, fx, y3, 'stroke="var(--diagram-accent, #2563eb)"') + line(ax, y1, ax, y3 + 20) + path(`M${n(ax)} ${y3 - 12}H${n(ax + 12)}V${y3}`) +
-            label(ax - 8, y1 - 15, 'A') + label(bx - 11, y2 - 12, 'B') + label(28, y3 - 12, 'C') + label(dx - 3, y1 - 15, 'D') + label(ex + 13, y2 - 12, 'E') +
-            label(fx + 12, y3 - 12, 'F') + label(334, y2 - 12, 'H') + label(ax - 12, y3 + 29, 'K') +
-            label(bx + 34, y2 - 10, a + '°') + label(fx - 36, y3 - 12, b + '°');
-        return drawing(`AD, BE and CF are parallel; AK is perpendicular to CF. Angle ABH is ${a} degrees; angle DFC is ${b} degrees.`, body,
-            `∠ABH = ${a}°; ∠DFC = ${b}°. The square marks the perpendicular.`);
+            label(ax - 8, y1 - 15, 'A') + label(bx - 11, y2 - 12, 'B') + label(28, y3 - 12, 'C') + label(dx - 3, y1 - 15, 'D') + label(ex - 13, y2 + 24, 'E') +
+            label(fx + 12, y3 - 12, 'F') + label(334, y2 - 12, 'H') + label(ax - 12, y3 + 29, 'K');
+        // Mark each given angle with an arc and place its value on the bisector, far enough out to clear both rays.
+        const points = { A: [ax, y1], B: [bx, y2], C: [40, y3], D: [dx, y1], E: [ex, y2], F: [fx, y3], H: [340, y2], K: [ax, y3] };
+        const direction = (from, to) => Math.atan2(from[1] - to[1], to[0] - from[0]);
+        const marked = marks.map(([name, value]) => {
+            const vertex = points[name[1]], start = direction(vertex, points[name[0]]);
+            const delta = ((direction(vertex, points[name[2]]) - start + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, middle = start + delta / 2;
+            // Digits render about 11.5 units wide and 13 tall. Push the label's box out along the bisector until it clears both rays by 4 units
+            // and the 16-unit arc by 3 units.
+            const halfWidth = 5.8 * String(value + '°').length, halfHeight = 6.5, half = Math.abs(delta) / 2;
+            const reach = angle => halfWidth * Math.abs(Math.sin(angle)) + halfHeight * Math.abs(Math.cos(angle));
+            const distance = Math.max(19 + halfWidth * Math.abs(Math.cos(middle)) + halfHeight * Math.abs(Math.sin(middle)),
+                (reach(start) + 4) / Math.sin(half), (reach(start + delta) + 4) / Math.sin(half));
+            const [x, y] = point(vertex[0], vertex[1], distance, middle);
+            return angleArc(vertex[0], vertex[1], 16, start, start + delta, 'stroke-width="1.5"') + label(x, y + halfHeight, value + '°');
+        }).join('');
+        const stated = marks.map(([name, value]) => `angle ${name} is ${value} degrees`).join('; ');
+        return drawing(`AD, BE and CF are parallel; AK is perpendicular to CF. ${stated[0].toUpperCase() + stated.slice(1)}.`, body + marked,
+            marks.map(([name, value]) => `∠${name} = ${value}°`).join('; ') + '. The square marks the perpendicular.');
     }
     function transversals(a, b) {
         const cx = 180, cy = 130, top = 55, middle = 130, bottom = 205;
@@ -146,5 +177,5 @@
             label(175, 51, 'horizontal') + label(175, 225, forward + ' ' + unit) + label(335, 137, 'h') + label(93, 91, 'θ'),
             `Altitude loss h = ${loss} ft. Diagram not to scale; use the stated distances.`);
     }
-    return { drawing, pair, triangle, exactTriangle, arc, wingtip, trapezoid, heron, parallel, transversals, intersecting, signedPoint, coordinates, vectors, resultant, bearing, descent };
+    return { drawing, pair, triangle, exactTriangle, arc, wingtip, rotation, trapezoid, heron, parallel, transversals, intersecting, signedPoint, coordinates, vectors, resultant, bearing, descent };
 });

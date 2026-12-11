@@ -507,7 +507,7 @@
             <div class="setup-field">
                 <label for="final-topic"><span class="step-number">1</span> What would you like to review?</label>
                 <select id="final-topic" aria-describedby="topic-description" onchange="updateSetupSummary()">
-                    <option value="exam">Final exam review · 21 questions</option>
+                    <option value="exam">Final review · 21 skills, mixed order</option>
                     <option value="all">Broader cumulative review · 27 topics</option>
                     <option value="trig">Trig, right triangles, bearings &amp; vectors</option>
                     <option value="geometry">Angles, circles, speed &amp; geometry</option>
@@ -531,8 +531,8 @@
                 <summary>Before you start</summary>
                 <ul>
                     <li>Show your setup and steps on paper. Round to three decimal places unless the question says otherwise; keep exact trig values exact.</li>
-                    <li>The 21-question final review follows the exam's question types with new numbers. Test mode follows exam order and supplies the same types of figures.</li>
-                    <li>The final review has 105 practice points. Credit is split among each question's entries; the online score checks answers only.</li>
+                    <li>The final review gives one question on each skill the final covers, in a new mixed order each time. Test mode shows a figure only when a question needs one; sketch the rest yourself.</li>
+                    <li>Each question counts equally, and credit is split among its entries. The online score checks answers only; on the exam, show your work for full credit.</li>
                     <li>The final exam is on paper in class. <a href="/courses/math130.html#final">Check the exam date and time</a>.</li>
                 </ul>
             </details>
@@ -616,8 +616,8 @@
 </div>
 
 <script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
-<script src="assets/js/math130-final-diagrams.js?v=20261211-tc-alignment"></script>
-<script src="assets/js/math130-final-exam.js?v=20261211-tc-alignment"></script>
+<script src="assets/js/math130-final-diagrams.js?v=20261211-skills"></script>
+<script src="assets/js/math130-final-exam.js?v=20261211-skills"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -634,7 +634,7 @@
     let currentProblemAttemptCount = 0;
     let practiceOrder = [];
     let examRehearsal = false;
-    const storageKey = "math130Test4PracticeState";
+    const storageKey = "math130Test4PracticeStateV2";
 
     function randInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1090,7 +1090,7 @@
             title: "Question 19: Logarithmic Equation",
             hints: "Rewrite log base b of the argument as: argument = b raised to that exponent, then solve for x.",
             generateProblem: () => {
-                const b = choice([2, 3, 4, 5]), m = choice([2, 3, 4]), k = choice([2, 3, 5]);
+                const b = choice([2, 3, 4, 5]), m = choice([2, 3, 4]), k = choice([3, 4, 5, 6]);
                 const x = Math.pow(b, m) / k;
                 return { type: "numeric", text: `Rewrite ${logBase(b, `${k}x`)} = ${m} in exponential form on paper. Then solve for x to two decimal places.`, answer: round(x,2), tolerance: 0.005, solution: `Rewrite as ${k}x = ${power(b,m)} = ${Math.pow(b,m)}. Therefore x = ${Math.pow(b,m)}/${k} ≈ ${round(x,2)}.` };
             }
@@ -1206,19 +1206,23 @@
         return missions.map(() => ({ attempts: 0, correct: 0, firstTryCorrect: 0, stuck: 0, misses: 0, practicePoints: null }));
     }
 
+    // In the final review every question counts equally; its credit is split among its entries.
     function recordPracticePoints(fraction) {
         if (!examRehearsal) return;
-        const stat = missionStats[currentMissionIndex], points = missions[currentMissionIndex].points;
-        if (!points || (practiceMode === "test" && stat.practicePoints !== null)) return;
-        stat.practicePoints = Math.max(stat.practicePoints ?? 0, fraction * points);
+        const stat = missionStats[currentMissionIndex];
+        if (practiceMode === "test" && stat.practicePoints !== null) return;
+        stat.practicePoints = Math.max(stat.practicePoints ?? 0, fraction);
+    }
+
+    function creditLabel(value) {
+        return `${Math.round((value ?? 0) * 100)}% credit`;
     }
 
     function practicePointsLabel() {
         if (!examRehearsal) return "";
         const earned = practiceOrder.reduce((sum, index) => sum + (missionStats[index]?.practicePoints ?? 0), 0);
-        const total = practiceOrder.reduce((sum, index) => sum + (missions[index].points || 0), 0);
         const scored = practiceOrder.filter(index => missionStats[index]?.practicePoints != null).length;
-        return `Practice points: ${round(earned, 2)} / ${total} · ${scored} / ${practiceOrder.length} questions scored. Written work is assessed separately.`;
+        return `Practice score: ${round(earned, 2)} / ${practiceOrder.length} · ${scored} / ${practiceOrder.length} questions scored. Each question counts equally; written work is assessed separately.`;
     }
 
     const topicMissions = {
@@ -1366,7 +1370,8 @@
 
     function renderProblemDiagram(problem) {
         const target = document.getElementById("problem-diagram");
-        const svg = examRehearsal && practiceMode === "test" ? problem.testDiagram || "" : problem.diagram || "";
+        // Test mode in the final review shows only figures a question cannot be stated without; students sketch the rest.
+        const svg = examRehearsal && practiceMode === "test" && !problem.figureRequired ? "" : problem.diagram || "";
         target.innerHTML = svg;
         target.classList.toggle("hidden", !svg);
     }
@@ -1387,7 +1392,7 @@
             <div class="report-card"><strong>First-try correct</strong><br>${practiceOrder.reduce((sum, index) => sum + missionStats[index].firstTryCorrect, 0)} questions</div>`;
         const rows = report.weakest.map(item => {
             const stat = missionStats[item.i];
-            const result = examRehearsal ? `${round(stat.practicePoints ?? 0, 2)} / ${missions[item.i].points} practice points` : `${stat.correct} / ${stat.attempts} fully correct attempts`;
+            const result = examRehearsal ? creditLabel(stat.practicePoints) : `${stat.correct} / ${stat.attempts} fully correct attempts`;
             return `<li>${missions[item.i].title.replace(/^Question \d+: /, "")} — ${result}</li>`;
         }).join("") || "<li>You answered every question correctly on the first try. Choose more practice to keep reviewing.</li>";
         document.getElementById("cert-review").innerHTML = `<strong>${report.weakest.length ? "Topics to revisit" : "Well done"}</strong><ul>${rows}</ul>`;
@@ -1443,7 +1448,7 @@
         const topic = document.getElementById("final-topic").value;
         examRehearsal = topic === "exam";
         const selected = examRehearsal ? examOrder : topicMissions[topic]?.map(n => n-1) || fullOrder;
-        practiceOrder = practiceMode === "test" && !examRehearsal ? shuffle(selected) : selected.slice();
+        practiceOrder = practiceMode === "test" || examRehearsal ? shuffle(selected) : selected.slice();
         currentMissionIndex = practiceOrder[0];
         missionStats = initialMissionStats();
         reviewQueue = [];
@@ -1473,7 +1478,7 @@
         document.getElementById("problem-mission-title").innerText = mission.title.replace(/^Question \d+: /, "");
         document.getElementById("hint-tools").classList.toggle("hidden", practiceMode === "test");
         document.getElementById("input-submit").innerText = practiceMode === "test" ? "Submit answer" : "Check answer";
-        document.getElementById("stuck-button").innerText = practiceMode === "test" ? (examRehearsal ? "Skip question (0 points)" : "Skip question") : "Show solution";
+        document.getElementById("stuck-button").innerText = practiceMode === "test" ? "Skip question" : "Show solution";
         document.getElementById("next-button").innerText = practiceOrder.indexOf(currentMissionIndex) === practiceOrder.length - 1 ? "See results →" : "Next question →";
         loadAnother(true);
     }
@@ -1563,7 +1568,7 @@
     }
 
     function revealSolution() {
-        const points = examRehearsal ? `<p class="subtle">This question: ${round(missionStats[currentMissionIndex].practicePoints ?? 0, 2)} / ${missions[currentMissionIndex].points} practice points.</p>` : "";
+        const points = examRehearsal ? `<p class="subtle">This question: ${creditLabel(missionStats[currentMissionIndex].practicePoints)}.</p>` : "";
         document.getElementById("solution").innerHTML = `${points}<strong>Solution:</strong> ${currentProblemObj.solution}`;
         document.getElementById("solution").classList.remove("hidden");
         document.getElementById("action-buttons").classList.remove("hidden");
@@ -1749,7 +1754,7 @@
     function updateSetupSummary() {
         const topic = document.getElementById("final-topic").value;
         const descriptions = {
-            exam: "The final's 21 question types, in exam order, with new numbers.",
+            exam: "One question on each of the final's 21 skills, in a new mixed order each time, with new numbers.",
             all: "A wider review of the course, including topics beyond this final.",
             trig: "5 topics: exact values, right triangles, descent, bearings, and vectors.",
             geometry: "12 topics: angle units, circle measurements, speed, and plane geometry.",
