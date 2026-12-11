@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const bank = require('../assets/js/math130-final-exam.js');
+const diagrams = require('../assets/js/math130-final-diagrams.js');
 const skills = require('../assets/js/math130-test3-skills.js');
 const root = path.resolve(__dirname, '..');
 const missions = bank.createMissions(skills.mulberry32(1301211));
@@ -81,7 +82,7 @@ function element(id) {
     return elements.get(id);
 }
 let mode = 'test';
-const ctx = vm.createContext({ window: { Math130FinalExam: bank, Math130Test3Skills: skills },
+const ctx = vm.createContext({ window: { Math130FinalExam: bank, Math130FinalDiagrams: diagrams, Math130Test3Skills: skills },
     document: { getElementById: element, createElement: () => element(Symbol()), querySelector: () => ({ value: mode }), querySelectorAll: () => [], addEventListener() {} },
     localStorage: { setItem: (key, value) => storage.set(key, value), getItem: key => storage.get(key) || null, removeItem: key => storage.delete(key) },
     setInterval: () => 1, clearInterval() {}, setTimeout() {}, console });

@@ -1,9 +1,10 @@
 /* Changed-number practice matching the Fall 2026 final's task structure. */
 (function (root, factory) {
-    const api = factory();
+    const diagrams = typeof module === 'object' && module.exports ? require('./math130-final-diagrams.js') : root.Math130FinalDiagrams;
+    const api = factory(diagrams);
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.Math130FinalExam = api;
-})(typeof window === 'undefined' ? globalThis : window, function () {
+})(typeof window === 'undefined' ? globalThis : window, function (D) {
     'use strict';
     const points = [6, 8, 3, 4, 4, 4, 4, 10, 4, 4, 4, 4, 4, 4, 10, 6, 3, 3, 5, 5, 6];
     const round = (x, dp = 3) => Number(x.toFixed(dp));
@@ -17,28 +18,7 @@
     }
     const signed = n => (n < 0 ? ' − ' : ' + ') + Math.abs(n);
     const factor = n => '(x' + signed(-n) + ')';
-    const svg = (label, body, width = 480, height = 240) =>
-        `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" style="max-width:560px;width:100%;font:16px system-ui;fill:currentColor"><g fill="none" stroke="currentColor" stroke-width="2">${body}</g></svg>`;
-    const text = (x, y, value) => `<text x="${x}" y="${y}" fill="currentColor" stroke="none">${value}</text>`;
-    function exactTriangle(opposite, hypotenuse) {
-        const adjacent = Math.sqrt(hypotenuse ** 2 - opposite ** 2);
-        const scale = Math.min(280 / adjacent, 140 / opposite), top = 195 - opposite * scale;
-        const right = 90 + adjacent * scale;
-        return svg(`Right triangle: opposite leg ${opposite}, hypotenuse ${hypotenuse}, angle theta at the lower right.`,
-            `<path d="M90 195V${top}L${right} 195Z"/><path d="M90 180H105V195"/>` +
-            text(45, (195 + top) / 2, opposite) + text((90 + right) / 2, (195 + top) / 2 - 12, hypotenuse) + text(right - 42, 185, 'θ') + text((90 + right) / 2, 223, '?'));
-    }
-    function parallelDiagram(a, b) {
-        const ax = 50 + 140 / Math.tan(a * Math.PI / 180), fx = 330 + 140 / Math.tan(b * Math.PI / 180);
-        const bx = (ax + 50) / 2, ex = (330 + fx) / 2;
-        return svg(`AD, BE and CF are parallel; AK is perpendicular to CF. Angle ABH is ${a} degrees and angle DFC is ${b} degrees.`,
-            '<path d="M20 50H460 M20 120H460 M20 190H460"/>' +
-            `<path d="M50 190L${ax + 20} ${50 - 20 * Math.tan(a * Math.PI / 180)} M330 50L${fx} 190 M${ax} 50V215" stroke="#2563eb"/>` +
-            `<path d="M${ax} 177H${ax + 13}V190"/>` +
-            text(ax - 13, 38, 'A') + text(bx - 17, 112, 'B') + text(35, 183, 'C') +
-            text(316, 38, 'D') + text(ex + 5, 111, 'E') + text(fx + 5, 184, 'F') + text(445, 112, 'H') + text(ax - 15, 213, 'K') +
-            text(bx + 28, 112, a + '°') + text(fx - 53, 182, b + '°'));
-    }
+    const exactTriangle = D.exactTriangle, parallelDiagram = D.parallel;
 
     // Parse a product/quotient of powers without executing user input.
     // The positive-exponent requirement applies to the submitted expression.
@@ -89,7 +69,24 @@
         function add(title, topic, hints, generate) {
             const index = missions.length;
             missions.push({ title: `Question ${index + 1}: ${title}`, topic, points: points[index], examNumber: index + 1, hints,
-                generateProblem() { return { ...generate(), points: points[index], examNumber: index + 1 }; } });
+                generateProblem() {
+                    const q = generate(), p = q.parameters;
+                    if (!q.diagram) {
+                        switch (index + 1) {
+                            case 2: q.diagram = D.pair(
+                                D.triangle({opposite:p.c*Math.sin(p.A*Math.PI/180),hypotenuse:p.c,abc:true,caption:`(a) A = ${p.A}°; c = ${p.c}. Find a and b.`}),
+                                D.triangle({opposite:p.a,adjacent:p.b,abc:true,caption:`(b) a = ${p.a}; b = ${p.b}. Find c and A.`})); break;
+                            case 3: q.diagram = D.arc({degrees:p.degrees,caption:`Radius ${p.r} in; central angle ${p.degrees}°. Find arc length s.`}); break;
+                            case 4: q.diagram = D.wingtip(`${p.feet} ft ${p.inches} in`,`${p.rate}°/sec`); break;
+                            case 10: q.diagram = D.arc({degrees:p.degrees,sector:true,caption:`Radius ${p.r} ft; central angle ${p.degrees}°. Find sector area.`}); break;
+                            case 15: q.diagram = D.coordinates(p.x1,p.y1,p.x2,p.y2); break;
+                            case 19: q.diagram = D.descent(p.loss,1,'nautical mile'); break;
+                            case 20: q.diagram = D.bearing(p.ew,p.ns); break;
+                            case 21: q.diagram = D.vectors([p.ux,p.uy],[p.vx,p.vy]); break;
+                        }
+                    }
+                    return { ...q, points: points[index], examNumber: index + 1 };
+                } });
         }
         add('Exact Trig from a Right Triangle', 'trig', 'Find the missing leg with the Pythagorean theorem. Use opposite, adjacent, hypotenuse and reciprocals.', () => {
             const [o, a, h] = pick([[5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [12, 35, 37]]);
@@ -138,11 +135,7 @@
             const top = int(8, 15), extra = pick([6, 8, 10]), bottom = top + extra, h = int(85, 145) / 10;
             const slant = round(Math.hypot(h, extra / 2), 1), [a, b, c] = pick([[13, 17, 24], [9, 16, 20], [14, 19, 25], [10, 17, 21]]);
             const s = (a + b + c) / 2, area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-            const diagram = svg(`(a) Trapezoid: bases ${top} and ${bottom} feet, perpendicular height ${h} feet, slanted sides ${slant} feet. (b) Triangle: sides ${a}, ${b}, ${c} feet.`,
-                '<path d="M55 100L80 30H180L205 100Z" fill="#dbeafe"/><path d="M180 30H230V100H205" stroke-dasharray="5 4"/><path d="M217 30V43H230"/>' +
-                text(18, 20, '(a)') + text(110, 23, top + ' ft') + text(105, 124, bottom + ' ft') + text(235, 70, h + ' ft') +
-                text(15, 75, slant) + text(184, 65, slant) + '<path d="M85 220L140 147L325 220Z" fill="#dcfce7"/>' +
-                text(18, 152, '(b)') + text(90, 177, a + ' ft') + text(235, 177, b + ' ft') + text(190, 238, c + ' ft'), 480, 260);
+            const diagram = D.pair(D.trapezoid(top, bottom, h, 'ft', slant), D.heron(a, b, c));
             return problem('Find the area of each figure to one decimal place. Dimensions are in feet; diagrams are not to scale.',
                 [numeric('trapezoid', '(a) Trapezoid area (ft²)', (top + bottom) * h / 2, 1), numeric('triangle', '(b) Triangle area (ft²)', area, 1)],
                 `(a) A = ½(${top} + ${bottom})(${h}) = ${round((top + bottom) * h / 2, 1)} ft². ` +

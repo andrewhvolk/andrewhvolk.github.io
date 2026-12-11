@@ -314,6 +314,11 @@
         }
 
         .diagram-panel svg { display: block; width: 100%; height: auto; max-height: none; margin: auto; }
+        .math-diagram { margin: 0; min-width: 0; color: var(--primary); --diagram-accent: var(--secondary); --diagram-second: var(--warning); }
+        .math-diagram svg { display: block; width: 100%; max-width: 460px; height: auto; margin: auto; }
+        .math-diagram text { font: 20px system-ui, sans-serif; fill: currentColor; stroke: var(--lab-subtle); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+        .math-diagram figcaption { font-size: 1rem; line-height: 1.5; text-align: center; margin: 8px 0 0; overflow-wrap: anywhere; }
+        .diagram-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
         .timer-badge {
             display: inline-flex;
             align-items: center;
@@ -371,9 +376,18 @@
 
         @media (max-width: 650px) {
             .test4-lab-main { padding: 1rem 12px 3rem; }
-            #app-container { padding: 22px; }
+            #app-container { padding: 14px; }
+            .problem-card { padding: 12px; }
+            .diagram-panel { padding: 8px; }
+            .diagram-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
             .stats-row { grid-template-columns: 1fr; }
             .formula-list { columns: 1; }
+        }
+        @media (max-width: 380px) {
+            .test4-lab-main { padding-left: 8px; padding-right: 8px; }
+            #app-container { padding: 8px; }
+            .problem-card { padding: 8px; }
+            #app-container button { padding-left: 12px; padding-right: 12px; }
         }
     </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -535,7 +549,8 @@
 </div>
 
 <script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
-<script src="assets/js/math130-final-exam.js?v=20261211"></script>
+<script src="assets/js/math130-final-diagrams.js?v=20261211-visuals"></script>
+<script src="assets/js/math130-final-exam.js?v=20261211-visuals"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -776,10 +791,7 @@
                     type:"multi",
                     text:"The terminal side of θ passes through P(" + x + ", " + y + "). Find the exact values of all six trig functions.",
                     fields:values.map(([id,a,b,form]) => ({id,label:id+" θ",answer:a/b,exact:true,validAnswers:[form,form.replace("sqrt","√")]})),
-                    diagram:'<svg viewBox="0 0 300 180" role="img" aria-label="Terminal side through P(' + x + ', ' + y + ').">' +
-                        '<path d="M50 90H250 M150 10V170" stroke="#94a3b8"/><path d="M150 90L' + px + ' ' + py +
-                        'V90Z" fill="none" stroke="#2563eb" stroke-width="3"/><circle cx="' + px + '" cy="' + py +
-                        '" r="4" fill="#23395d"/><text x="' + (px+9) + '" y="' + (py-8) + '">P(' + x + ', ' + y + ')</text></svg>',
+                    diagram:window.Math130FinalDiagrams.signedPoint(x,y),
                     solution:"r = √((" + x + ")² + (" + y + ")²) = " + rt + ". Use signed coordinates: " +
                         values.map(([name,,,form]) => name + " θ = " + form).join(", ") + "."
                 };
@@ -799,7 +811,7 @@
                 const acute = Math.atan(legB / legA) * 180 / Math.PI;
                 return {
                     type: "multi",
-                    text: `Part a: A right triangle has hypotenuse ${hyp} and an acute angle of ${angle}°. Find the opposite and adjacent legs.\nPart b: A second right triangle has legs ${legA} and ${legB}. Find the hypotenuse and the acute angle opposite the ${legB}-unit leg. Round to one decimal place.`,
+                    diagram: window.Math130FinalDiagrams.pair(window.Math130FinalDiagrams.triangle({opposite:opp,adjacent:adj,caption:`(a) Hypotenuse ${hyp}; angle ${angle}°.`}),window.Math130FinalDiagrams.triangle({opposite:legB,adjacent:legA,caption:`(b) Opposite leg ${legB}; adjacent leg ${legA}.`})), text: `Part a: A right triangle has hypotenuse ${hyp} and an acute angle of ${angle}°. Find the opposite and adjacent legs.\nPart b: A second right triangle has legs ${legA} and ${legB}. Find the hypotenuse and the acute angle opposite the ${legB}-unit leg. Round to one decimal place.`,
                     fields: [
                         { id: "opp", label: "Part a opposite leg", answer: round(opp), tolerance: 0.05 },
                         { id: "adj", label: "Part a adjacent leg", answer: round(adj), tolerance: 0.05 },
@@ -818,7 +830,7 @@
                 const deg = choice([45, 60, 75, 100, 120, 135]);
                 const theta = deg * Math.PI / 180;
                 const arc = r * theta;
-                return { type: "numeric", text: `A circle has radius ${r}. Find the arc length for a central angle of ${deg}°. Round to one decimal place.`, answer: round(arc), tolerance: 0.05, solution: `${deg}° = ${round(theta, 3)} radians, so s = rθ = ${r}(${round(theta, 3)}) = ${round(arc)}.` };
+                return { type: "numeric", diagram: window.Math130FinalDiagrams.arc({degrees:deg,caption:`Radius ${r}; central angle ${deg}°. Find arc length s.`}), text: `A circle has radius ${r}. Find the arc length for a central angle of ${deg}°. Round to one decimal place.`, answer: round(arc), tolerance: 0.05, solution: `${deg}° = ${round(theta, 3)} radians, so s = rθ = ${r}(${round(theta, 3)}) = ${round(arc)}.` };
             }
         },
         {
@@ -828,7 +840,7 @@
                 const theta = choice([1.2, 1.5, 2.1, 2.4, 2.8]);
                 const r = choice([6, 8, 10, 12, 14]);
                 const arc = r * theta;
-                return { type: "numeric", text: `An arc length is ${round(arc, 1)} and the central angle is ${theta} radians. Find the radius. Round to one decimal place.`, answer: round(r), tolerance: 0.05, solution: `r = s/θ = ${round(arc, 1)}/${theta} = ${round(r)}.` };
+                return { type: "numeric", diagram: window.Math130FinalDiagrams.arc({degrees:theta*180/Math.PI,caption:`Arc ${round(arc,1)}; angle ${theta} radians. Find the radius.`}), text: `An arc length is ${round(arc, 1)} and the central angle is ${theta} radians. Find the radius. Round to one decimal place.`, answer: round(r), tolerance: 0.05, solution: `r = s/θ = ${round(arc, 1)}/${theta} = ${round(r)}.` };
             }
         },
         {
@@ -838,7 +850,7 @@
                 const radius = choice([18, 24, 30, 36, 42]);
                 const angle = choice([35, 50, 65, 80, 95]);
                 const arc = radius * angle * Math.PI / 180;
-                return { type: "numeric", text: `An aircraft travels ${round(arc, 1)} miles along an arc with radius ${radius} miles. Find the central angle, rounded to the nearest degree.`, answer: angle, tolerance: 0.5, solution: `θ = s/r = ${round(arc, 1)}/${radius} = ${round(arc / radius, 3)} radians. In degrees, θ ≈ ${round((arc / radius) * 180 / Math.PI, 1)}°, so the nearest degree is ${angle}°.` };
+                return { type: "numeric", diagram: window.Math130FinalDiagrams.arc({degrees:angle,caption:`Arc ${round(arc,1)} miles; radius ${radius} miles. Find θ.`}), text: `An aircraft travels ${round(arc, 1)} miles along an arc with radius ${radius} miles. Find the central angle, rounded to the nearest degree.`, answer: angle, tolerance: 0.5, solution: `θ = s/r = ${round(arc, 1)}/${radius} = ${round(arc / radius, 3)} radians. In degrees, θ ≈ ${round((arc / radius) * 180 / Math.PI, 1)}°, so the nearest degree is ${angle}°.` };
             }
         },
         {
@@ -851,7 +863,7 @@
                 const omega = speed * Math.PI / 180;
                 const fps = radius * omega;
                 const mph = fps * 3600 / 5280;
-                return {type:"multi",text:`A trainer aircraft rolls at ${speed}° per second. Its wingspan is ${feet} ft ${inches} in. Find one wingtip's linear speed in ft/s and mi/h. Round to three decimal places.`,
+                return {type:"multi",diagram:window.Math130FinalDiagrams.wingtip(`${feet} ft ${inches} in`,`${speed}°/sec`),text:`A trainer aircraft rolls at ${speed}° per second. Its wingspan is ${feet} ft ${inches} in. Find one wingtip's linear speed in ft/s and mi/h. Round to three decimal places.`,
                     fields:[{id:"fps",label:"ft/s",answer:round(fps,3),tolerance:0.0005},{id:"mph",label:"mi/h",answer:round(mph,3),tolerance:0.0005}],
                     solution:`Radius = (${feet} + ${inches}/12)/2 ft. Convert the roll rate to ω = ${speed}π/180 rad/s. Then v = rω ≈ ${round(fps,3)} ft/s. Multiply the unrounded speed by 3600/5280 to get ${round(mph,3)} mi/h.`};
             }
@@ -929,7 +941,7 @@
                 const [a, b, c] = choice(triples);
                 const s = (a + b + c) / 2;
                 const tri = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-                return { type: "multi", text: `Part a: A trapezoid has bases ${b1} and ${b2}, and height ${h}. Find its area.\nPart b: A scalene triangle has side lengths ${a}, ${b}, and ${c}. Use Heron's formula to find its area. Round to one decimal place.`, fields: [{ id: "trap", label: "Trapezoid area", answer: round(trap), tolerance: 0.05 }, { id: "tri", label: "Triangle area", answer: round(tri), tolerance: 0.05 }], solution: `Trapezoid: A = 1/2(${b1}+${b2})(${h}) = ${round(trap)}. Triangle: s = (${a}+${b}+${c})/2 = ${s}; A = √(${s}(${s-a})(${s-b})(${s-c})) = ${round(tri)}.` };
+                return { type: "multi", diagram: window.Math130FinalDiagrams.pair(window.Math130FinalDiagrams.trapezoid(b1,b2,h,"units"),window.Math130FinalDiagrams.heron(a,b,c,"units")), text: `Part a: A trapezoid has bases ${b1} and ${b2}, and height ${h}. Find its area.\nPart b: A scalene triangle has side lengths ${a}, ${b}, and ${c}. Use Heron's formula to find its area. Round to one decimal place.`, fields: [{ id: "trap", label: "Trapezoid area", answer: round(trap), tolerance: 0.05 }, { id: "tri", label: "Triangle area", answer: round(tri), tolerance: 0.05 }], solution: `Trapezoid: A = 1/2(${b1}+${b2})(${h}) = ${round(trap)}. Triangle: s = (${a}+${b}+${c})/2 = ${s}; A = √(${s}(${s-a})(${s-b})(${s-c})) = ${round(tri)}.` };
             }
         },
         {
@@ -953,7 +965,7 @@
                 const r2 = choice([6, 8, 10, 12]);
                 const theta2 = choice([0.8, 1.1, 1.4, 1.7]);
                 const area2 = 0.5 * r2 * r2 * theta2;
-                return { type: "multi", text: `Part a: A sector has radius ${r1} and central angle ${deg}°. Find its area.\nPart b: A sector has area ${round(area2, 1)} and radius ${r2}. Find the central angle in radians. Round to one decimal place.`, fields: [{ id: "area", label: "Part a sector area", answer: round(area1), tolerance: 0.05 }, { id: "theta", label: "Part b θ in radians", answer: round(theta2), tolerance: 0.05 }], solution: `Part a: ${deg}° = ${round(theta1, 3)} radians, so A = 1/2(${r1}²)(${round(theta1, 3)}) = ${round(area1)}. Part b: θ = 2A/r² = 2(${round(area2, 1)})/${r2}² = ${round(theta2)} radians.` };
+                return { type: "multi", diagram: window.Math130FinalDiagrams.pair(window.Math130FinalDiagrams.arc({degrees:deg,sector:true,caption:`(a) Radius ${r1}; angle ${deg}°.`}),window.Math130FinalDiagrams.arc({degrees:theta2*180/Math.PI,sector:true,caption:`(b) Area ${round(area2,1)}; radius ${r2}. Find θ.`})), text: `Part a: A sector has radius ${r1} and central angle ${deg}°. Find its area.\nPart b: A sector has area ${round(area2, 1)} and radius ${r2}. Find the central angle in radians. Round to one decimal place.`, fields: [{ id: "area", label: "Part a sector area", answer: round(area1), tolerance: 0.05 }, { id: "theta", label: "Part b θ in radians", answer: round(theta2), tolerance: 0.05 }], solution: `Part a: ${deg}° = ${round(theta1, 3)} radians, so A = 1/2(${r1}²)(${round(theta1, 3)}) = ${round(area1)}. Part b: θ = 2A/r² = 2(${round(area2, 1)})/${r2}² = ${round(theta2)} radians.` };
             }
         },
         {
@@ -994,7 +1006,7 @@
                 const perpText = frac(-dx, dy);
                 const line = `y=${mText}x${Number(parseNumber(bText)) >= 0 ? "+" : ""}${bText}`;
                 const perp = `y=${perpText}x`;
-                return { type: "multi", text: `Given P(${x1}, ${y1}) and Q(${x2}, ${y2}), find the distance PQ, midpoint, equation of line PQ, and equation of the line perpendicular to PQ that passes through the origin. Round distance to one decimal place.`, fields: [{ id: "distance", label: "Distance", answer: round(dist), tolerance: 0.05 }, { id: "midx", label: "Midpoint x-coordinate", answer: round(mx, 2), tolerance: 0.001 }, { id: "midy", label: "Midpoint y-coordinate", answer: round(my, 2), tolerance: 0.001 }, { id: "line", label: "Line PQ, y=mx+b", validAnswers: [line] }, { id: "perp", label: "Perpendicular line through origin", validAnswers: [perp] }], solution: `Distance = √(${dx}²+${dy}²) = ${round(dist)}. Midpoint = (${round(mx, 2)}, ${round(my, 2)}). Slope m = ${dy}/${dx} = ${mText}, so line PQ is ${line}. The perpendicular slope is ${perpText}, so the perpendicular line through the origin is ${perp}.` };
+                return { type: "multi", diagram: window.Math130FinalDiagrams.coordinates(x1,y1,x2,y2), text: `Given P(${x1}, ${y1}) and Q(${x2}, ${y2}), find the distance PQ, midpoint, equation of line PQ, and equation of the line perpendicular to PQ that passes through the origin. Round distance to one decimal place.`, fields: [{ id: "distance", label: "Distance", answer: round(dist), tolerance: 0.05 }, { id: "midx", label: "Midpoint x-coordinate", answer: round(mx, 2), tolerance: 0.001 }, { id: "midy", label: "Midpoint y-coordinate", answer: round(my, 2), tolerance: 0.001 }, { id: "line", label: "Line PQ, y=mx+b", validAnswers: [line] }, { id: "perp", label: "Perpendicular line through origin", validAnswers: [perp] }], solution: `Distance = √(${dx}²+${dy}²) = ${round(dist)}. Midpoint = (${round(mx, 2)}, ${round(my, 2)}). Slope m = ${dy}/${dx} = ${mText}, so line PQ is ${line}. The perpendicular slope is ${perpText}, so the perpendicular line through the origin is ${perp}.` };
             }
         },
         {
@@ -1004,7 +1016,7 @@
                 const given = choice([38, 52, 67, 74, 118, 132]);
                 const alpha = given;
                 const beta = 180 - given;
-                return { type: "multi", text: `Two straight lines intersect. One angle is labeled ${given}°. The vertical angle is α, and an adjacent linear-pair angle is β. Find α and β.`, fields: [{ id: "alpha", label: "α", answer: alpha, tolerance: 0.001 }, { id: "beta", label: "β", answer: beta, tolerance: 0.001 }], solution: `Vertical angles are equal, so α = ${given}°. Adjacent linear-pair angles are supplementary, so β = 180° - ${given}° = ${beta}°.` };
+                return { type: "multi", diagram: window.Math130FinalDiagrams.intersecting(given), text: `Two straight lines intersect. One angle is labeled ${given}°. The vertical angle is α, and an adjacent linear-pair angle is β. Find α and β.`, fields: [{ id: "alpha", label: "α", answer: alpha, tolerance: 0.001 }, { id: "beta", label: "β", answer: beta, tolerance: 0.001 }], solution: `Vertical angles are equal, so α = ${given}°. Adjacent linear-pair angles are supplementary, so β = 180° - ${given}° = ${beta}°.` };
             }
         },
         {
@@ -1046,7 +1058,7 @@
                 const nm = choice([4, 5, 6, 8]);
                 const feet = nm * 6076;
                 const angle = Math.atan(loss / feet) * 180 / Math.PI;
-                return { type: "numeric", text: `An aircraft loses ${loss} ft of altitude over ${nm} nautical miles of forward travel. Find the descent angle in degrees. Round to one decimal place.`, answer: round(angle), tolerance: 0.05, solution: `${nm} nautical miles = ${feet} ft. tan(θ) = ${loss}/${feet}, so θ = tan⁻¹(${loss}/${feet}) = ${round(angle)}°.` };
+                return { type: "numeric", diagram: window.Math130FinalDiagrams.descent(loss,nm,"nautical miles"), text: `An aircraft loses ${loss} ft of altitude over ${nm} nautical miles of forward travel. Find the descent angle in degrees. Round to one decimal place.`, answer: round(angle), tolerance: 0.05, solution: `${nm} nautical miles = ${feet} ft. tan(θ) = ${loss}/${feet}, so θ = tan⁻¹(${loss}/${feet}) = ${round(angle)}°.` };
             }
         },
         {
@@ -1058,7 +1070,7 @@
                 const distance = Math.hypot(horizontal,vertical);
                 const bearing = (Math.atan2(-ew,-ns)*180/Math.PI+360)%360;
                 const angle = Math.atan2(horizontal,vertical)*180/Math.PI;
-                return {type:"multi",text:`You are ${horizontal} miles ${ew < 0 ? "west" : "east"} and ${vertical} miles ${ns < 0 ? "south" : "north"} of an airport. Find the straight-line distance and the return bearing. Round both to one decimal place.`,
+                return {type:"multi",diagram:window.Math130FinalDiagrams.bearing(ew,ns),text:`You are ${horizontal} miles ${ew < 0 ? "west" : "east"} and ${vertical} miles ${ns < 0 ? "south" : "north"} of an airport. Find the straight-line distance and the return bearing. Round both to one decimal place.`,
                     fields:[{id:"distance",label:"Distance (mi)",answer:round(distance),tolerance:0.05},{id:"bearing",label:"Return bearing",answer:bearing,bearing:true}],
                     solution:`Distance = √(${horizontal}² + ${vertical}²) ≈ ${round(distance)} miles. Reverse both travel directions to return. The angle from the north or south axis is arctan(${horizontal}/${vertical}) ≈ ${round(angle)}°. The return bearing is ${ns < 0 ? "N" : "S"} ${round(angle)}° ${ew < 0 ? "E" : "W"}.`};
             }
@@ -1097,7 +1109,7 @@
                 const mag = Math.sqrt(rx * rx + ry * ry);
                 let theta = Math.atan2(ry, rx) * 180 / Math.PI;
                 if (theta < 0) theta += 360;
-                return { type: "multi", text: `Let u = ⟨${u[0]}, ${u[1]}⟩ and v = ⟨${v[0]}, ${v[1]}⟩. Find r = u + v, |r|, and the direction angle θᵣ from the positive x-axis.`, fields: [{ id: "rx", label: "r x-component", answer: rx, tolerance: 0.001 }, { id: "ry", label: "r y-component", answer: ry, tolerance: 0.001 }, { id: "mag", label: "|r|", answer: round(mag), tolerance: 0.05 }, { id: "theta", label: "θᵣ in degrees", answer: round(theta), tolerance: 0.05 }], solution: `r = ⟨${rx}, ${ry}⟩. |r| = √(${rx}²+${ry}²) = ${round(mag)}. θᵣ = atan2(${ry}, ${rx}) = ${round(theta)}° from the positive x-axis.` };
+                return { type: "multi", diagram: window.Math130FinalDiagrams.vectors(u,v), text: `Let u = ⟨${u[0]}, ${u[1]}⟩ and v = ⟨${v[0]}, ${v[1]}⟩. Find r = u + v, |r|, and the direction angle θᵣ from the positive x-axis.`, fields: [{ id: "rx", label: "r x-component", answer: rx, tolerance: 0.001 }, { id: "ry", label: "r y-component", answer: ry, tolerance: 0.001 }, { id: "mag", label: "|r|", answer: round(mag), tolerance: 0.05 }, { id: "theta", label: "θᵣ in degrees", answer: round(theta), tolerance: 0.05 }], solution: `r = ⟨${rx}, ${ry}⟩. |r| = √(${rx}²+${ry}²) = ${round(mag)}. θᵣ = atan2(${ry}, ${rx}) = ${round(theta)}° from the positive x-axis.` };
             }
         },
         {
@@ -1110,7 +1122,7 @@
                 return {
                     type:"multi",
                     text:`Two transversals form a triangle with the upper of three parallel lines. The upper-left and upper-right inside angles are ${a}° and ${b}°. Find the triangle’s vertex angle γ, the corresponding angle α on the middle parallel for the left transversal, and the corresponding angle β on the bottom parallel for the right transversal.`,
-                    diagram:`<svg viewBox="0 0 360 170" role="img" aria-label="Three horizontal parallel lines. Two transversals meet on the middle line. Angles alpha and beta correspond to the two labeled angles on the top line."><path d="M20 35H340 M20 85H340 M20 135H340" fill="none" stroke="#23395d" stroke-width="2"/><path d="M${left} 35 L${360-left} 135 M${right} 35 L${360-right} 135" fill="none" stroke="#2563eb" stroke-width="3"/><g font-size="13"><text x="${left+15}" y="50">${a}°</text><text x="${right-39}" y="50">${b}°</text><text x="177" y="70">γ</text><text x="194" y="101">α</text><text x="${346-right}" y="151">β</text></g></svg>`,
+                    diagram:window.Math130FinalDiagrams.transversals(a,b),
                     fields:[{id:"gamma",label:"γ (degrees)",answer:180-a-b,tolerance:0},{id:"alpha",label:"α (degrees)",answer:a,tolerance:0},{id:"beta",label:"β (degrees)",answer:b,tolerance:0}],
                     solution:`Corresponding angles give α = ${a}° and β = ${b}°. The triangle’s third angle is γ = 180° − ${a}° − ${b}° = ${180-a-b}°.`
                 };
@@ -1278,22 +1290,7 @@
 
     function renderProblemDiagram(problem) {
         const target = document.getElementById("problem-diagram");
-        const title = missions[currentMissionIndex].title.toLowerCase();
-        let svg = problem.diagram || "";
-        if (svg) {
-            target.innerHTML = svg;
-            target.classList.remove("hidden");
-            return;
-        }
-        if (title.includes("trig") || title.includes("right triangle") || title.includes("descent") || title.includes("bearing")) {
-            svg = `<svg viewBox="0 0 320 150" role="img"><path d="M40 120 L260 120 L260 35 Z" fill="#dbeafe" stroke="#23395d" stroke-width="3"/><path d="M245 120 L245 105 L260 105" fill="none" stroke="#23395d" stroke-width="2"/><text x="132" y="140">adjacent</text><text x="268" y="82">opposite</text><text x="140" y="70">hypotenuse</text><path d="M72 120 A32 32 0 0 1 96 98" fill="none" stroke="#d97706" stroke-width="3"/></svg>`;
-        } else if (title.includes("arc") || title.includes("sector") || title.includes("radians") || title.includes("degrees")) {
-            svg = `<svg viewBox="0 0 320 150" role="img"><path d="M160 120 L160 25 A95 95 0 0 1 248 84 Z" fill="#dcfce7" stroke="#23395d" stroke-width="3"/><path d="M160 25 A95 95 0 0 1 248 84" fill="none" stroke="#2563eb" stroke-width="8"/><text x="176" y="103">θ</text><text x="183" y="57">arc s</text><text x="118" y="78">r</text></svg>`;
-        } else if (title.includes("coordinate") || title.includes("vector")) {
-            svg = `<svg viewBox="0 0 320 170" role="img"><path d="M30 140 H295 M160 155 V20" stroke="#94a3b8" stroke-width="2"/><path d="M160 100 L245 55" stroke="#2563eb" stroke-width="5" marker-end="url(#arrow)"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker></defs><circle cx="160" cy="100" r="4" fill="#23395d"/><circle cx="245" cy="55" r="4" fill="#23395d"/><text x="250" y="50">point/vector</text></svg>`;
-        } else if (title.includes("lines angle")) {
-            svg = `<svg viewBox="0 0 320 150" role="img"><path d="M45 120 L275 30 M45 30 L275 120" stroke="#23395d" stroke-width="4"/><text x="152" y="60">α</text><text x="178" y="92">β</text></svg>`;
-        }
+        const svg = problem.diagram || "";
         target.innerHTML = svg;
         target.classList.toggle("hidden", !svg);
     }
