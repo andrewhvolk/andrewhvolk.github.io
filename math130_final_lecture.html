@@ -126,20 +126,20 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
       align-items: stretch;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -208,6 +208,11 @@
 
     .formula.block { width: 100%; display: flex; }
     .small-formula { font-size: 24px; }
+    .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+    .formula-reference .formula { min-height: 48px; padding: 8px; margin: 5px 0; font-size: 24px; }
+    .formula-reference .small-formula { font-size: 20px; }
+    .compact ol { font-size: 21px; line-height: 1.35; }
+    .compact li { margin: 6px 0; }
 
     .table {
       width: 100%;
@@ -281,15 +286,18 @@
     }
 
     .step-list li {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 14px;
-      align-items: start;
+      display: block;
+      position: relative;
+      padding-left: 62px;
+      min-height: 40px;
       margin: 12px 0;
       font-size: 22px;
     }
 
     .step-list li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
       counter-increment: step;
       content: counter(step);
       width: 40px;
@@ -475,7 +483,7 @@
       <div class="large-center">
         <div class="kicker">Math 130 · Fall 2026 · Final Lecture</div>
         <h1>Final Exam Guided Review</h1>
-        <p class="subtitle">A 45-minute review based on the current practice blueprint. The final is in class on Monday, Dec 14 at 3:15 PM, for the full period. Confirm the official content coverage in Canvas or in class.</p>
+        <p class="subtitle">A 45-minute review of the Fall final question types. The final is in class Monday, December 14 at 3:15 PM, for the full period. <a href="/130Test4.html">Open the 21-question rehearsal</a>.</p>
         <div class="grid-3" style="margin-top:34px; max-width:930px;">
           <div class="card blue"><div class="big-number">1</div><p>Build the formula map.</p></div>
           <div class="card green"><div class="big-number">2</div><p>Practice the problem types.</p></div>
@@ -485,54 +493,31 @@
     </section>
 
     <section class="slide">
-      <h2>Priority Map: Final Review and Earlier Review Practice</h2>
-      <table class="table">
-        <thead>
-          <tr><th>Skill</th><th>Final practice</th><th>Earlier cumulative review</th><th>Student priority</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Arc length / sector area</td><td>Yes</td><td>Yes</td><td>High: angle conversion required</td></tr>
-          <tr><td>Linear velocity</td><td>Yes</td><td>Yes</td><td>High: radius and radians</td></tr>
-          <tr><td>Coordinate geometry</td><td>Yes</td><td>Yes</td><td>High: multi-part work</td></tr>
-          <tr><td>Logs / exponents</td><td>Yes</td><td>Yes</td><td>High: quick algebra points</td></tr>
-          <tr><td>Rational equations</td><td>Yes</td><td>Yes</td><td>High: restrictions matter</td></tr>
-          <tr><td>Vectors, intervals, bearings</td><td>Yes</td><td>No</td><td>Final-only focus</td></tr>
-          <tr><td>Compound interest / projectile maximum</td><td>Yes</td><td>No</td><td>Formula-pattern focus</td></tr>
-        </tbody>
-      </table>
-      <div class="card amber" style="margin-top:18px;"><p><strong>Review plan:</strong> start with overlapping skills, then close with the remaining cumulative topics.</p></div>
+      <h2>Final Review Priorities</h2>
+      <table class="table"><thead><tr><th>Question types</th><th>Points</th><th>What to practice</th></tr></thead><tbody>
+        <tr><td>Exact trig, right triangles, descent, bearing, vectors</td><td>30</td><td>Label sides, convert units, check direction</td></tr>
+        <tr><td>Circle calculations, conversions, polygon areas, parallel lines</td><td>39</td><td>Read diagrams and use radians where required</td></tr>
+        <tr><td>Intervals, exponents, quadratics, rational equations, coordinates</td><td>26</td><td>Track signs, endpoints and restrictions</td></tr>
+        <tr><td>Compound interest and log/exponential conversions</td><td>10</td><td>Identify elapsed years and rewrite the equation</td></tr>
+      </tbody></table>
+      <div class="card amber" style="margin-top:18px;"><p><strong>21 questions, 105 printed points.</strong> Work both 10-point questions: polygon areas and coordinate geometry. The practice uses changed numbers.</p></div>
     </section>
 
     <section class="slide">
       <h2>What Students Must Be Ready To Do</h2>
-      <div class="grid-2">
-        <div class="card blue">
-          <h3>Current final-review emphasis</h3>
-          <ul>
-            <li>Trigonometry and right triangles</li>
-            <li>Radians, degrees, arc length, and sector area</li>
-            <li>Polygon area and angle relationships</li>
-            <li>Coordinate geometry: distance, midpoint, slope, equations</li>
-            <li>Logs, exponents, rational equations, compound interest</li>
-            <li>Projectile maximum height, bearing, and vectors</li>
-          </ul>
-        </div>
-        <div class="card green">
-          <h3>Earlier cumulative review emphasis</h3>
-          <ul>
-            <li>Arc length and sector area with missing values</li>
-            <li>Linear velocity from rotations per minute</li>
-            <li>Quadratic minimum/maximum</li>
-            <li>Exponent simplification</li>
-            <li>Distance, line equations, perpendicular lines</li>
-            <li>Rational equations with restrictions</li>
-          </ul>
-        </div>
-      </div>
-      <p class="micro">Instructor move: frame the session as pattern recognition, not as a list of formulas.</p>
+      <div class="grid-2"><div class="card blue"><h3>Problem types</h3><ul>
+        <li>Find six exact trig ratios from a right triangle.</li><li>Solve right triangles; find bearing and descent angles.</li>
+        <li>Calculate arc length, sector area and wingtip speed.</li><li>Use trapezoid area and Heron's formula.</li>
+        <li>Simplify exponents; solve quadratic and rational equations.</li><li>Find intervals, coordinates, interest, logarithms and vector results.</li>
+      </ul></div><div class="card green"><h3>Answer requirements</h3><ul>
+        <li>Show work; default to three decimal places.</li><li>Keep exact trig ratios as fractions.</li>
+        <li>Use one decimal for right triangles, polygon areas, descent and vector magnitude/direction.</li>
+        <li>Use four decimals for DMS to decimal degrees.</li><li>Use two decimals for log/exponential equation solutions.</li>
+        <li>Write the requested exponential or logarithmic form.</li>
+      </ul></div></div>
     </section>
 
-    <section class="slide">
+    <section class="slide formula-reference">
       <h2>Exam-Day Formula Sheet: Use It Correctly</h2>
       <div class="grid-2">
         <div class="card white">
@@ -541,6 +526,7 @@
           <div class="formula block">$A_{sector}=\dfrac{1}{2}r^2\theta$</div>
           <div class="formula block">$A=\dfrac{1}{2}bc\sin(A)$</div>
           <div class="formula block">$C=2\pi r$</div>
+          <div class="formula block small-formula">$s=\dfrac{a+b+c}{2},\quad A=\sqrt{s(s-a)(s-b)(s-c)}$</div>
         </div>
         <div class="card red">
           <div class="warn-title">Common trap</div>
@@ -561,6 +547,8 @@
             <li>$A=\frac12r^2\theta$</li>
             <li>$A=\frac12bc\sin(A)$</li>
             <li>$C=2\pi r$</li>
+            <li>Heron: $s=(a+b+c)/2$, $A=\sqrt{s(s-a)(s-b)(s-c)}$</li>
+            <li>The compound-interest formula is printed with its question.</li>
           </ul>
         </div>
         <div class="card blue">
@@ -581,7 +569,7 @@
       <h2>Calculator Mode Rules</h2>
       <div class="mode-strip">
         <div class="mode-chip">Degree mode<br><span class="muted">ordinary trig with degree angles</span></div>
-        <div class="mode-chip">Radian mode<br><span class="muted">arc length and sector area formulas</span></div>
+        <div class="mode-chip">Radians as input<br><span class="muted">convert θ before using arc/sector formulas</span></div>
         <div class="mode-chip">Inverse tangent<br><span class="muted">check the quadrant manually</span></div>
       </div>
       <div class="wrong-right">
@@ -599,7 +587,7 @@
     </section>
 
     <section class="slide">
-      <h2>Three Angle Conversions Students Need Fast</h2>
+      <h2>Angle Conversions Students Need Fast</h2>
       <div class="grid-3">
         <div class="card blue">
           <h3>Degrees to radians</h3>
@@ -612,12 +600,12 @@
           <p>Example: $2.8\approx160.428^\circ$</p>
         </div>
         <div class="card amber">
-          <h3>Decimal to DMS</h3>
-          <ol>
-            <li>Keep whole degrees.</li>
-            <li>Multiply decimal by 60 for minutes.</li>
-            <li>Multiply remaining decimal by 60 for seconds.</li>
-          </ol>
+          <h3>DMS to decimal degrees</h3>
+          <p>$D+M/60+S/3600$</p>
+          <p>Example: $82^\circ 24^{\prime}68^{\prime\prime}$.</p>
+          <p>$82+24/60+68/3600$</p>
+          <p>$\approx 82.4189^\circ$.</p>
+          <p>Excess seconds carry: $68^{\prime\prime}=1^{\prime}8^{\prime\prime}$.</p>
         </div>
       </div>
       <div class="card white" style="margin-top:20px;">
@@ -779,100 +767,57 @@
           <h3>Six trig functions</h3>
           <table class="table">
             <tbody>
-              <tr><td>$\sin\theta$</td><td>$y/r$</td></tr>
-              <tr><td>$\cos\theta$</td><td>$x/r$</td></tr>
-              <tr><td>$\tan\theta$</td><td>$y/x$</td></tr>
+              <tr><td>$\sin\theta$</td><td>opposite / hypotenuse</td></tr>
+              <tr><td>$\cos\theta$</td><td>adjacent / hypotenuse</td></tr>
+              <tr><td>$\tan\theta$</td><td>opposite / adjacent</td></tr>
               <tr><td>$\csc,\sec,\cot$</td><td>reciprocals</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <p class="micro">For coordinate trig, calculate $r=\sqrt{x^2+y^2}$, then apply signs by quadrant.</p>
+      <p class="micro">First find a missing side using the Pythagorean theorem. Then form the six exact ratios relative to the marked angle.</p>
     </section>
 
     <section class="slide">
-      <h2>Coordinate Trig: Point to Functions</h2>
-      <div class="grid-2">
-        <div class="card white center">
-          <div class="mini-axis">
-            <div class="dot" style="left:32%; top:28%;"></div>
-            <div class="arrow" style="left:50%; top:50%; width:82px; transform: rotate(140deg);"></div>
-          </div>
-          <p style="margin-top:16px;">Example point: $P(-4,8)$</p>
-        </div>
-        <div class="card blue">
-          <h3>Process</h3>
-          <ol class="step-list">
-            <li>Find $r=\sqrt{x^2+y^2}$.</li>
-            <li>Use $\sin\theta=y/r$ and $\cos\theta=x/r$.</li>
-            <li>Use $\tan\theta=y/x$.</li>
-            <li>Take reciprocals for $\csc$, $\sec$, and $\cot$.</li>
-          </ol>
-        </div>
-      </div>
-      <div class="card red" style="margin-top:20px;"><p><strong>Sign rule:</strong> Quadrant II has negative cosine and tangent, positive sine.</p></div>
+      <h2>Exact Trig: Find the Missing Leg First</h2>
+      <div class="grid-2"><div class="diagram-card">
+        <svg class="svg-diagram" viewBox="0 0 360 210" role="img" aria-label="Right triangle with opposite side 7, hypotenuse 25, and theta at lower right">
+          <path d="M40 160V90L300 160Z M40 147H53V160" fill="none" stroke="currentColor" stroke-width="3"/>
+          <text x="12" y="126">7</text><text x="163" y="110">25</text><text x="247" y="154">θ</text><text x="160" y="188">?</text>
+        </svg><p>Adjacent leg $=\sqrt{25^2-7^2}=24$.</p>
+      </div><div class="card blue"><h3>All six ratios</h3>
+        <p>$\sin\theta=7/25,\quad\csc\theta=25/7$</p><p>$\cos\theta=24/25,\quad\sec\theta=25/24$</p>
+        <p>$\tan\theta=7/24,\quad\cot\theta=24/7$</p><p>Use exact fractions, with opposite and adjacent measured relative to θ.</p>
+      </div></div>
     </section>
 
     <section class="slide">
-      <h2>Area: Polygons and Triangle Formula</h2>
-      <div class="grid-3">
-        <div class="card blue">
-          <h3>Trapezoid</h3>
-          <div class="formula block">$A=\dfrac{b_1+b_2}{2}h$</div>
-          <p class="red-text">Use vertical height, not slant side.</p>
-        </div>
-        <div class="card green">
-          <h3>Regular polygon</h3>
-          <div class="formula block">$A=\dfrac12aP$</div>
-          <p>$a$ = apothem; $P$ = perimeter.</p>
-        </div>
-        <div class="card amber">
-          <h3>Triangle with included angle</h3>
-          <div class="formula block">$A=\dfrac12bc\sin(A)$</div>
-          <p>Angle $A$ must be between sides $b$ and $c$.</p>
-        </div>
-      </div>
-      <div class="card white" style="margin-top:22px;"><p><strong>Rounding convention:</strong> polygon and triangle dimensions are commonly rounded to one decimal place when requested.</p></div>
+      <h2>Area: Read the Given Information</h2>
+      <div class="grid-2"><div class="card blue"><h3>Trapezoid</h3>
+        <div class="formula block">$A=\dfrac{b_1+b_2}{2}h$</div><p>Choose the two parallel bases and perpendicular height. A slanted side is not the height.</p>
+      </div><div class="card green"><h3>Three-side triangle: Heron</h3>
+        <p>$s=(a+b+c)/2$</p><p>$A=\sqrt{s(s-a)(s-b)(s-c)}$</p><p>The formula is supplied; calculate the semiperimeter first.</p>
+      </div></div><div class="card amber" style="margin-top:20px;"><p>$A=\frac12bc\sin A$ applies when two sides and their included angle are known. For three sides, use Heron. Round areas to one decimal place.</p></div>
     </section>
 
     <section class="slide">
-      <div class="practice">
-        <h2>Your Turn: Polygon Area</h2>
-        <p class="center">A regular hexagon has side length <strong>10</strong> and apothem <strong>8.7</strong>.</p>
-        <p class="center">Find its area to one decimal place.</p>
-      </div>
-      <div class="grid-3" style="margin-top:24px;">
-        <div class="card white"><h3>Step 1</h3><p>Find perimeter: $P=6s$.</p></div>
-        <div class="card white"><h3>Step 2</h3><p>Use $A=\frac12aP$.</p></div>
-        <div class="card white"><h3>Step 3</h3><p>Round to one decimal place.</p></div>
-      </div>
-      <div class="answer-box">Instructor workspace</div>
+      <h2>Your Turn: Two Area Problems</h2>
+      <div class="grid-2"><div class="practice"><h3>Trapezoid</h3><p>Bases: 10 ft and 20 ft. Perpendicular height: 12 ft. Slanted sides: 13 ft.</p>
+        <svg class="svg-diagram" viewBox="0 0 320 160" role="img" aria-label="Trapezoid with bases 10 and 20, slanted sides 13, and perpendicular height 12">
+          <path d="M40 120L90 30H190L240 120Z M190 30H275V120H240 M262 30V43H275" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="125" y="22">10</text><text x="128" y="145">20</text><text x="278" y="82">12</text><text x="48" y="72">13</text><text x="202" y="72">13</text>
+        </svg></div><div class="practice"><h3>Triangle</h3><p>Side lengths: 13 ft, 17 ft, 24 ft.</p><p>Find $s$ first, then use Heron's formula.</p><p>Round both areas to one decimal place.</p></div></div>
     </section>
 
     <section class="slide">
-      <div class="solution">
-        <h2>Solution Reveal: Polygon Area</h2>
-        <div class="grid-2">
-          <div class="diagram-card">
-            <svg class="svg-diagram" viewBox="0 0 360 260" role="img" aria-label="Regular hexagon with apothem and side length">
-              <polygon points="180,30 285,90 285,170 180,230 75,170 75,90" fill="#eef5ff" stroke="#1f4ea8" stroke-width="5"/>
-              <line x1="180" y1="130" x2="232" y2="100" stroke="#b7791f" stroke-width="4"/>
-              <text x="214" y="123" class="svg-label">a=8.7</text>
-              <text x="212" y="82" class="svg-label">s=10</text>
-            </svg>
-          </div>
-          <div class="card white">
-            <h3>Work</h3>
-            <p>$P=6(10)=60$</p>
-            <p>$A=\frac12aP=\frac12(8.7)(60)$</p>
-            <p class="green-text">$A=261.0$ square units</p>
-          </div>
-        </div>
-      </div>
+      <h2>Solution Reveal: Two Area Problems</h2>
+      <div class="grid-2"><div class="card blue"><h3>Trapezoid</h3><p>$A=\frac12(10+20)(12)=180.0$ ft².</p><p>The 13-foot slanted sides are not needed.</p></div>
+      <div class="card green"><h3>Heron's formula</h3><p>$s=(13+17+24)/2=27$.</p>
+        <p>$A=\sqrt{27(27-13)(27-17)(27-24)}$</p><p>$A=\sqrt{11340}\approx106.5$ ft².</p></div></div>
     </section>
 
     <section class="slide">
-      <h2>Coordinate Geometry: Four-Part Problem</h2>
+      <h2>Coordinate Geometry: Three-Part Problem</h2>
       <p>These problems are high-value practice in the current final review. They reward an organized setup.</p>
       <div class="grid-2">
         <div class="card blue">
@@ -885,10 +830,9 @@
           </ul>
         </div>
         <div class="card red">
-          <div class="warn-title">Perpendicular line</div>
-          <p>Use the <strong>opposite reciprocal slope</strong>.</p>
-          <div class="formula block">$m_{\perp}=-\dfrac{1}{m}$</div>
-          <p>If it goes through the origin, the equation is often simple: $y=m_{\perp}x$.</p>
+          <div class="warn-title">Check your line</div>
+          <p>Substitute both original points into your equation.</p>
+          <p>Either slope-intercept, point-slope, or an equivalent standard form can describe the same line.</p>
         </div>
       </div>
     </section>
@@ -897,11 +841,10 @@
       <div class="practice">
         <h2>Your Turn: Coordinate Geometry</h2>
         <p class="center">For $P=(-4,8)$ and $Q=(6,-2)$, find:</p>
-        <div class="grid-4" style="margin-top:18px;">
+        <div class="grid-3" style="margin-top:18px;">
           <div class="card white"><p>Distance</p></div>
           <div class="card white"><p>Midpoint</p></div>
           <div class="card white"><p>Equation of $PQ$</p></div>
-          <div class="card white"><p>Perpendicular line through $(0,0)$</p></div>
         </div>
       </div>
       <div class="answer-box">Instructor workspace</div>
@@ -916,7 +859,6 @@
             <tr><th>Midpoint</th><td>$M=\left(\frac{-4+6}{2},\frac{8+(-2)}{2}\right)=(1,3)$</td></tr>
             <tr><th>Slope</th><td>$m=\frac{-2-8}{6-(-4)}=-1$</td></tr>
             <tr><th>Line through $P,Q$</th><td>$y-8=-1(x+4)$, so $y=-x+4$</td></tr>
-            <tr><th>Perpendicular through origin</th><td>$m_\perp=1$, so $y=x$</td></tr>
           </tbody>
         </table>
       </div>
@@ -943,90 +885,33 @@
     </section>
 
     <section class="slide">
-      <h2>Exponent Simplification Checklist</h2>
-      <div class="grid-2">
-        <div class="card blue">
-          <h3>Rules</h3>
-          <ul>
-            <li>Multiply same base: add exponents.</li>
-            <li>Divide same base: subtract exponents.</li>
-            <li>Power of a power: multiply exponents.</li>
-            <li>Negative exponent: move across the fraction bar.</li>
-            <li>Fraction exponent: root/power meaning.</li>
-          </ul>
-        </div>
-        <div class="card green">
-          <h3>Examples</h3>
-          <div class="formula block small-formula">$x^{1/2}=\sqrt{x}$</div>
-          <div class="formula block small-formula">$x^{-3}=\dfrac{1}{x^3}$</div>
-          <div class="formula block small-formula">$x^{1/2}x^{5/2}=x^3$</div>
-        </div>
-      </div>
-      <div class="card red" style="margin-top:22px;"><p><strong>Required finish:</strong> positive exponents only when the problem asks for it.</p></div>
+      <h2>Exponents: Simplify the Whole Quotient</h2>
+      <div class="grid-2"><div class="card blue"><h3>Example</h3><p>$\left(\dfrac{x^5y^3z^{-1}}{x^2y^{-2}z^4}\right)^2$</p>
+        <p>Subtract denominator exponents first:</p><p>$(x^3y^5z^{-5})^2$.</p></div><div class="card green"><h3>Finish with positive powers</h3>
+        <p>$x^6y^{10}z^{-10}=\dfrac{x^6y^{10}}{z^{10}}$.</p><p>Multiply each exponent by the outside power. Enter the complete expression, using parentheses for a multi-factor denominator.</p></div></div>
     </section>
 
     <section class="slide">
-      <h2>Quadratics: Solve vs. Find the Vertex</h2>
-      <div class="grid-2">
-        <div class="card blue">
-          <h3>Solve the equation</h3>
-          <p>Example: $x^2-7x+10=0$</p>
-          <ol>
-            <li>Factor if possible.</li>
-            <li>Set each factor equal to zero.</li>
-            <li>List all solutions.</li>
-          </ol>
-        </div>
-        <div class="card green">
-          <h3>Find minimum or maximum</h3>
-          <p>Example: $h(x)=4x^2-4x+21$</p>
-          <ol>
-            <li>Use $x=-b/(2a)$.</li>
-            <li>Plug the $x$-value back in.</li>
-            <li>If $a>0$, it is a minimum. If $a<0$, it is a maximum.</li>
-          </ol>
-        </div>
-      </div>
+      <h2>Quadratic Equations: Keep Both Roots</h2>
+      <div class="grid-2"><div class="card blue"><h3>Example</h3><p>$x^2-7x+9=0$</p><p>Identify $a=1$, $b=-7$, $c=9$.</p>
+        <p>Discriminant: $b^2-4ac=49-36=13$.</p></div><div class="card green"><h3>Quadratic formula</h3>
+        <p>$x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$</p><p>$x=\dfrac{7\pm\sqrt{13}}2$.</p><p>Show both signs. Round only after evaluating each complete root.</p></div></div>
     </section>
 
     <section class="slide">
-      <div class="solution">
-        <h2>Quick Reveal: Quadratic Minimum</h2>
-        <div class="grid-2">
-          <div class="card white">
-            <p>For $h(x)=4x^2-4x+21$, use $x=-\frac{b}{2a}$.</p>
-            <p>$x=-\frac{-4}{2(4)}=\frac12$</p>
-            <p>$h\left(\frac12\right)=4\left(\frac14\right)-4\left(\frac12\right)+21=20$</p>
-          </div>
-          <div class="card green">
-            <h3>Conclusion</h3>
-            <p>Because $a=4>0$, the parabola opens upward.</p>
-            <p class="green-text">Minimum value: $20$</p>
-          </div>
-        </div>
-      </div>
+      <div class="solution"><h2>Solution Reveal: Two Irrational Roots</h2>
+      <p>$x=\dfrac{7-\sqrt{13}}2\approx1.697$</p><p>or $x=\dfrac{7+\sqrt{13}}2\approx5.303$.</p>
+      <p>Both roots solve the equation. Keep three decimal places.</p></div>
     </section>
 
     <section class="slide">
-      <h2>Projectile Motion: Maximum Height</h2>
-      <div class="grid-2">
-        <div class="card blue">
-          <h3>Pattern</h3>
-          <p>Height is given by a quadratic:</p>
-          <div class="formula block">$h(t)=-16t^2+bt+c$</div>
-          <p>The maximum height occurs at the vertex.</p>
-        </div>
-        <div class="card green">
-          <h3>Example</h3>
-          <p>$h(t)=-16t^2+88t$</p>
-          <ol class="step-list">
-            <li>Find $t=-b/(2a)$.</li>
-            <li>Plug $t$ into $h(t)$.</li>
-            <li>State the maximum height with units.</li>
-          </ol>
-        </div>
-      </div>
-      <div class="card amber" style="margin-top:20px;"><p><strong>Do not stop at time.</strong> The problem asks for the maximum height.</p></div>
+      <h2>Parallel Lines and a Perpendicular</h2>
+      <div class="grid-2"><div class="diagram-card">
+        <svg class="svg-diagram" viewBox="0 0 450 240" role="img" aria-label="AD, BE and CF parallel. AK perpendicular to CF. Angle ABH is 42 degrees and DFC is 72 degrees.">
+          <path d="M15 50H430 M15 120H430 M15 190H430 M55 190L210 50 M310 50L355 190 M210 50V215 M210 177H223V190" fill="none" stroke="currentColor" stroke-width="2"/>
+          <g font-size="16"><text x="195" y="40">A</text><text x="119" y="112">B</text><text x="40" y="183">C</text><text x="298" y="40">D</text><text x="337" y="112">E</text><text x="359" y="184">F</text><text x="418" y="113">H</text><text x="195" y="213">K</text><text x="160" y="112">42°</text><text x="300" y="182">72°</text></g>
+        </svg></div><div class="card blue"><h3>Two angle relationships</h3><p>$\angle DEH=180^\circ-72^\circ=108^\circ$.</p>
+        <p>$\angle CAK=90^\circ-42^\circ=48^\circ$.</p><p>Use corresponding angles first, then supplementary or complementary angles. The middle letter names the vertex.</p></div></div>
     </section>
 
     <section class="slide">
@@ -1049,6 +934,7 @@
             <li>Using 4.8 instead of 0.048.</li>
             <li>Forgetting $nt$ in the exponent.</li>
             <li>Using $n=12$ for quarterly compounding.</li>
+            <li>Forgetting to subtract ages: investing at 25 and withdrawing at 65 gives $t=40$ years.</li>
           </ul>
           <div class="formula block small-formula">quarterly: $n=4$</div>
         </div>
@@ -1220,7 +1106,7 @@
       </div>
     </section>
 
-    <section class="slide">
+    <section class="slide compact">
       <h2>Mixed Review Attack Strategy</h2>
       <ol class="step-list">
         <li><strong>Start with algebra.</strong> Simplify exponents and solve rational equations while fresh.</li>
@@ -1229,7 +1115,7 @@
         <li><strong>Use formula sheet intentionally.</strong> Verify whether the angle must be radians.</li>
         <li><strong>Check rounding last.</strong> Do not round too early inside multistep problems.</li>
       </ol>
-      <div class="card green" style="margin-top:22px;"><p><strong>Take-home expectation:</strong> show enough work that another person can follow the setup.</p></div>
+      <div class="card green" style="margin-top:22px;"><p><strong>Written-work expectation:</strong> show enough work that another person can follow the setup.</p></div>
     </section>
 
     <section class="slide">
@@ -1240,16 +1126,16 @@
           <ol>
             <li>Convert $125^\circ$ to radians.</li>
             <li>Find $s$ if $r=9.2$ and $\theta=125^\circ$.</li>
-            <li>Simplify $x^{1/2}y^{3/5}\cdot x^{5/2}y^{4/3}$.</li>
-            <li>Find the vertex value of $h(x)=4x^2-4x+21$.</li>
+            <li>Simplify $\left(\dfrac{x^4y^2}{xy^{-1}}\right)^2$.</li>
+            <li>Solve $x^2-7x+9=0$.</li>
           </ol>
         </div>
         <div class="card green">
           <h3>Set B</h3>
           <ol>
             <li>Find the midpoint of $(-6,5)$ and $(8,-3)$.</li>
-            <li>Find $r$ if $s=36$ and $\theta=1.2$.</li>
-            <li>For $u=\langle10,7\rangle$ and $v=\langle-22,-2\rangle$, find $u+v$.</li>
+            <li>Find sector area if $r=4$ and $\theta=100^\circ$.</li>
+            <li>For $u=\langle8,6\rangle$ and $v=\langle-17,-2\rangle$, find $u+v$.</li>
             <li>Write $\log_5(125)=x$ in exponential form and solve.</li>
           </ol>
         </div>
@@ -1265,17 +1151,17 @@
             <h3>Set A</h3>
             <ol>
               <li>$125^\circ=\frac{25\pi}{36}\approx2.182$ rad</li>
-              <li>$s=9.2(2.182)\approx20.076$</li>
-              <li>$x^{1/2+5/2}y^{3/5+4/3}=x^3y^{29/15}$</li>
-              <li>Minimum value: $20$</li>
+              <li>$s=9.2(125\pi/180)\approx20.071$</li>
+              <li>$(x^3y^3)^2=x^6y^6$</li>
+              <li>$x=(7\pm\sqrt{13})/2\approx1.697,\;5.303$</li>
             </ol>
           </div>
           <div class="card white">
             <h3>Set B</h3>
             <ol>
               <li>Midpoint: $(1,1)$</li>
-              <li>$r=36/1.2=30$</li>
-              <li>$u+v=\langle-12,5\rangle$</li>
+              <li>$A=\frac12(4^2)(100\pi/180)\approx13.963$</li>
+              <li>$u+v=\langle-9,4\rangle$</li>
               <li>$5^x=125$, so $x=3$</li>
             </ol>
           </div>

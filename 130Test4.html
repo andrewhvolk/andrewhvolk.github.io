@@ -313,7 +313,7 @@
             padding: 12px;
         }
 
-        .diagram-panel svg { width: 100%; max-height: 190px; }
+        .diagram-panel svg { display: block; width: 100%; height: auto; max-height: none; margin: auto; }
         .timer-badge {
             display: inline-flex;
             align-items: center;
@@ -399,13 +399,15 @@
     <div id="screen-welcome">
         <div class="eyebrow">Math 130 · Final Exam</div>
         <h2 class="welcome-title">Final Exam Blueprint Practice Lab</h2>
-        <p class="subtle">Practice across all three units. Start with the topics you miss most, then work a full mixed session on paper before entering your answers.</p>
+        <p class="subtle">Practice the Fall final's 21 question types with new numbers, or choose broader cumulative practice. Work on paper and show every setup before entering answers.</p>
         <div class="answer-directions"><strong>Assessment format:</strong> The final is a paper assessment in class. The date and time are on the <a href="/courses/math130.html#final">MATH 130 page</a>.</div>
+        <p class="subtle">Round to three decimal places unless a question specifies otherwise. Exact trig values stay exact. The final rehearsal uses 105 practice points; partial credit is divided equally among a question's entries and does not assess written work.</p>
         <fieldset>
             <legend>Choose what to practice</legend>
             <label for="final-topic">Start with a full review or focus on a topic</label>
             <select id="final-topic">
-                <option value="all">Full cumulative review</option>
+                <option value="exam">Fall final rehearsal · 21 questions</option>
+                <option value="all">Broader cumulative review · 27 missions</option>
                 <option value="trig">Exact trig, right triangles, bearings, and vectors</option>
                 <option value="geometry">Angle units, circles, speed, and geometry</option>
                 <option value="algebra">Algebra, functions, and coordinate geometry</option>
@@ -414,7 +416,7 @@
         </fieldset>
         <div class="mode-grid" aria-label="Practice mode selection">
             <label class="mode-card"><input type="radio" name="practice-mode" value="study" checked> <strong>Study Mode</strong><br><span class="subtle">Progressive hints, full solutions, unlimited similar problems.</span></label>
-            <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Timer, hidden hints first, one scored attempt before review.</span></label>
+            <label class="mode-card"><input type="radio" name="practice-mode" value="test"> <strong>Test Mode</strong><br><span class="subtle">Elapsed timer, hidden hints first, one scored attempt per question. The final rehearsal follows exam order.</span></label>
         </div>
         <details class="formula-panel" open>
             <summary>Formula reference used during practice</summary>
@@ -457,6 +459,7 @@
             <div class="stat-card"><span class="stat-number" id="stat-mission">— / —</span><span class="stat-label">Mission</span></div>
         </div>
         <p><span class="timer-badge" id="timer-badge">⏱ <span id="timer-display">Study mode</span></span></p>
+        <p id="practice-points" class="subtle" aria-live="polite"></p>
 
         <details class="formula-panel">
             <summary>Open formula sheet</summary>
@@ -496,7 +499,7 @@
             <div id="feedback" class="feedback" aria-live="polite"></div>
             <div id="solution" class="solution-box hidden"></div>
             <div id="action-buttons" class="hidden">
-                <button type="button" onclick="loadAnother()">Try Another Like This</button>
+                <button type="button" id="another-button" onclick="loadAnother()">Try Another Like This</button>
                 <button type="button" class="button-success" onclick="nextMission()">Move to Next Mission</button>
             </div>
         </div>
@@ -514,7 +517,7 @@
         </div>
         <div class="hint-box">
             <strong>On-test formula reminders:</strong>
-            <p class="subtle" style="margin: 6px 0 10px;">This is the formula reference used by the practice lab, not confirmation of the official Fall final formula sheet. Check Canvas or the in-class announcement.</p>
+            <p class="subtle" style="margin: 6px 0 10px;">The final supplies these geometry formulas. The compound-interest formula appears with its question.</p>
             <ul class="formula-list">
                 <li>Heron: A = √(s(s - a)(s - b)(s - c))</li>
                 <li>Semiperimeter: s = (a + b + c)/2</li>
@@ -532,6 +535,7 @@
 </div>
 
 <script src="assets/js/math130-test3-skills.js?v=20261207-review"></script>
+<script src="assets/js/math130-final-exam.js?v=20261211"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -547,6 +551,7 @@
     let sessionStart = null;
     let currentProblemAttemptCount = 0;
     let practiceOrder = [];
+    let examRehearsal = false;
     const storageKey = "math130Test4PracticeState";
 
     function randInt(min, max) {
@@ -640,17 +645,46 @@
     }
 
     function evalLinearExpression(expr, x, y) {
-        const cleaned = String(expr).replace(/[−–]/g, "-").replace(/\*/g, "");
-        const terms = cleaned.match(/[+-]?[^+-]+/g) || [];
-        if (!terms.length || terms.join("") !== cleaned) return NaN;
-        return terms.reduce((sum, term) => {
-            const monomial = term.match(/^([+-]?)([\d./]*)([xy])(?:\/(\d+))?$/);
-            if (!monomial) return sum + (parseNumber(term) ?? NaN);
-            const [, sign, coefficient, variable, denominator] = monomial;
-            const factor = coefficient ? parseNumber(coefficient) : 1;
-            if (factor === null || Number(denominator) === 0) return NaN;
-            return sum + (sign === "-" ? -1 : 1) * factor * (variable === "x" ? x : y) / (denominator || 1);
-        }, 0);
+        const source = String(expr).toLowerCase().replace(/[−–]/g, "-").replace(/\s+/g, "");
+        const tokens = source.match(/[xy]|\d+(?:\.\d*)?|\.\d+|[()+*/-]/g) || [];
+        if (!source || source.length > 300 || tokens.join("") !== source) return NaN;
+        let at = 0;
+        const variable = value => value[0] !== 0 || value[1] !== 0;
+        const scale = (value, factor) => value.map(v => v * factor);
+        function atom() {
+            const token = tokens[at++];
+            if (token === "+" || token === "-") return scale(atom(), token === "-" ? -1 : 1);
+            if (token === "(") { const value = sum(); if (tokens[at++] !== ")") throw Error(); return value; }
+            if (token === "x") return [1, 0, 0];
+            if (token === "y") return [0, 1, 0];
+            if (token && /^(?:\d|\.)/.test(token)) return [0, 0, Number(token)];
+            throw Error();
+        }
+        function product() {
+            let value = atom();
+            while (at < tokens.length && !["+", "-", ")"].includes(tokens[at])) {
+                let divide = false;
+                if (tokens[at] === "*" || tokens[at] === "/") divide = tokens[at++] === "/";
+                const other = atom();
+                if (divide) { if (variable(other) || other[2] === 0) throw Error(); value = scale(value, 1 / other[2]); }
+                else if (!variable(other)) value = scale(value, other[2]);
+                else if (!variable(value)) value = scale(other, value[2]);
+                else throw Error();
+            }
+            return value;
+        }
+        function sum() {
+            let value = product();
+            while (tokens[at] === "+" || tokens[at] === "-") {
+                const sign = tokens[at++] === "+" ? 1 : -1, other = product();
+                value = value.map((v, i) => v + sign * other[i]);
+            }
+            return value;
+        }
+        try {
+            const value = sum();
+            return at === tokens.length ? value[0] * x + value[1] * y + value[2] : NaN;
+        } catch (_) { return NaN; }
     }
 
     function equationCoefficients(parts) {
@@ -709,8 +743,9 @@
         }
 
         const fields = problem.type === "multi" ? problem.fields : [{ validAnswers: problem.validAnswers }];
+        if (fields.some(field => field.monomial)) return "Enter the whole expression, for example x^6*y^8/z^4. Use parentheses around a denominator with several factors. All written exponents must be positive.";
         if (fields.some(field => field.exact)) return "Enter exact fractions or radicals using sqrt(...).";
-        if (fields.some(field => field.bearing)) return "Use a compass heading or a quadrant bearing such as N 34.5 E.";
+        if (fields.some(field => field.bearing)) return "Use a compass heading or a quadrant bearing such as N 34.567 E. Follow the rounding requested in the question.";
         const hasTextFields = fields.some(field => field.validAnswers);
         const hasNumericFields = problem.type === "numeric" || fields.some(field => !field.validAnswers);
 
@@ -1083,8 +1118,27 @@
         }
     ];
 
+    const broadMissionCount = missions.length;
+    const examMissions = window.Math130FinalExam.createMissions();
+    const examOrder = examMissions.map((_, index) => broadMissionCount + index);
+    missions.push(...examMissions);
+
     function initialMissionStats() {
-        return missions.map(() => ({ attempts: 0, correct: 0, firstTryCorrect: 0, stuck: 0, misses: 0 }));
+        return missions.map(() => ({ attempts: 0, correct: 0, firstTryCorrect: 0, stuck: 0, misses: 0, practicePoints: null }));
+    }
+
+    function recordPracticePoints(fraction) {
+        if (!examRehearsal) return;
+        const stat = missionStats[currentMissionIndex], points = missions[currentMissionIndex].points;
+        if (!points || (practiceMode === "test" && stat.practicePoints !== null)) return;
+        stat.practicePoints = Math.max(stat.practicePoints ?? 0, fraction * points);
+    }
+
+    function practicePointsLabel() {
+        if (!examRehearsal) return "";
+        const earned = examOrder.reduce((sum, index) => sum + (missionStats[index]?.practicePoints ?? 0), 0);
+        const scored = examOrder.filter(index => missionStats[index]?.practicePoints != null).length;
+        return `Practice points: ${round(earned, 2)} / ${window.Math130FinalExam.totalPoints} · ${scored} / 21 questions scored. Written work is assessed separately.`;
     }
 
     const topicMissions = {
@@ -1093,14 +1147,14 @@
         algebra: [11,13,15,16,17,25],
         applications: [19,20,21,24]
     };
-    const fullOrder = missions.map((_, index) => index);
+    const fullOrder = Array.from({ length: broadMissionCount }, (_, index) => index);
 
     function getSelectedMode() {
         return document.querySelector('input[name="practice-mode"]:checked')?.value || "study";
     }
 
     function saveSession() {
-        const state = { currentMissionIndex, correctCount, attemptedCount, practiceMode, missionStats, reviewQueue, sessionStart, practiceOrder };
+        const state = { currentMissionIndex, correctCount, attemptedCount, practiceMode, missionStats, reviewQueue, sessionStart, practiceOrder, examRehearsal };
         localStorage.setItem(storageKey, JSON.stringify(state));
         updateResumeButton();
     }
@@ -1112,7 +1166,11 @@
         correctCount = state.correctCount ?? 0;
         attemptedCount = state.attemptedCount ?? 0;
         practiceMode = state.practiceMode || "study";
-        missionStats = initialMissionStats().map((initial,index) => state.missionStats?.[index] || initial);
+        examRehearsal = Boolean(state.examRehearsal);
+        missionStats = initialMissionStats().map((initial,index) => ({ ...initial, ...state.missionStats?.[index] }));
+        if (examRehearsal && practiceMode === "test" && missionStats[currentMissionIndex]?.practicePoints != null) {
+            currentMissionIndex = practiceOrder[practiceOrder.indexOf(currentMissionIndex) + 1] ?? missions.length;
+        }
         reviewQueue = Array.isArray(state.reviewQueue) ? state.reviewQueue : [];
         sessionStart = state.sessionStart || Date.now();
     }
@@ -1165,12 +1223,13 @@
     function renderMasteryDashboard() {
         const list = document.getElementById("mastery-list");
         if (!list || !missionStats.length) return;
-        list.innerHTML = missions.map((mission, index) => {
+        list.innerHTML = practiceOrder.map((index, position) => {
+            const mission = missions[index];
             const stat = missionStats[index];
             const accuracy = getMissionAccuracy(index);
             const label = accuracy === null ? "Not tried" : `${accuracy}% (${stat.correct}/${stat.attempts})`;
             const cls = accuracy === null ? "" : accuracy >= 80 ? "mastery-good" : "mastery-low";
-            return `<li><span>${index + 1}. ${mission.title.replace(/^Question \d+: /, "")}</span><span class="${cls}">${label}</span></li>`;
+            return `<li><span>${position + 1}. ${mission.title.replace(/^Question \d+: /, "")}</span><span class="${cls}">${label}</span></li>`;
         }).join("");
     }
 
@@ -1201,6 +1260,7 @@
     }
 
     function classifyInputError(input, field) {
+        if (field.monomial) return "Check the exponent subtraction, outside power, and denominator parentheses. Enter the full expression with positive exponents.";
         if (field.bearing) return "Check the compass directions and the angle measured from north or south.";
         if (field.validAnswers) {
             if (String(input.value).trim() === "") return "This field is blank. Enter the requested notation before submitting.";
@@ -1240,8 +1300,8 @@
 
     function buildStudyReport() {
         const tried = missionStats.filter(s => s.attempts > 0);
-        const strongest = missions.map((m, i) => ({ i, acc: getMissionAccuracy(i) })).filter(x => x.acc !== null).sort((a, b) => b.acc - a.acc).slice(0, 3);
-        const weakest = missions.map((m, i) => ({ i, acc: getMissionAccuracy(i), misses: missionStats[i].misses + missionStats[i].stuck })).filter(x => x.acc !== null || x.misses).sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.misses - a.misses).slice(0, 3);
+        const strongest = practiceOrder.map(i => ({ i, acc: getMissionAccuracy(i) })).filter(x => x.acc !== null).sort((a, b) => b.acc - a.acc).slice(0, 3);
+        const weakest = practiceOrder.map(i => ({ i, acc: getMissionAccuracy(i), misses: missionStats[i].misses + missionStats[i].stuck })).filter(x => x.acc !== null || x.misses).sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.misses - a.misses).slice(0, 3);
         return { tried, strongest, weakest };
     }
 
@@ -1252,7 +1312,7 @@
             <div class="report-card"><strong>Mode</strong><br>${practiceMode === "test" ? "Timed Test Mode" : "Guided Study Mode"}</div>
             <div class="report-card"><strong>Elapsed</strong><br>${elapsed}</div>
             <div class="report-card"><strong>First-try correct</strong><br>${missionStats.reduce((s, m) => s + m.firstTryCorrect, 0)} missions</div>`;
-        const rows = report.weakest.map(item => `<li>${item.i + 1}. ${missions[item.i].title.replace(/^Question \d+: /, "")} — ${getMissionAccuracy(item.i) ?? 0}%</li>`).join("") || "<li>No weak areas recorded yet. Try more problems for a stronger diagnostic.</li>";
+        const rows = report.weakest.map(item => `<li>${missions[item.i].title.replace(/^Question \d+: /, "")} — ${getMissionAccuracy(item.i) ?? 0}%</li>`).join("") || "<li>No weak areas recorded yet. Try more problems for a stronger diagnostic.</li>";
         document.getElementById("cert-review").innerHTML = `<strong>Recommended review queue</strong><ul>${rows}</ul>`;
         report.weakest.forEach(item => addReviewMission(item.i));
         saveSession();
@@ -1264,6 +1324,7 @@
             reviewQueue = report.weakest.map(item => item.i);
         }
         if (!reviewQueue.length) return;
+        practiceMode = "study";
         practiceOrder = reviewQueue.slice();
         currentMissionIndex = practiceOrder[0];
         reviewQueue = [];
@@ -1292,6 +1353,7 @@
         document.getElementById("stat-correct").innerText = correctCount;
         document.getElementById("stat-attempted").innerText = attemptedCount;
         document.getElementById("stat-mission").innerText = `${practiceOrder.indexOf(currentMissionIndex) + 1} / ${practiceOrder.length}`;
+        document.getElementById("practice-points").innerText = practicePointsLabel();
         renderMasteryDashboard();
         saveSession();
     }
@@ -1301,8 +1363,9 @@
         attemptedCount = 0;
         practiceMode = getSelectedMode();
         const topic = document.getElementById("final-topic").value;
-        const selected = topicMissions[topic]?.map(n => n-1) || fullOrder;
-        practiceOrder = practiceMode === "test" ? shuffle(selected) : selected;
+        examRehearsal = topic === "exam";
+        const selected = examRehearsal ? examOrder : topicMissions[topic]?.map(n => n-1) || fullOrder;
+        practiceOrder = practiceMode === "test" && !examRehearsal ? shuffle(selected) : selected.slice();
         currentMissionIndex = practiceOrder[0];
         missionStats = initialMissionStats();
         reviewQueue = [];
@@ -1343,7 +1406,7 @@
             ? `Problem ${practiceOrder.indexOf(currentMissionIndex)+1} of ${practiceOrder.length}`
             : mission.title.replace(/^Question \d+: /, "");
         document.getElementById("problem-hint").innerText = practiceMode === "test" ? "Work without hints, then check your answer." : "Try the setup first, then reveal a hint if needed.";
-        loadAnother();
+        loadAnother(true);
     }
 
     function resetProblemUI() {
@@ -1363,7 +1426,8 @@
         document.getElementById("stuck-button").disabled = false;
     }
 
-    function loadAnother() {
+    function loadAnother(newQuestion = false) {
+        if (practiceMode === "test" && currentProblemLocked && !newQuestion) return;
         const mission = missions[currentMissionIndex];
         currentProblemObj = mission.generateProblem();
         resetProblemUI();
@@ -1376,6 +1440,7 @@
         const inputContainer = document.getElementById("input-container");
         const inputFields = document.getElementById("input-fields");
         document.getElementById("input-submit").disabled = false;
+        document.getElementById("another-button").classList.toggle("hidden", practiceMode === "test");
 
         if (currentProblemObj.type === "mc") {
             inputContainer.classList.add("hidden");
@@ -1426,6 +1491,7 @@
     }
 
     function showSuccess() {
+        if (currentProblemLocked) return;
         currentProblemHadAttempt = true;
         currentProblemLocked = true;
         currentProblemAttemptCount++;
@@ -1463,6 +1529,7 @@
 
     function showSolutionAndContinue() {
         if (!currentProblemObj || currentProblemLocked) return;
+        recordPracticePoints(0);
         currentProblemLocked = true;
         if (!currentProblemHadAttempt) {
             currentProblemHadAttempt = true;
@@ -1479,6 +1546,7 @@
     }
 
     function checkMcAnswer(selectedIndex, btnElement) {
+        if (currentProblemLocked) return;
         const buttons = document.querySelectorAll(".option-btn");
         buttons.forEach(b => b.disabled = true);
 
@@ -1502,7 +1570,7 @@
     }
 
     function checkInputAnswer() {
-        if (!currentProblemObj) return;
+        if (!currentProblemObj || currentProblemLocked) return;
 
         if (currentProblemObj.type === "fitb") {
             const input = document.getElementById("input-answer");
@@ -1522,21 +1590,25 @@
 
         const fields = currentProblemObj.type === "multi" ? currentProblemObj.fields : [{ id: "answer", label: "Answer", answer: currentProblemObj.answer, tolerance: currentProblemObj.tolerance }];
         let allCorrect = true;
+        let matchedFields = 0;
         const errorMessages = [];
         fields.forEach(field => {
             const input = document.getElementById(`input-${field.id}`);
             let ok = false;
-            if (field.exact) {
+            if (field.monomial) {
+                ok = window.Math130FinalExam.monomialMatches(input.value, field.monomial);
+            } else if (field.exact) {
                 ok = exactAnswerMatches(input.value, field.answer, field.validAnswers);
             } else if (field.bearing) {
                 const bearing = window.Math130Test3Skills?.bearingHeading(input.value);
-                ok = Number.isFinite(bearing) && Math.abs((bearing-field.answer+540)%360-180) <= 0.05 + 1e-10;
+                ok = Number.isFinite(bearing) && Math.abs((bearing-field.answer+540)%360-180) <= (field.tolerance ?? 0.05) + 1e-10;
             } else if (field.validAnswers) {
                 ok = textAnswerMatches(input.value, field.validAnswers);
             } else {
                 const value = parseNumber(input.value);
-                ok = value !== null && Math.abs(value - field.answer) <= (field.tolerance ?? 0.05);
+                ok = value !== null && Math.abs(value - field.answer) <= (field.tolerance ?? 0.05) + 1e-10;
             }
+            if (ok) matchedFields++;
             input.style.borderColor = ok ? "var(--success)" : "var(--danger)";
             input.style.backgroundColor = ok ? "var(--soft-green)" : "var(--soft-red)";
             if (!ok) {
@@ -1545,6 +1617,7 @@
             }
         });
 
+        recordPracticePoints(matchedFields / fields.length);
         if (allCorrect) {
             showSuccess();
         } else {
@@ -1570,7 +1643,7 @@
         hideAll();
         clearInterval(timerId);
         const pct = attemptedCount ? Math.round((correctCount / attemptedCount) * 100) : 0;
-        document.getElementById("cert-score").innerText = `Session score: ${correctCount} correct out of ${attemptedCount} attempts (${pct}%).`;
+        document.getElementById("cert-score").innerText = `${practicePointsLabel()} Session score: ${correctCount} correct out of ${attemptedCount} attempts (${pct}%).`;
         document.getElementById("screen-certificate").classList.remove("hidden");
         renderCertificateReport();
         saveSession();
