@@ -90,8 +90,8 @@ DECKS = [
         "title": "Algebra Foundations: Factor First",
         "section": "Review R.1–R.5",
         "subtitle": "Sets, intervals, absolute value, exponent rules, factoring, and rational expressions",
-        "assessment": "Quiz 1 · Sep 2 at 2:10 PM",
-        "aleks": "ALEKS Review R.1–R.3 and R.4–R.5 due Sep 2 at 2:10 PM",
+        "assessment": "Quiz 1",
+        "aleks": "ALEKS Review R.1–R.3 and R.4–R.5",
         "objective_ids": "u1a-interval u1a-exponents u1a-factor u1a-rational",
         "objectives": [
             "translate intervals and solve basic absolute-value equations",
@@ -128,8 +128,8 @@ DECKS = [
         "title": "Linear Equations and Lines",
         "section": "Review R.6 · Sections 1.1, 1.2, 1.4",
         "subtitle": "Solve, rearrange, interpret slope, and write line equations",
-        "assessment": "Quiz 2 · Sep 9 at 2:10 PM",
-        "aleks": "ALEKS Review R.6 and Sections 1.1, 1.2, 1.4 due Sep 9 at 2:10 PM",
+        "assessment": "Quiz 2",
+        "aleks": "ALEKS Review R.6 and Sections 1.1, 1.2, 1.4",
         "objective_ids": "u1b-linear u1b-formula u1b-slope u1b-lines",
         "objectives": [
             "solve linear equations and identify special cases",
@@ -165,8 +165,8 @@ DECKS = [
         "title": "Functions and Coordinate Geometry",
         "section": "Sections 2.1, 2.2, 2.4",
         "subtitle": "Relations, function notation, domain and range, distance, midpoint, and circles",
-        "assessment": "Quiz 3 · Sep 16 at 2:10 PM",
-        "aleks": "ALEKS Sections 2.1, 2.2, 2.4 due Sep 16 at 2:10 PM",
+        "assessment": "Quiz 3",
+        "aleks": "ALEKS Sections 2.1, 2.2, 2.4",
         "objective_ids": "u1c-function u1c-domain u1c-coordinate u1c-circle",
         "objectives": [
             "decide whether a relation defines a function",
@@ -202,8 +202,8 @@ DECKS = [
         "title": "Quadratic Equations and Applications",
         "section": "Sections 2.5 and 3.1 learning window",
         "subtitle": "Solve quadratics, interpret vertices, and connect solutions to context",
-        "assessment": "Quiz 4 · Sep 21 at 2:10 PM",
-        "aleks": "Sections 2.5 and 3.1 are due Sep 23 at 2:10 PM with Test 1",
+        "assessment": "Quiz 4",
+        "aleks": "ALEKS Sections 2.5 and 3.1, then Test 1",
         "objective_ids": "u1d-form u1d-solve u1d-vertex u1d-apply",
         "objectives": [
             "write a quadratic in standard form",
@@ -239,7 +239,7 @@ DECKS = [
         "title": "Test 1 Mixed Retrieval",
         "section": "Unit 1 cumulative review",
         "subtitle": "Interleave the four quiz windows and use errors to direct final practice",
-        "assessment": "Test 1 · Sep 23 at 2:10 PM",
+        "assessment": "Test 1",
         "aleks": "Canvas dates are master; confirm any announced adjustment to official coverage",
         "objective_ids": "u1e-foundation u1e-linear u1e-function u1e-quadratic",
         "objectives": [

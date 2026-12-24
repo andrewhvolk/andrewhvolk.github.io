@@ -374,32 +374,23 @@ const math130FallSchedule = [
 ];
 
 const math130CanvasDueDates = [
-    ['2026-09-02T14:10:00', 'Sep 2 at 2:10 PM', 'ALEKS R.1-R.5; Quiz 1 on paper'],
-    ['2026-09-09T14:10:00', 'Sep 9 at 2:10 PM', 'ALEKS R.6 and 1.1/1.2/1.4; Quiz 2 on paper'],
-    ['2026-09-16T14:10:00', 'Sep 16 at 2:10 PM', 'ALEKS 2.1/2.2/2.4; Quiz 3 on paper'],
-    ['2026-09-23T14:10:00', 'Sep 23 at 2:10 PM', 'ALEKS 2.5/3.1'],
-    ['2026-09-23T15:15:00', 'Sep 23 at 3:15 PM', 'Quiz 4 take-home test review; focus on 2.4 and 2.5 plus earlier topics'],
-    // Date-only in-class assessment: keep the reminder visible through Friday.
-    ['2026-09-25T23:59:59', 'Friday, Sep 25 in class', 'Test 1 on paper; excludes all of Section 3.1'],
-    ['2026-09-30T14:10:00', 'Sep 30 at 2:10 PM', 'Quiz 5 on paper'],
-    ['2026-10-02T14:10:00', 'Oct 2 at 2:10 PM', 'ALEKS 4.2 due; Section 4.3 opens at 2:11 PM'],
-    ['2026-10-07T14:10:00', 'Oct 7 at 2:10 PM', 'ALEKS 4.3 due; Quiz 6 on paper; Geometry opens at 2:11 PM'],
-    ['2026-10-07T14:11:00', 'Oct 7 at 2:11 PM', 'ALEKS Geometry module opens'],
-    ['2026-10-14T14:10:00', 'Oct 14 at 2:10 PM', 'Quiz 7 on paper'],
-    ['2026-10-21T14:10:00', 'Oct 21 at 2:10 PM', 'Quiz 8 on paper'],
-    ['2026-10-28T14:10:00', 'Oct 28 at 2:10 PM', 'Take-home Quiz 9 on circles due at the start of class'],
-    ['2026-10-30T14:10:00', 'Oct 30 at 2:10 PM', 'ALEKS Geometry; Test 2 on paper'],
-    ['2026-11-11T14:10:00', 'Nov 11 at 2:10 PM', 'ALEKS 5.1/5.2; Quiz 10 (5.1-5.2) on paper'],
-    ['2026-11-18T14:10:00', 'Nov 18 at 2:10 PM', 'ALEKS 5.3/5.7; Quiz 11 on paper'],
-    ['2026-12-02T14:10:00', 'Dec 2 at 2:10 PM', 'ALEKS 7.1 (extended)'],
-    ['2026-12-02T15:15:00', 'Dec 2 at 3:15 PM', 'Quiz 12 (Section 7.1) on paper at the start of class'],
-    // Information row: no deadline, but students need to know class is virtual.
-    ['2026-12-04T15:15:00', 'Friday, Dec 4', 'No in-person class: virtual lesson on vectors; take-home Quiz 13 posted'],
-    ['2026-12-07T14:10:00', 'Dec 7 at 2:10 PM', 'ALEKS 8.4'],
-    ['2026-12-07T15:15:00', 'Dec 7 at 3:15 PM', 'Take-home Quiz 13 (Test 3 readiness) due at the start of class'],
-    ['2026-12-09T15:15:00', 'Dec 9 at 3:15 PM', 'Test 3 in class, full period'],
-    ['2026-12-11T15:15:00', 'Friday, Dec 11 in class', 'Final exam review'],
-    ['2026-12-14T15:15:00', 'Dec 14 at 3:15 PM', 'Final Exam in class, full period']
+    ['2027-01-27T15:15:00', 'Wednesday, Jan 27 in class', 'Quiz 1 (Chapter R)'],
+    ['2027-02-03T15:15:00', 'Wednesday, Feb 3 in class', 'Quiz 2 (Sections 1.1, 1.2, and 1.4)'],
+    ['2027-02-10T15:15:00', 'Wednesday, Feb 10 in class', 'Quiz 3 (Sections 2.1, 2.2, and 2.4)'],
+    ['2027-02-15T15:15:00', 'Monday, Feb 15 in class', 'Quiz 4 (Sections 2.5 and 3.1)'],
+    ['2027-02-17T15:15:00', 'Wednesday, Feb 17 in class', 'Test 1'],
+    ['2027-02-24T15:15:00', 'Wednesday, Feb 24 in class', 'Quiz 5 (Section 4.2)'],
+    ['2027-03-03T15:15:00', 'Wednesday, Mar 3 in class', 'Quiz 6 (Section 4.3)'],
+    ['2027-03-10T15:15:00', 'Wednesday, Mar 10 in class', 'Quiz 7 (polygons)'],
+    ['2027-03-24T15:15:00', 'Wednesday, Mar 24 in class', 'Quiz 8 (circles)'],
+    ['2027-03-26T15:15:00', 'Friday, Mar 26 in class', 'Test 2'],
+    ['2027-04-07T15:15:00', 'Wednesday, Apr 7 in class', 'Quiz 9 (Sections 5.1 and 5.2)'],
+    ['2027-04-14T15:15:00', 'Wednesday, Apr 14 in class', 'Quiz 10 (Section 5.3)'],
+    ['2027-04-21T15:15:00', 'Wednesday, Apr 21 in class', 'Quiz 11 (Section 7.1)'],
+    ['2027-04-28T15:15:00', 'Wednesday, Apr 28 in class', 'Quiz 12 (Section 8.4)'],
+    ['2027-04-30T15:15:00', 'Friday, Apr 30 in class', 'Test 3'],
+    ['2027-05-03T15:15:00', 'Monday, May 3 in class', 'Quiz 13 (cumulative)'],
+    ['2027-05-10T15:15:00', 'Monday, May 10 in class', 'Final Exam']
 ];
 
 const math130FallUnits = [
@@ -465,7 +456,7 @@ const math130FallPageMap = {
     '/130Test2.html': { type: 'unit', key: 'unit2', title: 'Test 2 Review', prev: '/130Test1.html', next: '/130Test3.html' },
     '/130Test3.html': { type: 'unit', key: 'unit3', title: 'Test 3 Review', prev: '/130Test2.html', next: '/130Test4.html' },
     '/130Test4.html': { type: 'unit', key: 'final', title: 'Final Exam Practice Lab', prev: '/130Test3.html', next: '/math130_final_lecture.html', finalPage: true },
-    '/130quiz10.html': { type: 'support', key: 'unit3', title: 'Quiz 10 Practice (5.1-5.2)', prev: '/130Test3.html', next: '/130Q10.html' },
+    '/130quiz10.html': { type: 'support', key: 'unit3', title: 'Practice for Sections 5.1-5.2', prev: '/130Test3.html', next: '/130Q10.html' },
     '/130Q10.html': { type: 'support', key: 'unit3', title: 'Section 5.3 Notes', prev: '/130quiz10.html', next: '/130-section-5-3-practice.html' },
     '/130-section-5-3-practice.html': { type: 'support', key: 'unit3', title: 'Section 5.3 Practice', prev: '/130Q10.html', next: '/130Test3.html' },
     '/math130_final_lecture.html': { type: 'support', key: 'final', title: 'Final Exam Lecture Prep', prev: '/130Test4.html', next: '/courses/math130.html', finalPage: true }
@@ -906,7 +897,7 @@ function insertMath130FallFlow(config) {
 
 function applyMath130FallTextUpdates(config) {
     const replacements = [
-        ['Spring 2026', 'Fall 2026'],
+        ['Spring 2026', 'Spring 2027'],
         ['Functions, equations, graphing, and technical modeling.', 'Interest, logarithms, polygons, circles, and geometry review.'],
         ['Functions, equations, and graphing', 'Interest, logarithms, and geometry'],
         ['advanced functions, equations, graphing, and specialized applications', 'interest, logarithms, polygon geometry, circle geometry, and applications'],
@@ -924,7 +915,7 @@ function applyMath130FallTextUpdates(config) {
     }
     replaceVisibleText(document.body, replacements);
     document.title = document.title
-        .replace('Spring 2026', 'Fall 2026')
+        .replace('Spring 2026', 'Spring 2027')
         .replace('Test 4 Blueprint Practice Lab', 'Final Exam Blueprint Practice Lab')
         .replace('Test 4 + Quiz 13', 'Final Exam')
         .replace('Test 4', config.finalPage ? 'Final Exam' : 'Test 4');

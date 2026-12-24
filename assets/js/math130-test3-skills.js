@@ -330,7 +330,7 @@
     // Allocate section quotas by largest remainder, then sample each pool once.
     function buildCheckpoint(generators, config, r = Math.random) {
         if (config.blueprint === 'quiz11-section53') return buildSection53Rehearsal(r).map((question, i) => ({
-            id: `quiz11_paper_${i + 1}`, section: 'Section 5.3', label: `Quiz 11 rehearsal: Question ${i + 1}`,
+            id: `quiz11_paper_${i + 1}`, section: 'Section 5.3', label: `Section 5.3 rehearsal: Question ${i + 1}`,
             generate: () => question
         }));
         const pool=generators.filter(g=>(!config.sections||config.sections.includes(g.section))&&!(config.excludedIds||[]).includes(g.id));
