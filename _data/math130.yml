@@ -2,18 +2,20 @@
 #
 # Same format as _data/math114.yml, plus "sessions": dated class-session decks, listed
 # apart from the main unit slides (group names: handouts_label and sessions_label).
-# Each row is one quiz cycle. A date can add
-# "time" when it is not the usual 2:10 p.m. (shown after the date).
+# Each row is one quiz cycle. Quizzes and tests start when class starts, at the times in
+# the intro; a date can add "time" (shown after the date) if one is different.
+# ALEKS due dates are not listed here: students see them in ALEKS.
 # Dates use the form YYYY-MM-DD. The page highlights the current row
 # automatically: the first row whose last date is today or later.
-# Schedule source: math130FallSchedule and math130CanvasDueDates in theme.js.
+# Schedule source: Canvas assignments, sections 002 and 003, Spring 2027. The same dates are in
+# math130CanvasDueDates in theme.js (scripts/check_course_dates.py compares them).
 
 code: MATH 130
 handouts_label: Main slides and notes
-sessions_label: Class sessions
+sessions_label: Class sessions from Fall 2026
 title: Advanced Technical Mathematics
-term: Fall 2026
-intro: "Everything for the course, by unit. Quizzes and tests are on paper at the start of class (3:15 p.m.), and ALEKS work is due at 2:10 p.m. unless noted. Canvas and the syllabus are the official record for due dates and grades."
+term: Spring 2027
+intro: "Everything for the course, by unit. Quizzes and tests are in class on the dates below, at the start of class: noon for Section 003 and 3:15 p.m. for Section 002. ALEKS due dates are in ALEKS. Some slides and PDFs were made for Fall 2026 and show fall dates; go by the dates on this page. Canvas and the syllabus are the official record for due dates and grades."
 canvas: https://canvas.liberty.edu/
 
 tools:
@@ -40,7 +42,7 @@ parts:
         lesson: /130Test1.html
         lesson_label: Open Unit 1
         dates:
-          - { kind: ALEKS R.1–R.5 and Quiz 1, date: 2026-09-02 }
+          - { kind: Quiz 1, date: 2027-01-27 }
         handouts:
           - { label: "Unit 1A: Factor first", url: /slides/Math130Unit1A.html }
         sessions:
@@ -66,7 +68,7 @@ parts:
         lesson: /130Test1.html
         lesson_label: Open Unit 1
         dates:
-          - { kind: "ALEKS R.6, 1.1/1.2/1.4 and Quiz 2", date: 2026-09-09 }
+          - { kind: Quiz 2, date: 2027-02-03 }
         handouts:
           - { label: "Unit 1D: Quadratic equations and applications", url: /slides/Math130Unit1D.html }
         sessions:
@@ -84,7 +86,7 @@ parts:
         lesson: /130Test1.html
         lesson_label: Open Unit 1
         dates:
-          - { kind: ALEKS 2.1/2.2/2.4 and Quiz 3, date: 2026-09-16 }
+          - { kind: Quiz 3, date: 2027-02-10 }
         handouts:
           - { label: "Unit 1B: Linear equations and lines", url: /slides/Math130Unit1B.html }
           - { label: "Unit 1C: Functions and coordinate geometry", url: /slides/Math130Unit1C.html }
@@ -97,6 +99,17 @@ parts:
           - { label: Standard equation of a circle, url: "https://youtu.be/golqytjtN-c" }
           - { label: Slope-intercept vs. point-slope form, url: "https://www.youtube.com/watch?v=4umbDjZ2R1I" }
           - { label: Slopes of parallel and perpendicular lines, url: "https://www.youtube.com/watch?v=acsR7w0I__w" }
+
+      - label: Sections 2.5 and 3.1
+        title: Linear applications and quadratic functions
+        goals:
+          - Write a linear model for a situation and use it to make a prediction.
+          - Find the vertex of a parabola and use it to find a maximum or minimum value.
+        lesson: /130Test1.html
+        lesson_label: Open Unit 1
+        dates:
+          - { kind: Quiz 4, date: 2027-02-15 }
+        videos:
           - { label: Finding the vertex of a parabola, url: "https://www.youtube.com/watch?v=ygH-Y5YG5kE" }
 
       - label: Test 1
@@ -108,9 +121,7 @@ parts:
         review: true
         lesson: /130Test1.html
         dates:
-          - { kind: ALEKS 2.5/3.1, date: 2026-09-23 }
-          - { kind: Quiz 4 (take-home), date: 2026-09-23, time: "3:15 p.m." }
-          - { kind: Test 1 (in class), date: 2026-09-25 }
+          - { kind: Test 1, date: 2027-02-17 }
         handouts:
           - { label: "Unit 1E: Test 1 mixed retrieval", url: /slides/Math130Unit1E.html }
         sessions:
@@ -129,8 +140,7 @@ parts:
         lesson: /130Test2.html
         lesson_label: Open Unit 2
         dates:
-          - { kind: Quiz 5, date: 2026-09-30 }
-          - { kind: ALEKS 4.2, date: 2026-10-02 }
+          - { kind: Quiz 5, date: 2027-02-24 }
         handouts:
           - { label: "Unit 2A: Exponential functions", url: /slides/Math130Unit2A.html }
           - { label: Unit 2A (PDF), url: /slides/Math130Unit2A.pdf }
@@ -149,7 +159,7 @@ parts:
         lesson: /130Test2.html
         lesson_label: Open Unit 2
         dates:
-          - { kind: ALEKS 4.3 and Quiz 6, date: 2026-10-07 }
+          - { kind: Quiz 6, date: 2027-03-03 }
         handouts:
           - { label: "Unit 2B: Logarithmic functions", url: /slides/Math130Unit2B.html }
           - { label: Unit 2B (PDF), url: /slides/Math130Unit2B.pdf }
@@ -172,7 +182,7 @@ parts:
         lesson: /130Test2.html
         lesson_label: Open Unit 2
         dates:
-          - { kind: Quiz 7, date: 2026-10-14 }
+          - { kind: Quiz 7, date: 2027-03-10 }
         handouts:
           - { label: "Unit 2C: Angles and polygons", url: /slides/Math130Unit2C.html }
           - { label: Unit 2C (PDF), url: /slides/Math130Unit2C.pdf }
@@ -188,7 +198,7 @@ parts:
         lesson: /130Test2.html
         lesson_label: Open Unit 2
         dates:
-          - { kind: Quiz 8, date: 2026-10-21 }
+          - { kind: Quiz 8, date: 2027-03-24 }
         handouts:
           - { label: "Unit 2D: Circles, radians, velocity, and solids", url: /slides/Math130Unit2D.html }
           - { label: Unit 2D (PDF), url: /slides/Math130Unit2D.pdf }
@@ -206,7 +216,7 @@ parts:
           - { label: Circle sectors and arc length, url: "https://www.youtube.com/watch?v=XUus6-9E9sQ" }
         practice:
           - { label: Quiz 8 practice (PDF), url: /pdfs/130Quiz8Practice.pdf }
-          - { label: "Quiz 8 practice: decimal degrees to DMS", url: "/130Test2.html#tab-practice" }
+          - { label: "Decimal degrees to DMS practice", url: "/130Test2.html#tab-practice" }
 
       - label: Test 2
         title: Test 2 review
@@ -216,8 +226,7 @@ parts:
         review: true
         lesson: /130Test2.html
         dates:
-          - { kind: Quiz 9 (circles take-home), date: 2026-10-28 }
-          - { kind: ALEKS geometry and Test 2, date: 2026-10-30 }
+          - { kind: Test 2, date: 2027-03-26 }
         handouts:
           - { label: "Unit 2E: Test 2 review", url: /slides/Math130Unit2E.html }
           - { label: Unit 2E (PDF), url: /slides/Math130Unit2E.pdf }
@@ -226,11 +235,11 @@ parts:
           - { label: "Oct 28: Test 2 review, printable (PDF)", url: /pdfs/math130-test2-review-lecture-2026-10-28.pdf }
         practice:
           - { label: Printable Test 2 practice (PDF), url: /pdfs/math130-test2-practice-2026-10-26.pdf }
-          - { label: "Quiz 9 practice: circles (PDF)", url: /pdfs/math130-quiz9-practice-2026-10-28.pdf }
+          - { label: "Circles practice, from Fall 2026 Quiz 9 (PDF)", url: /pdfs/math130-quiz9-practice-2026-10-28.pdf }
 
   - name: "Unit 3: Trigonometry, applications, and vectors"
     modules:
-      - label: Sections 5.1–5.3
+      - label: Sections 5.1 and 5.2
         title: Angles and right triangle trigonometry
         goals:
           - Sketch angles in standard position and find coterminal angles.
@@ -238,19 +247,19 @@ parts:
         lesson: /130Test3.html
         lesson_label: Open Unit 3
         dates:
-          - { kind: ALEKS 5.1/5.2 and Quiz 10, date: 2026-11-11 }
+          - { kind: Quiz 9, date: 2027-04-07 }
         handouts:
           - { label: "Unit 3A: Angles and right triangle trigonometry", url: /slides/Math130Unit3A.html }
           - { label: Unit 3A (PDF), url: /slides/Math130Unit3A.pdf }
-          - { label: "Nov 2: Angles and coterminal angles (PDF)", url: /pdfs/math130-angles-practice-2026-11-02.pdf }
-          - { label: "Nov 4: The six trig ratios (PDF)", url: /pdfs/math130-trig-ratios-practice-2026-11-04.pdf }
-          - { label: "Nov 6: Finding sides and word problems (PDF)", url: /pdfs/math130-trig-sides-practice-2026-11-06.pdf }
-          - { label: "Nov 9: Trig functions of any angle (PDF)", url: /pdfs/math130-any-angle-practice-2026-11-09.pdf }
+          - { label: "Angles and coterminal angles (PDF)", url: /pdfs/math130-angles-practice-2026-11-02.pdf }
+          - { label: "The six trig ratios (PDF)", url: /pdfs/math130-trig-ratios-practice-2026-11-04.pdf }
+          - { label: "Finding sides and word problems (PDF)", url: /pdfs/math130-trig-sides-practice-2026-11-06.pdf }
+          - { label: "Trig functions of any angle (PDF)", url: /pdfs/math130-any-angle-practice-2026-11-09.pdf }
 
         practice:
-          - { label: "Quiz 10 practice: Sections 5.1 and 5.2", url: /130quiz10.html }
+          - { label: "Practice for Sections 5.1 and 5.2", url: /130quiz10.html }
 
-      - label: Sections 5.3 and 5.7
+      - label: Section 5.3
         title: Reference angles and trig equations
         goals:
           - Use reference angles and quadrant signs to evaluate trigonometric functions.
@@ -259,7 +268,7 @@ parts:
         lesson: /130Test3.html
         lesson_label: Open Unit 3
         dates:
-          - { kind: ALEKS 5.3/5.7 and Quiz 11, date: 2026-11-18 }
+          - { kind: Quiz 10, date: 2027-04-14 }
         handouts:
           - { label: "Unit 3B: Trigonometric functions of any angle", url: /slides/Math130Unit3B.html }
           - { label: "Unit 3B: Archival slides (PDF)", url: /slides/Math130Unit3B.pdf }
@@ -270,11 +279,11 @@ parts:
           - { label: "Nov 16: Applications, bearings, and Section 5.3 review", url: /slides/math130-applications-2026-11-16.html }
         practice:
           - { label: "Section 5.3 interactive practice", url: /130-section-5-3-practice.html }
-          - { label: "Quiz 11 rehearsal: Section 5.3 (105 points, including extra credit)", url: "/130Test3.html?practice=quiz11" }
+          - { label: "Section 5.3 quiz rehearsal (105 points, including extra credit)", url: "/130Test3.html?practice=quiz11" }
           - { label: "All six functions from a signed point (randomized)", url: "/130Test3.html?skill=trig_values_from_point" }
 
       - label: Section 7.1
-        title: Right triangle applications (Quiz 12)
+        title: Right triangle applications
         goals:
           - Find a plane's climb time from its climb angle, speed, and target altitude (d = rt along the flight path, then sine).
           - Find the altitude lost on a descent from its speed, angle of depression, and time.
@@ -284,15 +293,14 @@ parts:
         lesson: /130Test3.html
         lesson_label: Open Unit 3
         dates:
-          - { kind: ALEKS 7.1 (extended), date: 2026-12-02 }
-          - { kind: "Quiz 12 (Section 7.1) at the start of class", date: 2026-12-02, time: "3:15 p.m." }
+          - { kind: Quiz 11, date: 2027-04-21 }
         handouts:
           - { label: "Unit 3C: Right triangle applications", url: /slides/Math130Unit3C.html }
           - { label: Unit 3C (PDF), url: /slides/Math130Unit3C.pdf }
         sessions:
           - { label: "Nov 30: Climb, descent, bearings, and intro to vectors (PDF)", url: /pdfs/math130-climb-descent-vectors-2026-11-30.pdf }
         practice:
-          - { label: "Quiz 12 rehearsal: climb, descent, bearing, and distance with bearing", url: "/130Test3.html?practice=quiz12" }
+          - { label: "Section 7.1 quiz rehearsal: climb, descent, bearing, and distance with bearing", url: "/130Test3.html?practice=quiz12" }
           - { label: "Aviation practice and worked answers (PDF)", url: /pdfs/math130-aviation-quiz-practice.pdf }
           - { label: "Section 7.1 review game (Skyhawk)", url: /SkyhawkTrig.html }
 
@@ -307,8 +315,7 @@ parts:
         lesson: /130Test3.html
         lesson_label: Open Unit 3
         dates:
-          - { kind: "No in-person class: virtual lesson on vectors; take-home Quiz 13 posted", date: 2026-12-04 }
-          - { kind: ALEKS 8.4, date: 2026-12-07 }
+          - { kind: Quiz 12, date: 2027-04-28 }
         handouts:
           - { label: "Unit 3D: Vectors", url: /slides/Math130Unit3D.html }
           - { label: Unit 3D (PDF), url: /slides/Math130Unit3D.pdf }
@@ -329,12 +336,11 @@ parts:
         lesson: "/130Test3.html#tab-practice"
         lesson_label: Open Test 3 Practice
         dates:
-          - { kind: "Quiz 13 (take-home Test 3 readiness) due at the start of class", date: 2026-12-07, time: "3:15 p.m." }
-          - { kind: "Test 3 (in class, full period)", date: 2026-12-09, time: "3:15 p.m." }
+          - { kind: Test 3, date: 2027-04-30 }
         handouts:
           - { label: "Unit 3E: Test 3 review", url: /slides/Math130Unit3E.html }
           - { label: Unit 3E (PDF), url: /slides/Math130Unit3E.pdf }
-          - { label: "Quiz 13: Take-home Test 3 review (PDF)", url: /pdfs/Quiz13Math130Fall2026.pdf }
+          - { label: "Test 3 review, from Fall 2026 Quiz 13 (PDF)", url: /pdfs/Quiz13Math130Fall2026.pdf }
 
   - name: Final exam
     modules:
@@ -346,8 +352,8 @@ parts:
         review: true
         lesson: /130Test4.html
         dates:
-          - { kind: Final exam review (in class), date: 2026-12-11 }
-          - { kind: "Final exam (in class, full period)", date: 2026-12-14, time: "3:15 p.m." }
+          - { kind: Quiz 13 (cumulative), date: 2027-05-03 }
+          - { kind: Final exam, date: 2027-05-10 }
         practice:
           - { label: "Final review practice: every final skill, plus broader practice", url: /130Test4.html }
           - { label: Guided final review, url: /math130_final_lecture.html }

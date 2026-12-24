@@ -340,7 +340,7 @@ const quizConfig=vm.runInNewContext(html.match(/const QUIZ_CONFIG = \{[\s\S]*?\n
 for(const row of checklist)assert.ok(ids.has(row.practiceId),'Missing checklist target '+row.id);
 for(const config of Object.values(quizConfig))for(const id of [...config.requiredIds,...config.excludedIds||[]])assert.ok(ids.has(id),'Missing checkpoint target '+id);
 assert.ok(!html.includes('solve_right_triangle_side_52'));
-assert.match(html,/Fall 2026 · Prof\. Young &amp; Prof\. Volk|Fall 2026 · Prof\. Young & Prof\. Volk/);
+assert.match(html,/Spring 2027 · Prof\. Young &amp; Prof\. Volk|Spring 2027 · Prof\. Young & Prof\. Volk/);
 for(const g of skills.generators){
     const prompts=new Set(),samples=[];
     for(let i=0;i<3000;i++){
