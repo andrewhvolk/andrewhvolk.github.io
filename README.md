@@ -7,7 +7,7 @@ This repository contains the source for a static academic website with course ma
 - `index.html`, `CV.html`, `club/index.html`, `projects.html`: core public pages.
 - `courses/`: course-specific pages, handouts, and lab resources.
 - `pdfs/`: downloadable PDFs used by course and project pages.
-- `lab manuals/`: lab chapters. Canvas links straight to these PDFs, even though pages here may not. Do not rename or delete them; to update a chapter, replace its file.
+- `lab manuals/`: lab chapters and appendices. Canvas links straight to these PDFs, even though pages here may not. Do not rename or delete them; to update one, replace its file.
 - `slides/`: slide exports (`.pdf`, `.pptx`, image previews).
 - `projects/`: project-specific assets and interactive pages.
 - `styles.css`: generated canonical stylesheet loaded by the site.
