@@ -31,7 +31,7 @@ wide: true
             <span class="course-module__badge" hidden>This week</span>
         {%- endcapture %}
         {%- if m.handouts or m.sessions or m.videos or m.practice or m.lesson %}
-        <details class="course-module" id="{{ m.label | slugify }}" data-last-date="{{ m.dates.last.date | date: '%Y-%m-%d' }}">
+        <details class="course-module" id="{{ m.label | slugify }}" data-last-date="{{ m.current_through | default: m.dates.last.date | date: '%Y-%m-%d' }}">
           <summary>{{ row_text }}
             {% include hub-icon.html name="chevron" %}
           </summary>
@@ -96,7 +96,7 @@ wide: true
           </div>
         </details>
         {%- else %}
-        <div class="course-module course-module--static" id="{{ m.label | slugify }}" data-last-date="{{ m.dates.last.date | date: '%Y-%m-%d' }}">
+        <div class="course-module course-module--static" id="{{ m.label | slugify }}" data-last-date="{{ m.current_through | default: m.dates.last.date | date: '%Y-%m-%d' }}">
           <div class="course-module__row">{{ row_text }}
           </div>
         </div>
