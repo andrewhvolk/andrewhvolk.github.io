@@ -1,0 +1,184 @@
+---
+layout: hub
+title: "Logarithms | MATH 130 | Prof. Volk's Office"
+og_title: "MATH 130: Logarithms"
+description: "Reading for MATH 130: what a logarithm means, switching forms, change of base, graphs, and solving logarithmic and exponential equations, with worked examples."
+---
+{% comment %}
+  Canvas and the course page link to this page, so do not rename the file.
+{% endcomment %}
+{% include reading-style.html %}
+<a class="hub-back" href="/courses/math130.html">{% include hub-icon.html name="back" %} MATH 130</a>
+
+<main id="main-content" class="hub-prose hub-doc">
+  <p class="hub-kicker">MATH 130 · Reading</p>
+  <h1 class="hub-title">Logarithms</h1>
+  <p>A logarithm undoes an exponential, the way a square root undoes a square. You use one when the number you are looking for is in the exponent, such as how many years it takes money to double. This reading covers what a logarithm means, how to work one out, and how to use one to solve an equation. You will need a calculator.</p>
+  <ul>
+    <li><a href="#meaning">What a logarithm asks</a></li>
+    <li><a href="#forms">Switching forms</a></li>
+    <li><a href="#evaluate">Working one out without a calculator</a></li>
+    <li><a href="#calculator">Using a calculator</a></li>
+    <li><a href="#graph">Graphs and domain</a></li>
+    <li><a href="#log-equations">Equations with a logarithm</a></li>
+    <li><a href="#exp-equations">Equations with a variable in the exponent</a></li>
+    <li><a href="#check">Check yourself</a></li>
+  </ul>
+  <h2 id="meaning">What a logarithm asks</h2>
+  <p>The logarithm <math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>8</mn></mrow></math> asks a question: <strong>2 to what power gives 8?</strong> The answer is 3, because <span class="nb"><math><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>8</mn></mrow></math>.</span> A logarithm is an exponent.</p>
+  <p class="hub-formula"><span><math><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi></mrow></math> means <math><mrow><msup><mi>b</mi><mi>y</mi></msup><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span></p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 380 104" style="width:380px" role="img" aria-label="Log base 2 of 8 equals 3 means 2 to the third equals 8. The 2 is the base, the 3 is the exponent, and the 8 is the result."><text class="" x="40" y="52" text-anchor="middle" style="font-size:26px">log</text><text class="hi" x="64" y="60" text-anchor="middle" style="font-size:17px">2</text><text class="" x="82" y="52" text-anchor="middle" style="font-size:26px">8</text><text class="" x="106" y="52" text-anchor="middle" style="font-size:26px">=</text><text class="" x="128" y="52" text-anchor="middle" style="font-size:26px">3</text><text class="" x="190" y="52" text-anchor="middle" style="font-size:16px">means</text><text class="hi" x="252" y="52" text-anchor="middle" style="font-size:26px">2</text><text class="" x="267" y="40" text-anchor="middle" style="font-size:17px">3</text><text class="" x="294" y="52" text-anchor="middle" style="font-size:26px">=</text><text class="" x="320" y="52" text-anchor="middle" style="font-size:26px">8</text><text class="hi" x="64" y="86" text-anchor="middle">base</text><text x="128" y="86" text-anchor="middle">exponent</text><text class="hi" x="252" y="86" text-anchor="middle">base</text><text x="284" y="18" text-anchor="middle">exponent</text><text x="322" y="86" text-anchor="middle">result</text></svg></div>
+    </div>
+    <figcaption>The base stays the base. The answer to the logarithm is the exponent.</figcaption>
+  </figure>
+  <p>Two bases are so common that they have short names. <math><mrow><mi>log</mi><mspace width="0.17em"></mspace><mi>x</mi></mrow></math> with no base means base 10, the <strong>common logarithm</strong>. <math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mi>x</mi></mrow></math> means base <span class="nb"><math><mrow><mi>e</mi></mrow></math>,</span> the <strong>natural logarithm</strong>.</p>
+  <h2 id="forms">Switching forms</h2>
+  <p>Find the base first, and then the exponent. Whatever is left is the result.</p>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>The same fact, two ways</caption><thead><tr><th scope="col">Exponential form</th><th scope="col">Logarithmic form</th></tr></thead><tbody>
+    <tr><td><math><mrow><msup><mn>7</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>49</mn></mrow></math></td><td><math><mrow><msub><mi>log</mi><mn>7</mn></msub><mspace width="0.17em"></mspace><mn>49</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math></td></tr>
+    <tr><td><math><mrow><msup><mn>3</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>27</mn></mrow></mfrac></mrow></math></td><td><math><mrow><msub><mi>log</mi><mn>3</mn></msub><mspace width="0.17em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mn>27</mn></mrow></mfrac><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></math></td></tr>
+    <tr><td><math><mrow><msup><mn>8</mn><mrow><mn>2</mn><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow></msup><mo>&#x0003D;</mo><mn>4</mn></mrow></math></td><td><math><mrow><msub><mi>log</mi><mn>8</mn></msub><mspace width="0.17em"></mspace><mn>4</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></td></tr>
+    <tr><td><math><mrow><msup><mn>10</mn><mn>4</mn></msup><mo>&#x0003D;</mo><mn>10,000</mn></mrow></math></td><td><math><mrow><mi>log</mi><mspace width="0.17em"></mspace><mn>10,000</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math></td></tr>
+    <tr><td><math><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>&#x0003D;</mo><mn>20</mn></mrow></math></td><td><math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>20</mn><mo>&#x0003D;</mo><mi>x</mi></mrow></math></td></tr>
+  </tbody></table></div>
+  <div class="read-example">
+    <p class="read-example__title">Example: both directions</p>
+    <p>Write <math><mrow><msup><mn>9</mn><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mn>3</mn></mrow></math> in logarithmic form. The base is 9 and the exponent is <span class="nb"><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>,</span> so <span class="nb"><math><mrow><msub><mi>log</mi><mn>9</mn></msub><mspace width="0.17em"></mspace><mn>3</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>.</span></p>
+    <p>Write <math><mrow><msub><mi>log</mi><mn>6</mn></msub><mspace width="0.17em"></mspace><mn>216</mn><mo>&#x0003D;</mo><mn>3</mn></mrow></math> in exponential form. The base is 6 and the exponent is 3, so <span class="nb"><math><mrow><msup><mn>6</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>216</mn></mrow></math>.</span></p>
+  </div>
+  <h2 id="evaluate">Working one out without a calculator</h2>
+  <p>Ask the question: the base to what power gives this number?</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: ask the question</p>
+    <p><math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac></mrow></math> = −3, because <span class="nb"><math><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac></mrow></math>.</span></p>
+    <p><math><mrow><mi>log</mi><mspace width="0.17em"></mspace><mn>100,000</mn></mrow></math> = 5, because <span class="nb"><math><mrow><msup><mn>10</mn><mn>5</mn></msup><mo>&#x0003D;</mo><mn>100,000</mn></mrow></math>.</span></p>
+    <p><span class="nb"><math><mrow><msub><mi>log</mi><mrow><mn>25</mn></mrow></msub><mspace width="0.17em"></mspace><mn>5</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>,</span> because the square root of 25 is 5.</p>
+  </div>
+  <p>Four facts come right from the meaning:</p>
+  <p class="hub-formula"><span><math><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math> and <math><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span><span><math><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><msup><mi>b</mi><mi>x</mi></msup><mo>&#x0003D;</mo><mi>x</mi></mrow></math> and <math><mrow><msup><mi>b</mi><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mi>x</mi></mrow></math></span></p>
+  <p>So <span class="nb"><math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>,</span> <math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><msup><mi>e</mi><mn>4</mn></msup><mo>&#x0003D;</mo><mn>4</mn></mrow></math> and <span class="nb"><math><mrow><msup><mn>10</mn><mrow><mi>log</mi><mspace width="0.17em"></mspace><mn>7</mn></mrow></msup><mo>&#x0003D;</mo><mn>7</mn></mrow></math>.</span> The logarithm and the exponential undo each other when the bases match.</p>
+  <p>You can’t take the logarithm of 0 or of a negative number. No power of 2 gives 0 or −8, since powers of 2 are always positive. A logarithm can <em>equal</em> a negative number, though. That happens when the number inside is between 0 and 1.</p>
+  <h2 id="calculator">Using a calculator</h2>
+  <p>Most calculators have only the LOG and LN keys. For any other base, use the <strong>change of base</strong> formula. Either key works, as long as you use the same one on the top and the bottom.</p>
+  <p class="hub-formula"><span><math><mrow><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mi>a</mi></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mi>b</mi></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>log</mi><mspace width="0.17em"></mspace><mi>a</mi></mrow><mrow><mi>log</mi><mspace width="0.17em"></mspace><mi>b</mi></mrow></mfrac></mrow></math></span></p>
+  <div class="read-example">
+    <p class="read-example__title">Example: change of base</p>
+    <p><math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>30</mn><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>30</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>2</mn></mrow></mfrac></mrow></math> ≈ 4.9069. It should be a little less than 5, because <span class="nb"><math><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>&#x0003D;</mo><mn>32</mn></mrow></math>.</span></p>
+    <p><math><mrow><msub><mi>log</mi><mn>6</mn></msub><mspace width="0.17em"></mspace><mn>100</mn><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>100</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>6</mn></mrow></mfrac></mrow></math> ≈ 2.5702. It should be between 2 and 3, because <math><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>36</mn></mrow></math> and <span class="nb"><math><mrow><msup><mn>6</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>216</mn></mrow></math>.</span></p>
+  </div>
+  <h2 id="graph">Graphs and domain</h2>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 314 314" style="width:314px" role="img" aria-label="The graphs of 2 to the x and log base 2 of x. They are mirror images across the dashed line y equals x. The exponential goes through (0, 1), and the logarithm goes through (1, 0)."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,292.5 L21.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M51.0,292.5 L51.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M81.0,292.5 L81.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M111.0,292.5 L111.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M141.0,292.5 L141.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M171.0,292.5 L171.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M201.0,292.5 L201.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M231.0,292.5 L231.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M261.0,292.5 L261.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M291.0,292.5 L291.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,292.5 L291.0,292.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,262.5 L291.0,262.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,232.5 L291.0,232.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,202.5 L291.0,202.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,172.5 L291.0,172.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,142.5 L291.0,142.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,112.5 L291.0,112.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,82.5 L291.0,82.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,52.5 L291.0,52.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,22.5 L291.0,22.5"/><path class="l thin" d="M12.0,202.5 L301.5,202.5"/><path class="l thin" d="M111.0,301.5 L111.0,12.0"/><path class="l hi" d="M21.0,198.8 L23.8,198.5 L26.6,198.2 L29.4,197.9 L32.3,197.6 L35.1,197.3 L37.9,197.0 L40.7,196.6 L43.5,196.2 L46.3,195.8 L49.2,195.3 L52.0,194.8 L54.8,194.3 L57.6,193.8 L60.4,193.2 L63.2,192.5 L66.1,191.9 L68.9,191.2 L71.7,190.4 L74.5,189.6 L77.3,188.7 L80.1,187.8 L83.0,186.8 L85.8,185.8 L88.6,184.6 L91.4,183.4 L94.2,182.1 L97.0,180.8 L99.9,179.3 L102.7,177.8 L105.5,176.1 L108.3,174.3 L111.1,172.4 L113.9,170.4 L116.7,168.2 L119.6,165.9 L122.4,163.5 L125.2,160.9 L128.0,158.1 L130.8,155.1 L133.6,151.9 L136.5,148.5 L139.3,144.8 L142.1,141.0 L144.9,136.8 L147.7,132.4 L150.5,127.7 L153.4,122.7 L156.2,117.3 L159.0,111.6 L161.8,105.5 L164.6,98.9 L167.4,92.0 L170.3,84.5 L173.1,76.6 L175.9,68.2 L178.7,59.1 L181.5,49.5 L184.3,39.2 L187.2,28.2 L190.0,16.5"/><path class="l " d="M114.8,292.5 L117.8,266.8 L120.8,250.8 L123.9,239.2 L126.9,230.0 L129.9,222.4 L133.0,216.0 L136.0,210.4 L139.0,205.4 L142.1,201.0 L145.1,196.9 L148.2,193.2 L151.2,189.8 L154.2,186.7 L157.3,183.7 L160.3,181.0 L163.4,178.4 L166.4,176.0 L169.4,173.7 L172.5,171.5 L175.5,169.4 L178.5,167.4 L181.6,165.5 L184.6,163.7 L187.7,161.9 L190.7,160.2 L193.7,158.6 L196.8,157.0 L199.8,155.5 L202.8,154.1 L205.9,152.7 L208.9,151.3 L212.0,150.0 L215.0,148.7 L218.0,147.5 L221.1,146.2 L224.1,145.1 L227.1,143.9 L230.2,142.8 L233.2,141.7 L236.2,140.6 L239.3,139.6 L242.3,138.6 L245.4,137.6 L248.4,136.6 L251.4,135.7 L254.5,134.8 L257.5,133.9 L260.6,133.0 L263.6,132.1 L266.6,131.2 L269.7,130.4 L272.7,129.6 L275.7,128.8 L278.8,128.0 L281.8,127.2 L284.9,126.5 L287.9,125.7 L290.9,125.0 L294.0,124.2 L297.0,123.5"/><path class="l dash thin" d="M27.0,286.5 L285.0,28.5"/><circle class="dot" cx="111.0" cy="172.5" r="3.4"/><circle class="dot" cx="141.0" cy="202.5" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="307.5" y="207.5" text-anchor="middle">x</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="123.0" y="15.5" text-anchor="middle">y</text><text x="21.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−3</text><text x="51.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−2</text><text x="81.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−1</text><text x="141.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="171.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="201.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text x="231.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">4</text><text x="261.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">5</text><text x="291.0" y="216.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">6</text><text x="106.0" y="296.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−3</text><text x="106.0" y="266.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−2</text><text x="106.0" y="236.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−1</text><text x="106.0" y="176.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="106.0" y="146.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="106.0" y="116.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text x="106.0" y="86.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">4</text><text x="106.0" y="56.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">5</text><text x="106.0" y="26.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">6</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="151.5" y="60.5" text-anchor="middle">2ˣ</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="267.0" y="161.0" text-anchor="middle">log₂ x</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="82.5" y="167.0" text-anchor="middle">(0, 1)</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="166.5" y="230.0" text-anchor="middle">(1, 0)</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="267.0" y="81.5" text-anchor="middle">y = x</text></svg></div>
+    </div>
+    <figcaption>Each graph is the other one flipped across the line <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>.</span></figcaption>
+  </figure>
+  <p>The graph of <math><mrow><mi>y</mi><mo>&#x0003D;</mo><msub><mi>log</mi><mi>b</mi></msub><mspace width="0.17em"></mspace><mi>x</mi></mrow></math> has a <strong>vertical asymptote</strong> at <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> and goes through (1, 0). Its domain is (0, ∞), because the inside must be positive.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: domain, asymptote and intercept</p>
+    <p>For <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><msub><mi>log</mi><mn>3</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math>,</span> the inside must be positive: <span class="nb"><math><mrow><mi>x</mi><mo>&#x02212;</mo><mn>5</mn><mo>&#x0003E;</mo><mn>0</mn></mrow></math>,</span> so <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003E;</mo><mn>5</mn></mrow></math>.</span> The domain is (5, ∞).</p>
+    <p>The vertical asymptote is where the inside is 0: <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math>.</span></p>
+    <p>The <span class="nb"><math><mrow><mi>x</mi></mrow></math>-intercept</span> is where the inside is 1, because <span class="nb"><math><mrow><msub><mi>log</mi><mn>3</mn></msub><mspace width="0.17em"></mspace><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>.</span> So <math><mrow><mi>x</mi><mo>&#x02212;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math> and <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math>.</span> The point is (6, 0).</p>
+  </div>
+  <h2 id="log-equations">Equations with a logarithm</h2>
+  <p>Switch to exponential form, solve, and check that the inside is positive.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: switch forms</p>
+    <p>Solve <span class="nb"><math><mrow><msub><mi>log</mi><mn>4</mn></msub><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</span></p>
+    <p>Exponential form: <math><mrow><mn>3</mn><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mn>16</mn></mrow></math>.</span> Then <math><mrow><mn>3</mn><mi>x</mi><mo>&#x0003D;</mo><mn>18</mn></mrow></math> and <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math>.</span></p>
+    <p>Check: the inside is 3(6) − 2 = 16, which is positive.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: a natural logarithm</p>
+    <p>Solve <span class="nb"><math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mi>x</mi><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math>.</span> Exponential form is <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>1.5</mn></mrow></msup></mrow></math> ≈ 4.4817.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: when the base is missing</p>
+    <p>Solve <span class="nb"><math><mrow><msub><mi>log</mi><mi>x</mi></msub><mspace width="0.17em"></mspace><mn>36</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</span> Exponential form is <span class="nb"><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>36</mn></mrow></math>,</span> so <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math> or <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></math>.</span></p>
+    <p>A base must be positive, so the only answer is 6.</p>
+  </div>
+  <h2 id="exp-equations">Equations with a variable in the exponent</h2>
+  <p>First see whether both sides can be powers of the same base. If they can, the exponents are equal.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: the same base</p>
+    <p>Solve <span class="nb"><math><mrow><msup><mn>4</mn><mi>x</mi></msup><mo>&#x0003D;</mo><mn>64</mn></mrow></math>.</span> Since <span class="nb"><math><mrow><mn>64</mn><mo>&#x0003D;</mo><msup><mn>4</mn><mn>3</mn></msup></mrow></math>,</span> <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math>.</span></p>
+  </div>
+  <p>If not, get the exponential part alone, and then switch to logarithmic form.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: use a logarithm</p>
+    <p>Solve <math><mrow><msup><mn>2</mn><mi>x</mi></msup><mo>&#x0003D;</mo><mn>25</mn></mrow></math> to four decimal places.</p>
+    <p><math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>25</mn></mrow></math> <math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>25</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>2</mn></mrow></mfrac></mrow></math> ≈ 4.6439.</p>
+    <p>That makes sense, because <math><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>&#x0003D;</mo><mn>16</mn></mrow></math> and <span class="nb"><math><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>&#x0003D;</mo><mn>32</mn></mrow></math>.</span></p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: get the exponential alone</p>
+    <p>Solve <span class="nb"><math><mrow><mn>5</mn><mo>&#x000B7;</mo><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mn>60</mn></mrow></math>.</span></p>
+    <p>Divide by 5: <span class="nb"><math><mrow><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mn>12</mn></mrow></math>.</span> You can’t multiply 5 and 3 first.</p>
+    <p>Logarithmic form: <math><mrow><mn>2</mn><mi>x</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>12</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>3</mn></mrow></mfrac></mrow></math> ≈ 2.2619, so <math><mrow><mi>x</mi></mrow></math> ≈ 1.1309.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: base e</p>
+    <p>Solve <span class="nb"><math><mrow><msup><mi>e</mi><mrow><mi>x</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mn>9</mn></mrow></math>.</span></p>
+    <p>Logarithmic form: <span class="nb"><math><mrow><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><mi>ln</mi><mspace width="0.17em"></mspace><mn>9</mn></mrow></math>,</span> so <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>ln</mi><mspace width="0.17em"></mspace><mn>9</mn></mrow></math> ≈ 4.1972.</p>
+  </div>
+  <h3>How long will it take?</h3>
+  <div class="read-example">
+    <p class="read-example__title">Example: a savings goal</p>
+    <p>&#36;7500 is invested at 4% compounded continuously. When will it reach &#36;10,000?</p>
+    <p><span class="nb"><math><mrow><mn>7500</mn><msup><mi>e</mi><mrow><mn>0.04</mn><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mn>10,000</mn></mrow></math>.</span> Divide by 7500: <span class="nb"><math><mrow><msup><mi>e</mi><mrow><mn>0.04</mn><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>.</span></p>
+    <p>Logarithmic form: <span class="nb"><math><mrow><mn>0.04</mn><mi>t</mi><mo>&#x0003D;</mo><mi>ln</mi><mspace width="0.17em"></mspace><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>,</span> so <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo lspace="0" rspace="0">/</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>0.04</mn></mrow></mfrac></mrow></math> ≈ 7.19 years.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: doubling</p>
+    <p>A value grows 6% each year. How long does it take to double?</p>
+    <p>Twice the starting amount means <span class="nb"><math><mrow><msup><mn>1.06</mn><mi>t</mi></msup><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</span></p>
+    <p><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>2</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>1.06</mn></mrow></mfrac></mrow></math> ≈ 11.9 years. The starting amount does not matter.</p>
+  </div>
+  <h2 id="mistakes">Watch out for these</h2>
+  <ul>
+    <li>Mixing up the base and the result. In <span class="nb"><math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>8</mn><mo>&#x0003D;</mo><mn>3</mn></mrow></math>,</span> the base is 2.</li>
+    <li>Dividing in the wrong order. <math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>30</mn></mrow></math> is <span class="nb"><math><mrow><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>30</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>2</mn></mrow></mfrac></mrow></math>,</span> with the base on the bottom.</li>
+    <li>Writing <math><mrow><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>30</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>2</mn></mrow></mfrac></mrow></math> as <span class="nb"><math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>15</mn></mrow></math>.</span> You can’t cancel inside a logarithm.</li>
+    <li>Taking the logarithm before the exponential part is alone.</li>
+    <li>Keeping an answer that makes the inside zero or negative.</li>
+    <li>Rounding in the middle. Type the whole expression at once, or use your calculator’s stored value.</li>
+  </ul>
+  <h2 id="check">Check yourself</h2>
+  <p>Try each one on paper, then open it to see the answer.</p>
+  <div class="hub-practice">
+    <details><summary>1. Write <math><mrow><msup><mn>5</mn><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math> in logarithmic form, and <math><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"></mspace><mn>128</mn><mo>&#x0003D;</mo><mn>7</mn></mrow></math> in exponential form.</summary>
+      <p><math><mrow><msub><mi>log</mi><mn>5</mn></msub><mspace width="0.17em"></mspace><mn>0.2</mn><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></math> and <math><mrow><msup><mn>2</mn><mn>7</mn></msup><mo>&#x0003D;</mo><mn>128</mn></mrow></math></p>
+    </details>
+    <details><summary>2. Find <span class="nb"><math><mrow><msub><mi>log</mi><mn>4</mn></msub><mspace width="0.17em"></mspace><mn>16</mn></mrow></math>,</span> <math><mrow><mi>log</mi><mspace width="0.17em"></mspace><mn>0.1</mn></mrow></math> and <math><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>1</mn></mrow></math> without a calculator.</summary>
+      <p>2, −1 and 0</p>
+    </details>
+    <details><summary>3. Find <math><mrow><msub><mi>log</mi><mn>5</mn></msub><mspace width="0.17em"></mspace><mn>60</mn></mrow></math> to four decimal places.</summary>
+      <p><math><mrow><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>60</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>5</mn></mrow></mfrac></mrow></math> ≈ 2.5440</p>
+    </details>
+    <details><summary>4. Find the domain and the vertical asymptote of <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</span></summary>
+      <p><span class="nb"><math><mrow><mi>x</mi><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003E;</mo><mn>0</mn></mrow></math>,</span> so the domain is (−4, ∞). The asymptote is <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></math>.</span></p>
+    </details>
+    <details><summary>5. Solve <span class="nb"><math><mrow><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>5</mn></mrow></math>.</span></summary>
+      <p><math><mrow><mi>x</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><msup><mn>2</mn><mn>5</mn></msup></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mn>32</mn></mrow></math>,</span> so <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>33</mn></mrow></math>.</span></p>
+    </details>
+    <details><summary>6. Solve <math><mrow><msup><mn>6</mn><mi>x</mi></msup><mo>&#x0003D;</mo><mn>75</mn></mrow></math> to four decimal places.</summary>
+      <p><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>75</mn></mrow><mrow><mi>ln</mi><mspace width="0.17em"></mspace><mn>6</mn></mrow></mfrac></mrow></math> ≈ 2.4096</p>
+    </details>
+    <details><summary>7. Solve <math><mrow><mn>4</mn><msup><mi>e</mi><mrow><mn>0.5</mn><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mn>28</mn></mrow></math> to four decimal places.</summary>
+      <p><span class="nb"><math><mrow><msup><mi>e</mi><mrow><mn>0.5</mn><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mn>7</mn></mrow></math>,</span> so <math><mrow><mn>0.5</mn><mi>x</mi><mo>&#x0003D;</mo><mi>ln</mi><mspace width="0.17em"></mspace><mn>7</mn></mrow></math> and <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mi>ln</mi><mspace width="0.17em"></mspace><mn>7</mn></mrow></math> ≈ 3.8918.</p>
+    </details>
+  </div>
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href="/slides/Math130Unit2B.html">Slides: Logarithmic functions</a></li>
+    <li><a href="/pdfs/130ExpLogNotes_2026-10-02.pdf">Notes: From exponentials to logarithms (PDF)</a></li>
+    <li><a href="/130Test2.html">Unit 2 lesson and practice</a></li>
+    <li><a href="https://www.youtube.com/watch?v=-ZQvz4bc2Eg">Video: Converting between logs and exponentials</a></li>
+    <li><a href="https://www.youtube.com/watch?v=3Rf8KEhY0ts">Video: Change of base</a></li>
+    <li><a href="https://www.youtube.com/watch?v=fnhFneOz6n8">Video: Solving exponential equations with logs</a></li>
+    <li>Earlier reading: <a href="/courses/math130-exponential-functions.html">Exponential functions and interest</a></li>
+    <li>Next reading: <a href="/courses/math130-polygons.html">Angles and polygons</a></li>
+  </ul>
+</main>
