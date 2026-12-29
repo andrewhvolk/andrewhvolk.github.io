@@ -1,0 +1,187 @@
+---
+layout: hub
+title: "Climb, Descent and Bearings | MATH 130 | Prof. Volk's Office"
+og_title: "MATH 130: Climb, Descent and Bearings"
+description: "Reading for MATH 130: angles of elevation and depression, climb and descent, bearings, and the distance and bearing back to an airport, with worked examples."
+---
+{% comment %}
+  Canvas and the course page link to this page, so do not rename the file.
+{% endcomment %}
+{% include reading-style.html %}
+<a class="hub-back" href="/courses/math130.html">{% include hub-icon.html name="back" %} MATH 130</a>
+
+<main id="main-content" class="hub-prose hub-doc">
+  <p class="hub-kicker">MATH 130 · Reading</p>
+  <h1 class="hub-title">Climb, descent and bearings</h1>
+  <p>Pilots use right triangles all the time: how long a climb will take, how much altitude a descent loses, and how to get back to the airport. Almost every problem in this reading starts the same way. Draw a right triangle, label what you know, and choose sine, cosine or tangent. Keep your calculator in <strong>degree mode</strong>.</p>
+  <ul>
+    <li><a href="#steps">A plan for any word problem</a></li>
+    <li><a href="#depression">Looking up and looking down</a></li>
+    <li><a href="#climb">Climb and descent</a></li>
+    <li><a href="#bearings">Bearings</a></li>
+    <li><a href="#components">How far north, south, east or west</a></li>
+    <li><a href="#back">Finding the way back</a></li>
+    <li><a href="#check">Check yourself</a></li>
+  </ul>
+  <h2 id="steps">A plan for any word problem</h2>
+  <ol>
+    <li>Draw the picture, and find the right angle.</li>
+    <li>Label the sides and angles you know. Put a letter on what you want.</li>
+    <li>Choose the ratio that has both the side you know and the side you want.</li>
+    <li>Solve, and round only at the end.</li>
+    <li>Check that the answer makes sense and has the right units.</li>
+  </ol>
+  <p>If you need a refresher on choosing a ratio, see <a href="/courses/math130-right-triangle-trig.html">Angles and right triangle trigonometry</a>.</p>
+  <h2 id="depression">Looking up and looking down</h2>
+  <p>An <strong>angle of elevation</strong> is how far you look <em>up</em> from level. An <strong>angle of depression</strong> is how far you look <em>down</em> from level. Both are measured from a horizontal line, never from a vertical one.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 393 183" style="width:393px" role="img" aria-label="A plane is above and to the right of a point on the ground. The angle of depression, measured down from a level line at the plane, equals the angle of elevation, measured up from the ground."><path class="l fill" d="M36.0,153.0 L306.0,153.0 L306.0,33.0 Z"/><path class="l dash" d="M306.0,33.0 L72.0,33.0"/><path class="l thin" d="M293.4,153.0 L293.4,140.4 L306.0,140.4"/><path class="l hi" d="M237.0,33.0 A69.0,69.0 0 0 0 242.9,61.0"/><path class="l hi" d="M105.0,153.0 A69.0,69.0 0 0 0 99.1,125.0"/><circle class="dot" cx="36.0" cy="153.0" r="3.4"/><circle class="dot" cx="306.0" cy="33.0" r="3.4"/><text class="hi" x="126.0" y="65.9" text-anchor="middle">angle of depression</text><text class="hi" x="112.5" y="145.4" text-anchor="start">angle of elevation</text><text x="309.0" y="21.5" text-anchor="middle">plane</text><text x="36.0" y="176.0" text-anchor="middle">ground</text><text x="313.5" y="98.0" text-anchor="start">altitude</text></svg></div>
+    </div>
+    <figcaption>The two level lines are parallel, so the two blue angles are equal.</figcaption>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: angle of depression</p>
+    <p>A plane is 6000 ft above the ground. The pilot sees the end of the runway at an angle of depression of 8°. How far away is the runway, measured along the ground?</p>
+    <p>The altitude is opposite the 8° angle, and the ground distance is adjacent to it. Use tangent.</p>
+    <p><span class="nb"><math><mrow><mi>tan</mi><mspace width="0.17em"></mspace><mn>8°</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>6000</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>,</span> so <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>6000</mn></mrow><mrow><mi>tan</mi><mspace width="0.17em"></mspace><mn>8°</mn></mrow></mfrac></mrow></math> ≈ 42,692 ft. Divide by 5280 to get about 8.1 miles.</p>
+  </div>
+  <h2 id="climb">Climb and descent</h2>
+  <p>When a plane climbs or descends, its airspeed is measured along the path it flies. So the distance it flies is the <strong>slanted</strong> side of the triangle, the hypotenuse.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 403 181" style="width:403px" role="img" aria-label="A right triangle for a climb. The hypotenuse is the distance flown, which is rate times time. The side opposite the climb angle is the change in altitude, and the adjacent side is the ground distance."><path class="l fill" d="M32,147.2 L320,147.2 L320,42.4 Z"/><path class="l thin" d="M307.2,147.2 L307.2,134.4 L320.0,134.4"/><path class="l hi" d="M92.8,147.2 A60.8,60.8 0 0 0 89.1,126.4"/><text class="hi" x="100.8" y="140.7" text-anchor="start">angle</text><text x="166.4" y="83.4" text-anchor="end">distance flown = rt</text><text x="176.0" y="169.8" text-anchor="middle">ground distance</text><text x="326.4" y="94.0" text-anchor="start">change in</text><text x="326.4" y="111.0" text-anchor="start">altitude</text></svg></div>
+    </div>
+    <figcaption>The same triangle works for a descent. Just turn it over.</figcaption>
+  </figure>
+  <p class="hub-formula"><span>Distance flown: <math><mrow><mi>d</mi><mo>&#x0003D;</mo><mi>r</mi><mi>t</mi></mrow></math></span><span>Change in altitude: <math><mrow><mi>d</mi><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mi>&#x003B8;</mi></mrow></math></span><span>Ground distance: <math><mrow><mi>d</mi><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mi>&#x003B8;</mi></mrow></math></span></p>
+  <p>The rate and the time have to match. If the speed is in miles per hour, the time has to be in hours, so divide minutes by 60.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: time to climb</p>
+    <p>A plane climbs at an angle of 8° at an average speed of 240 mph. How many minutes does it take to gain 3 miles of altitude?</p>
+    <p><span class="nb"><math><mrow><mi>sin</mi><mspace width="0.17em"></mspace><mn>8°</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math>,</span> so <math><mrow><mi>d</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>sin</mi><mspace width="0.17em"></mspace><mn>8°</mn></mrow></mfrac></mrow></math> ≈ 21.56 miles along the flight path.</p>
+    <p><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>21.56</mn></mrow><mrow><mn>240</mn></mrow></mfrac></mrow></math> ≈ 0.0898 hour. Multiply by 60 to get about 5.4 minutes.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: altitude lost</p>
+    <p>A plane descends at an angle of 5° at an average speed of 180 mph. How much altitude does it lose in 7 minutes?</p>
+    <p>Time in hours: <span class="nb"><math><mrow><mfrac><mrow><mn>7</mn></mrow><mrow><mn>60</mn></mrow></mfrac></mrow></math>.</span> Distance flown: <math><mrow><mn>180</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>21</mn></mrow></math> miles.</p>
+    <p>Altitude lost: <math><mrow><mn>21</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>5°</mn></mrow></math> ≈ 1.8 miles.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: feet per minute</p>
+    <p>A plane leaves the runway at a 7° angle with an airspeed of 6500 feet per minute. What is its altitude after 2 minutes?</p>
+    <p>It flies 6500(2) = 13,000 ft. The speed is already per minute, so there is nothing to convert.</p>
+    <p>Altitude: <math><mrow><mn>13,000</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>7°</mn></mrow></math> ≈ 1584 ft.</p>
+  </div>
+  <h2 id="bearings">Bearings</h2>
+  <p>A <strong>bearing</strong> gives a direction. There are two common ways to write one.</p>
+  <ul>
+    <li>A <strong>compass bearing</strong> is one number from 0° to 360°. Start at north and turn clockwise. East is 90°, south is 180°, and west is 270°.</li>
+    <li>A <strong>quadrant bearing</strong>, such as S 28° E, starts at north or south and turns toward east or west. S 28° E means to face south and turn 28° toward the east.</li>
+  </ul>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 215 215" style="width:215px" role="img" aria-label="A compass with north at the top. The direction is 28 degrees from south toward east."><path class="l thin" d="M20.3,107.3 L194.3,107.3"/><path class="l thin" d="M107.3,194.3 L107.3,20.3"/><path class="l hi" d="M107.3,107.3 L140.8,170.3"/><path d="M146.0,180.0 L136.4,172.6 L145.2,167.9 Z" style="fill:var(--hub-accent);stroke:none"/><path class="l hi" d="M107.3,146.7 A39.4,39.4 0 0 0 125.8,142.1"/><circle class="dot" cx="107.3" cy="107.3" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="107.3" y="15.4" text-anchor="middle">N</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="204.7" y="112.3" text-anchor="middle">E</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="107.3" y="209.2" text-anchor="middle">S</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="9.9" y="112.3" text-anchor="middle">W</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="90.7" y="166.7" text-anchor="middle">28°</text></svg><p>S 28° E, or 152°</p></div>
+      <div><svg viewBox="0 0 215 215" style="width:215px" role="img" aria-label="A compass with north at the top. The direction is 75 degrees from north toward west."><path class="l thin" d="M20.3,107.3 L194.3,107.3"/><path class="l thin" d="M107.3,194.3 L107.3,20.3"/><path class="l hi" d="M107.3,107.3 L38.3,88.8"/><path d="M27.7,86.0 L39.6,84.0 L37.0,93.7 Z" style="fill:var(--hub-accent);stroke:none"/><path class="l hi" d="M107.3,67.9 A39.4,39.4 0 0 0 69.2,97.1"/><circle class="dot" cx="107.3" cy="107.3" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="107.3" y="15.4" text-anchor="middle">N</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="204.7" y="112.3" text-anchor="middle">E</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="107.3" y="209.2" text-anchor="middle">S</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="9.9" y="112.3" text-anchor="middle">W</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="73.1" y="66.9" text-anchor="middle">75°</text></svg><p>N 75° W, or 285°</p></div>
+    </div>
+    <figcaption>A quadrant bearing is always measured from the north-south line.</figcaption>
+  </figure>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>From one form to the other</caption><thead><tr><th scope="col">Quadrant bearing</th><th scope="col">Compass bearing</th></tr></thead><tbody>
+    <tr><td>N <math><mrow><mi>&#x003B8;</mi></mrow></math> E</td><td><math><mrow><mi>&#x003B8;</mi></mrow></math></td></tr>
+    <tr><td>S <math><mrow><mi>&#x003B8;</mi></mrow></math> E</td><td><math><mrow><mn>180°</mn><mo>&#x02212;</mo><mi>&#x003B8;</mi></mrow></math></td></tr>
+    <tr><td>S <math><mrow><mi>&#x003B8;</mi></mrow></math> W</td><td><math><mrow><mn>180°</mn><mo>&#x0002B;</mo><mi>&#x003B8;</mi></mrow></math></td></tr>
+    <tr><td>N <math><mrow><mi>&#x003B8;</mi></mrow></math> W</td><td><math><mrow><mn>360°</mn><mo>&#x02212;</mo><mi>&#x003B8;</mi></mrow></math></td></tr>
+  </tbody></table></div>
+  <div class="read-example">
+    <p class="read-example__title">Example: change the form</p>
+    <p>215° is 35° past south, turning toward west. It is S 35° W.</p>
+    <p>N 20° W is 20° short of a full turn. It is 360° − 20° = 340°.</p>
+  </div>
+  <h2 id="components">How far north, south, east or west</h2>
+  <p>A flight on a bearing makes a right triangle. One leg runs north or south, and the other runs east or west. The distance flown is the hypotenuse.</p>
+  <p class="hub-formula"><span>North or south: <math><mrow><mi>d</mi><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mi>&#x003B8;</mi></mrow></math></span><span>East or west: <math><mrow><mi>d</mi><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mi>&#x003B8;</mi></mrow></math></span><span>Here <math><mrow><mi>&#x003B8;</mi></mrow></math> is the angle in the quadrant bearing.</span></p>
+  <p>Why does cosine go with north and south? The angle is measured from the north-south line, so the north-south leg is <em>adjacent</em> to it. If you draw the triangle, you don’t have to memorize this.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a quadrant bearing</p>
+    <p>A plane flies at 240 knots on a bearing of S 28° E for 1.5 hours. How far south and how far east does it go?</p>
+    <p>A knot is one nautical mile per hour, so the distance is 240(1.5) = 360 nautical miles.</p>
+    <p>South: <math><mrow><mn>360</mn><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mn>28°</mn></mrow></math> ≈ 318 nautical miles. East: <math><mrow><mn>360</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>28°</mn></mrow></math> ≈ 169 nautical miles.</p>
+    <p>Check: <math><mrow><msqrt><mrow><msup><mn>318</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>169</mn><mn>2</mn></msup></mrow></msqrt></mrow></math> ≈ 360.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: a compass bearing</p>
+    <p>A plane flies 130 miles on a bearing of 285°. How far north and how far west does it go?</p>
+    <p>285° is between west and north. It is 360° − 285° = 75° from north, so it is N 75° W.</p>
+    <p>North: <math><mrow><mn>130</mn><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mn>75°</mn></mrow></math> ≈ 33.6 miles. West: <math><mrow><mn>130</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>75°</mn></mrow></math> ≈ 125.6 miles.</p>
+    <p>The direction is mostly west, so the west leg should be the longer one, and it is.</p>
+  </div>
+  <h2 id="back">Finding the way back</h2>
+  <p>Now you know the two legs and want the distance and the bearing. Use the Pythagorean theorem for the distance and an inverse tangent for the angle.</p>
+  <p class="hub-formula"><span>Angle from the north-south line: <math><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><msup><mi>tan</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mtext>east-west&#x000A0;leg</mtext></mrow><mrow><mtext>north-south&#x000A0;leg</mtext></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></span></p>
+  <p>Then name the two directions. To go back, <strong>reverse both of them</strong>. If you flew south and east, the way home is north and west.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 274 276" style="width:274px" role="img" aria-label="A plane leaves an airport, flies 240 miles south, and then 160 miles east. A dashed arrow points from the plane back to the airport. The angle at the plane between north and the way back is 33.7 degrees."><path class="l dash thin" d="M204.2,246.6 L204.2,81.0"/><path class="l " d="M57.0,25.8 L57.0,235.6"/><path d="M57.0,246.6 L52.0,235.6 L62.0,235.6 Z" style="fill:var(--hub-text);stroke:none"/><path class="l " d="M57.0,246.6 L193.2,246.6"/><path d="M204.2,246.6 L193.2,251.6 L193.2,241.6 Z" style="fill:var(--hub-text);stroke:none"/><path class="l hi" d="M204.2,246.6 L63.1,35.0"/><path d="M57.0,25.8 L67.3,32.2 L58.9,37.7 Z" style="fill:var(--hub-accent);stroke:none"/><path class="l hi" d="M204.2,178.5 A68.1,68.1 0 0 0 166.5,189.9"/><path class="l thin" d="M57.0,234.6 L69.0,234.6 L69.0,246.6"/><circle class="dot" cx="57.0" cy="25.8" r="3.4"/><circle class="dot" cx="204.2" cy="246.6" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="57.0" y="17.0" text-anchor="middle">airport</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="49.7" y="141.2" text-anchor="end">240 mi</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="130.6" y="271.8" text-anchor="middle">160 mi</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="204.2" y="75.8" text-anchor="middle">N</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="211.6" y="266.3" text-anchor="start">plane</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="184.9" y="165.6" text-anchor="middle">θ</text></svg></div>
+    </div>
+    <figcaption>The angle is measured at the plane, from north.</figcaption>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: distance and bearing back</p>
+    <p>A plane flies south for 1.5 hours and then east for 1 hour, at 160 mph the whole way. Find the distance and the bearing back to the airport.</p>
+    <p>The legs are 160(1.5) = 240 miles south and 160(1) = 160 miles east.</p>
+    <p>Distance: <math><mrow><msqrt><mrow><msup><mn>240</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>160</mn><mn>2</mn></msup></mrow></msqrt></mrow></math> ≈ 288.4 miles.</p>
+    <p>Angle: <math><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><msup><mi>tan</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>160</mn></mrow><mrow><mn>240</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math> ≈ 33.7°.</p>
+    <p>The way back is north and west, so the bearing is N 33.7° W. As a compass bearing, it is 360° − 33.7° = 326.3°.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: from where you are</p>
+    <p>You are 36 miles east and 15 miles south of an airport. Find the distance and the bearing to the airport.</p>
+    <p>Distance: <math><mrow><msqrt><mrow><msup><mn>36</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>15</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>39</mn></mrow></math> miles. Angle: <math><mrow><msup><mi>tan</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>36</mn></mrow><mrow><mn>15</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math> ≈ 67.4°.</p>
+    <p>You are east and south of it, so it is west and north of you. The bearing is N 67.4° W.</p>
+  </div>
+  <h2 id="mistakes">Watch out for these</h2>
+  <ul>
+    <li>Treating the airspeed as the speed straight up. The distance flown is the hypotenuse.</li>
+    <li>Using minutes with miles per hour. Divide the minutes by 60 first.</li>
+    <li>Stopping at the distance when the question asks for the time or the altitude.</li>
+    <li>Swapping sine and cosine on a bearing. The angle touches the north-south leg, so that leg uses cosine.</li>
+    <li>Measuring a bearing from the east-west line. If your angle is from east or west, subtract it from 90°.</li>
+    <li>Giving the bearing you flew out on instead of the bearing back.</li>
+    <li>Leaving the letters off. “33.7°” alone does not say which way to go.</li>
+  </ul>
+  <h2 id="check">Check yourself</h2>
+  <p>Try each one on paper, then open it to see the answer.</p>
+  <div class="hub-practice">
+    <details><summary>1. Write 118° as a quadrant bearing, and N 35° W as a compass bearing.</summary>
+      <p>S 62° E and 325°</p>
+    </details>
+    <details><summary>2. From a control tower, the angle of depression to a plane on the ground is 11°. The controller’s eyes are 150 ft up. How far is the plane from the base of the tower?</summary>
+      <p><math><mrow><mfrac><mrow><mn>150</mn></mrow><mrow><mi>tan</mi><mspace width="0.17em"></mspace><mn>11°</mn></mrow></mfrac></mrow></math> ≈ 771.7 ft</p>
+    </details>
+    <details><summary>3. A plane climbs at 6° at an average speed of 210 mph. How many minutes does it take to gain 2 miles of altitude? Round to one decimal place.</summary>
+      <p><math><mrow><mi>d</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>sin</mi><mspace width="0.17em"></mspace><mn>6°</mn></mrow></mfrac></mrow></math> ≈ 19.13 miles, and <math><mrow><mfrac><mrow><mn>19.13</mn></mrow><mrow><mn>210</mn></mrow></mfrac><mo>&#x000B7;</mo><mn>60</mn></mrow></math> ≈ 5.5 minutes.</p>
+    </details>
+    <details><summary>4. A plane descends at 3° at an average speed of 300 mph. How much altitude does it lose in 5 minutes? Round to the nearest tenth of a mile.</summary>
+      <p>It flies <math><mrow><mn>300</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>25</mn></mrow></math> miles, so it loses <math><mrow><mn>25</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>3°</mn></mrow></math> ≈ 1.3 miles.</p>
+    </details>
+    <details><summary>5. A plane flies at 220 knots on a bearing of N 64° E for 2.5 hours. How far north and how far east does it go? Round to the nearest nautical mile.</summary>
+      <p>It flies 550 nautical miles. North: <math><mrow><mn>550</mn><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mn>64°</mn></mrow></math> ≈ 241. East: <math><mrow><mn>550</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>64°</mn></mrow></math> ≈ 494.</p>
+    </details>
+    <details><summary>6. A plane flies 90 miles on a bearing of 200°. How far south and how far west does it go? Round to one decimal place.</summary>
+      <p>200° is S 20° W. South: <math><mrow><mn>90</mn><mspace width="0.17em"></mspace><mi>cos</mi><mspace width="0.17em"></mspace><mn>20°</mn></mrow></math> ≈ 84.6 miles. West: <math><mrow><mn>90</mn><mspace width="0.17em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>20°</mn></mrow></math> ≈ 30.8 miles.</p>
+    </details>
+    <details><summary>7. You are 12 miles west and 35 miles south of an airport. Find the distance and the bearing to it.</summary>
+      <p>The distance is 37 miles. <math><mrow><msup><mi>tan</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>35</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math> ≈ 18.9°, and the airport is north and east of you, so the bearing is N 18.9° E.</p>
+    </details>
+  </div>
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href="/slides/Math130Unit3C.html">Slides: Right triangle applications</a></li>
+    <li><a href="/pdfs/math130-aviation-quiz-practice.pdf">Practice: Aviation problems with worked answers (PDF)</a></li>
+    <li><a href="/SkyhawkTrig.html">Review game: Skyhawk</a></li>
+    <li><a href="/130Test3.html">Unit 3 lesson and practice</a></li>
+    <li>Earlier reading: <a href="/courses/math130-reference-angles.html">Reference angles and trig equations</a></li>
+    <li>Next reading: <a href="/courses/math130-vectors.html">Vectors</a></li>
+  </ul>
+</main>
