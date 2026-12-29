@@ -1,8 +1,11 @@
 {% comment %} Styles for the MATH 130 readings: figures and worked examples. {% endcomment %}
 <style>
   .hub-doc h3 { margin-top: 10px; font-size: 1.125rem; }
+  .hub-doc msqrt > *:first-child, .hub-doc mroot > *:first-child { padding-top: 0.13em; }
+  .hub-doc .nb { white-space: nowrap; }
   .hub-doc math { font-size: 1.08em; }
-  .hub-doc ol { padding-left: 1.4em; font-size: 1.0625rem; }
+  .hub-doc ol { margin: 0; padding-left: 1.4em; font-size: 1.0625rem; }
+  .hub-doc ol li + li { margin-top: 6px; }
   .read-fig { margin: 6px 0; padding: 16px; background: var(--hub-surface); border: 1px solid var(--hub-border); border-radius: var(--hub-radius); }
   .read-fig__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 34px; }
   .read-fig__row > div { flex: 0 1 auto; min-width: 0; text-align: center; }
@@ -24,7 +27,7 @@
   .hub-prose .read-example p:last-child { margin-bottom: 0; }
   .hub-prose .read-example .read-example__title { font-weight: 600; }
   @media print {
-    .read-fig, .read-example, .hub-formula, .hub-practice details { break-inside: avoid; }
+    .read-fig, .read-example, .hub-formula, .hub-table-wrap, .hub-practice details { break-inside: avoid; }
     .hub-doc h2, .hub-doc h3 { break-after: avoid; }
   }
 </style>
