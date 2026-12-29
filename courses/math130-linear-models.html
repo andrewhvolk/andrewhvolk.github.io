@@ -1,0 +1,168 @@
+---
+layout: hub
+title: "Linear Models | MATH 130 | Prof. Volk's Office"
+og_title: "MATH 130: Linear Models"
+description: "Reading for MATH 130: writing and using linear models, two data points, comparing plans, and reading a line from a graph, with worked examples."
+---
+{% comment %}
+  Canvas and the course page link to this page, so do not rename the file.
+{% endcomment %}
+{% include reading-style.html %}
+<a class="hub-back" href="/courses/math130.html">{% include hub-icon.html name="back" %} MATH 130</a>
+
+<main id="main-content" class="hub-prose hub-doc">
+  <p class="hub-kicker">MATH 130 · Reading</p>
+  <h1 class="hub-title">Linear models</h1>
+  <p>Many real things change at a steady rate: fuel burning, an airplane climbing, a bill that grows by the hour. A line describes all of them. This reading shows how to write that line, what its parts mean, and how to use it to answer questions. Work each example along with the reading.</p>
+  <ul>
+    <li><a href="#models">What a linear model is</a></li>
+    <li><a href="#start">A starting amount and a rate</a></li>
+    <li><a href="#points">Two data points</a></li>
+    <li><a href="#tables">Is it linear?</a></li>
+    <li><a href="#compare">Comparing two plans</a></li>
+    <li><a href="#lines">Two more line skills</a></li>
+    <li><a href="#check">Check yourself</a></li>
+  </ul>
+  <h2 id="models">What a linear model is</h2>
+  <p>A <strong>model</strong> is an equation that describes something real. If an amount goes up or down by the same number each time, the model is a line.</p>
+  <p class="hub-formula"><span>amount = (rate) × (input) + (starting amount)</span><span><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>m</mi><mi>x</mi><mo>&#x0002B;</mo><mi>b</mi></mrow></math></span></p>
+  <ul>
+    <li>The slope <math><mrow><mi>m</mi></mrow></math> is the <strong>rate</strong>. Its units are the units of <math><mrow><mi>y</mi></mrow></math> per one unit of <span class="nb"><math><mrow><mi>x</mi></mrow></math>,</span> like gallons per hour. It is negative if the amount goes down.</li>
+    <li>The number <math><mrow><mi>b</mi></mrow></math> is the <strong>starting amount</strong>, the value of <math><mrow><mi>y</mi></mrow></math> when <math><mrow><mi>x</mi></mrow></math> is 0.</li>
+  </ul>
+  <p>Pick letters that remind you what they stand for, such as <math><mrow><mi>t</mi></mrow></math> for time and <math><mrow><mi>C</mi></mrow></math> for cost.</p>
+  <h2 id="start">A starting amount and a rate</h2>
+  <div class="read-example">
+    <p class="read-example__title">Example: fuel in the tanks</p>
+    <p>An airplane takes off with 53 gallons of fuel and burns 8.5 gallons per hour. Write a model for the fuel left after <math><mrow><mi>t</mi></mrow></math> hours.</p>
+    <p>It starts at 53 and goes down 8.5 each hour: <span class="nb"><math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8.5</mn><mi>t</mi><mo>&#x0002B;</mo><mn>53</mn></mrow></math>.</span></p>
+    <p><strong>How much is left after 3 hours?</strong> Put in <span class="nb"><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math>:</span> <math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8.5</mn><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>53</mn></mrow></math> = 27.5 gallons.</p>
+    <p><strong>When are 19 gallons left?</strong> Set <span class="nb"><math><mrow><mi>F</mi><mo>&#x0003D;</mo><mn>19</mn></mrow></math>:</span> <span class="nb"><math><mrow><mn>19</mn><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8.5</mn><mi>t</mi><mo>&#x0002B;</mo><mn>53</mn></mrow></math>,</span> so <math><mrow><mo>&#x02212;</mo><mn>34</mn><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8.5</mn><mi>t</mi></mrow></math> and <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> hours.</p>
+  </div>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 378 264" style="width:378px" role="img" aria-label="A line that starts at 53 gallons and goes down. It passes through 27.5 gallons at 3 hours and 19 gallons at 4 hours, and it reaches 0 a little after 6 hours."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L62.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M103.4,220.0 L103.4,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M144.9,220.0 L144.9,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M186.3,220.0 L186.3,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M227.7,220.0 L227.7,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M269.1,220.0 L269.1,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M310.6,220.0 L310.6,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M352.0,220.0 L352.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L352.0,220.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,188.3 L352.0,188.3"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,156.7 L352.0,156.7"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,125.0 L352.0,125.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,93.3 L352.0,93.3"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,61.7 L352.0,61.7"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,30.0 L352.0,30.0"/><path class="l thin" d="M62.0,220.0 L360,220.0"/><path class="l thin" d="M62.0,220.0 L62.0,22"/><path class="l hi" d="M62.0,52.2 L320.3,220.0"/><circle class="dot" cx="62.0" cy="52.2" r="3.4"/><circle class="dot" cx="186.3" cy="132.9" r="3.4"/><circle class="dot" cx="227.7" cy="159.8" r="3.4"/><text x="62.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="103.4" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">1</text><text x="144.9" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">2</text><text x="186.3" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">3</text><text x="227.7" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">4</text><text x="269.1" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">5</text><text x="310.6" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">6</text><text x="352.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">7</text><text x="56.0" y="224.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="56.0" y="192.3" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">10</text><text x="56.0" y="160.7" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">20</text><text x="56.0" y="129.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">30</text><text x="56.0" y="97.3" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">40</text><text x="56.0" y="65.7" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">50</text><text x="56.0" y="34.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">60</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="207.0" y="261" text-anchor="middle">hours, t</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="62" y="15" text-anchor="middle">gallons, F</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="194.3" y="128.9" text-anchor="start">(3, 27.5)</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="235.7" y="155.8" text-anchor="start">(4, 19)</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="71.0" y="48.2" text-anchor="start">(0, 53)</text></svg></div>
+    </div>
+  </figure>
+  <p>Notice the two kinds of questions. If you know the input, put it in and calculate. If you know the output, set the model equal to it and solve.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a rental bill</p>
+    <p>A flying club charges &#36;160 per hour plus a flat fee of &#36;45. Write a model for the cost of <math><mrow><mi>h</mi></mrow></math> hours.</p>
+    <p><math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>160</mn><mi>h</mi><mo>&#x0002B;</mo><mn>45</mn></mrow></math></p>
+    <p>For 2.5 hours: <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>160</mn><mo stretchy="false">&#x00028;</mo><mn>2.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>45</mn></mrow></math> = 445, so the cost is &#36;445.</p>
+    <p>With &#36;765 to spend: <span class="nb"><math><mrow><mn>765</mn><mo>&#x0003D;</mo><mn>160</mn><mi>h</mi><mo>&#x0002B;</mo><mn>45</mn></mrow></math>,</span> so <math><mrow><mn>720</mn><mo>&#x0003D;</mo><mn>160</mn><mi>h</mi></mrow></math> and <math><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>4.5</mn></mrow></math> hours.</p>
+  </div>
+  <h2 id="points">Two data points</h2>
+  <p>Sometimes you know two measurements instead of the rate. Treat them as two points. Find the slope, then use point-slope form.</p>
+  <ol>
+    <li>Decide which quantity is the input (<math><mrow><mi>x</mi></mrow></math>) and which is the output (<math><mrow><mi>y</mi></mrow></math>).</li>
+    <li>Write each measurement as a point.</li>
+    <li>Find the slope. That is the rate.</li>
+    <li>Use point-slope form, and solve for <span class="nb"><math><mrow><mi>y</mi></mrow></math>.</span></li>
+    <li>Check the model with both points.</li>
+  </ol>
+  <div class="read-example">
+    <p class="read-example__title">Example: temperature and altitude</p>
+    <p>The air temperature is 68°F at 1000 ft and 50°F at 6000 ft. Write a model for the temperature <math><mrow><mi>T</mi></mrow></math> at an altitude of <math><mrow><mi>h</mi></mrow></math> feet. Then estimate the temperature at 8500 ft.</p>
+    <p>The altitude is the input, so the points are (1000, 68) and (6000, 50).</p>
+    <p><math><mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>50</mn><mo>&#x02212;</mo><mn>68</mn></mrow><mrow><mn>6000</mn><mo>&#x02212;</mo><mn>1000</mn></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02212;</mo><mn>18</mn></mrow><mrow><mn>5000</mn></mrow></mfrac></mrow></math> = −0.0036 degrees per foot.</p>
+    <p><span class="nb"><math><mrow><mi>T</mi><mo>&#x02212;</mo><mn>68</mn><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.0036</mn><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x02212;</mo><mn>1000</mn><mo stretchy="false">&#x00029;</mo></mrow></math>,</span> so <span class="nb"><math><mrow><mi>T</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.0036</mn><mi>h</mi><mo>&#x0002B;</mo><mn>71.6</mn></mrow></math>.</span></p>
+    <p>Check: −0.0036(6000) + 71.6 = 50.</p>
+    <p>At 8500 ft: <math><mrow><mi>T</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.0036</mn><mo stretchy="false">&#x00028;</mo><mn>8500</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>71.6</mn></mrow></math> = 41°F.</p>
+  </div>
+  <p>What do the numbers mean? The temperature drops 0.0036°F for each foot, or 3.6°F for every 1000 ft. The model gives 71.6°F at an altitude of 0.</p>
+  <p>Be careful far away from your data. This model would keep getting colder forever, but the real air does not. A model is most reliable between and near the points you used to make it.</p>
+  <h2 id="tables">Is it linear?</h2>
+  <p>In a table, check the rate between each pair of rows. If the rate is always the same, a line fits exactly.</p>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>Two tables</caption><thead><tr><th scope="col"><math><mrow><mi>x</mi></mrow></math></th><th scope="col">Table A: <math><mrow><mi>y</mi></mrow></math></th><th scope="col">Table B: <math><mrow><mi>y</mi></mrow></math></th></tr></thead><tbody>
+    <tr><td>0</td><td>5</td><td>5</td></tr>
+    <tr><td>2</td><td>11</td><td>7</td></tr>
+    <tr><td>4</td><td>17</td><td>11</td></tr>
+    <tr><td>6</td><td>23</td><td>17</td></tr>
+  </tbody></table></div>
+  <div class="read-example">
+    <p class="read-example__title">Example: check the rates</p>
+    <p>Table A goes up 6 every time <math><mrow><mi>x</mi></mrow></math> goes up 2, so the rate is always <span class="nb"><math><mrow><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>3</mn></mrow></math>.</span> It is linear. It starts at 5, so <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>5</mn></mrow></math>.</span></p>
+    <p>Table B goes up 2, then 4, then 6. The rate keeps changing, so it is not linear.</p>
+  </div>
+  <h2 id="compare">Comparing two plans</h2>
+  <p>To find where two models give the same value, set them equal.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: which plan costs less?</p>
+    <p>Plan A is &#36;45 plus &#36;160 per hour. Plan B is &#36;345 plus &#36;110 per hour. When do they cost the same?</p>
+    <p><math><mrow><mn>160</mn><mi>h</mi><mo>&#x0002B;</mo><mn>45</mn><mo>&#x0003D;</mo><mn>110</mn><mi>h</mi><mo>&#x0002B;</mo><mn>345</mn></mrow></math></p>
+    <p>Subtract <math><mrow><mn>110</mn><mi>h</mi></mrow></math> and 45: <span class="nb"><math><mrow><mn>50</mn><mi>h</mi><mo>&#x0003D;</mo><mn>300</mn></mrow></math>,</span> so <span class="nb"><math><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math>.</span></p>
+    <p>At 6 hours, both plans cost &#36;1005. Check: 160(6) + 45 = 1005, and 110(6) + 345 = 1005.</p>
+    <p>For less than 6 hours, Plan A costs less, because its fee is lower. For more than 6 hours, Plan B costs less, because its rate is lower.</p>
+  </div>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 378 264" style="width:378px" role="img" aria-label="Two lines that cross at 6 hours and 1005 dollars. Plan A starts lower and is steeper. Plan B starts higher and is less steep."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L62.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M120.0,220.0 L120.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M178.0,220.0 L178.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M236.0,220.0 L236.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M294.0,220.0 L294.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M352.0,220.0 L352.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L352.0,220.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,188.3 L352.0,188.3"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,156.7 L352.0,156.7"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,125.0 L352.0,125.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,93.3 L352.0,93.3"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,61.7 L352.0,61.7"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,30.0 L352.0,30.0"/><path class="l thin" d="M62.0,220.0 L360,220.0"/><path class="l thin" d="M62.0,220.0 L62.0,22"/><path class="l hi" d="M62.0,215.2 L352.0,46.4"/><path class="l" d="M62.0,183.6 L352.0,67.5"/><circle class="dot" cx="236.0" cy="113.9" r="3.4"/><text x="62.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="120.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">2</text><text x="178.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">4</text><text x="236.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">6</text><text x="294.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">8</text><text x="352.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">10</text><text x="56.0" y="224.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="56.0" y="192.3" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">300</text><text x="56.0" y="160.7" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">600</text><text x="56.0" y="129.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">900</text><text x="56.0" y="97.3" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">1200</text><text x="56.0" y="65.7" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">1500</text><text x="56.0" y="34.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">1800</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="207.0" y="261" text-anchor="middle">hours, h</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="62" y="15" text-anchor="middle">cost, dollars</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="246.0" y="131.9" text-anchor="start">(6, 1005)</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="326.0" y="38.4" text-anchor="middle">A</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="92.6" y="156.3" text-anchor="middle">B</text></svg></div>
+    </div>
+    <figcaption>Plan A is lower until the lines cross. After that, Plan B is lower.</figcaption>
+  </figure>
+  <p>A business uses the same idea to find its <strong>break-even point</strong>, where the money coming in equals the money going out.</p>
+  <h2 id="lines">Two more line skills</h2>
+  <h3>Writing the equation from a graph</h3>
+  <p>Find two points where the line crosses the grid exactly. Count the rise and the run between them.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 284 284" style="width:284px" role="img" aria-label="A line that crosses the y axis at negative 2 and goes through the point (4, 1)."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,262.5 L21.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M51.0,262.5 L51.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M81.0,262.5 L81.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M111.0,262.5 L111.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M141.0,262.5 L141.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M171.0,262.5 L171.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M201.0,262.5 L201.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M231.0,262.5 L231.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M261.0,262.5 L261.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,262.5 L261.0,262.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,232.5 L261.0,232.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,202.5 L261.0,202.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,172.5 L261.0,172.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,142.5 L261.0,142.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,112.5 L261.0,112.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,82.5 L261.0,82.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,52.5 L261.0,52.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,22.5 L261.0,22.5"/><path class="l thin" d="M12.0,112.5 L271.5,112.5"/><path class="l thin" d="M111.0,271.5 L111.0,12.0"/><path class="l hi" d="M21.0,240.0 L261.0,60.0"/><path class="l dash" d="M111.0,172.5 L231.0,172.5"/><path class="l dash" d="M231.0,172.5 L231.0,82.5"/><circle class="dot" cx="111.0" cy="172.5" r="3.4"/><circle class="dot" cx="231.0" cy="82.5" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="277.5" y="117.5" text-anchor="middle">x</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="123.0" y="15.5" text-anchor="middle">y</text><text x="21.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−3</text><text x="51.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−2</text><text x="81.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−1</text><text x="141.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="171.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="201.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text x="231.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">4</text><text x="261.0" y="126.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">5</text><text x="106.0" y="266.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−5</text><text x="106.0" y="236.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−4</text><text x="106.0" y="206.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−3</text><text x="106.0" y="176.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−2</text><text x="106.0" y="146.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−1</text><text x="106.0" y="86.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="106.0" y="56.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="106.0" y="26.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="168.0" y="192.5" text-anchor="middle">4</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="240.0" y="135.5" text-anchor="middle">3</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="219.0" y="71.0" text-anchor="middle">(4, 1)</text></svg></div>
+    </div>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: read the graph</p>
+    <p>The line crosses the <math><mrow><mi>y</mi></mrow></math>-axis at (0, −2) and goes through (4, 1). It rises 3 and runs 4, so <span class="nb"><math><mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>.</span></p>
+    <p>The equation is <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mi>x</mi><mo>&#x02212;</mo><mn>2</mn></mrow></math>.</span></p>
+  </div>
+  <h3>Parallel, perpendicular or neither</h3>
+  <p>Solve each equation for <math><mrow><mi>y</mi></mrow></math> and compare the slopes. The same slope means parallel. Slopes that multiply to −1 mean perpendicular. Anything else is neither.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: three pairs</p>
+    <p><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mi>x</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></math> and <span class="nb"><math><mrow><mn>4</mn><mi>x</mi><mo>&#x02212;</mo><mn>10</mn><mi>y</mi><mo>&#x0003D;</mo><mn>7</mn></mrow></math>:</span> the second is <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mi>x</mi><mo>&#x02212;</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>10</mn></mrow></mfrac></mrow></math>.</span> The slopes match, so the lines are parallel.</p>
+    <p><math><mrow><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math> and <span class="nb"><math><mrow><mn>2</mn><mi>x</mi><mo>&#x02212;</mo><mn>3</mn><mi>y</mi><mo>&#x0003D;</mo><mn>9</mn></mrow></math>:</span> the slopes are <math><mrow><mo>&#x02212;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> and <span class="nb"><math><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>.</span> They multiply to −1, so the lines are perpendicular.</p>
+    <p><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> and <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>4</mn></mrow></math>:</span> the slopes are 3 and −3. They are opposites but not reciprocals, so the answer is neither.</p>
+  </div>
+  <h2 id="mistakes">Watch out for these</h2>
+  <ul>
+    <li>Making the rate positive when the amount is going down.</li>
+    <li>Mixing up the rate and the starting amount.</li>
+    <li>Switching the input and the output partway through.</li>
+    <li>Leaving off the units in your answer.</li>
+    <li>Using a model far from the data it came from.</li>
+    <li>Rounding the slope too early. Small rates like −0.0036 need all their digits.</li>
+  </ul>
+  <h2 id="check">Check yourself</h2>
+  <p>Try each one on paper, then open it to see the answer.</p>
+  <div class="hub-practice">
+    <details><summary>1. A tank holds 400 gallons and drains at 16 gallons per minute. Write a model for the amount left after <math><mrow><mi>t</mi></mrow></math> minutes. When is the tank empty?</summary>
+      <p><span class="nb"><math><mrow><mi>V</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>16</mn><mi>t</mi><mo>&#x0002B;</mo><mn>400</mn></mrow></math>.</span> Set <span class="nb"><math><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>:</span> <span class="nb"><math><mrow><mn>16</mn><mi>t</mi><mo>&#x0003D;</mo><mn>400</mn></mrow></math>,</span> so <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>25</mn></mrow></math> minutes.</p>
+    </details>
+    <details><summary>2. A mechanic charges a &#36;60 fee plus &#36;85 per hour. What does a 3.5 hour job cost?</summary>
+      <p><span class="nb"><math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>85</mn><mi>h</mi><mo>&#x0002B;</mo><mn>60</mn></mrow></math>,</span> so <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>85</mn><mo stretchy="false">&#x00028;</mo><mn>3.5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>60</mn></mrow></math> = 357.50. It costs &#36;357.50.</p>
+    </details>
+    <details><summary>3. A climbing airplane is at 3400 ft after 2 minutes and 6900 ft after 7 minutes. Write a model for its altitude, and say what each number means.</summary>
+      <p><math><mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>6900</mn><mo>&#x02212;</mo><mn>3400</mn></mrow><mrow><mn>7</mn><mo>&#x02212;</mo><mn>2</mn></mrow></mfrac></mrow></math> = 700, so <span class="nb"><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>700</mn><mi>t</mi><mo>&#x0002B;</mo><mn>2000</mn></mrow></math>.</span> It climbs 700 ft per minute, and it started at 2000 ft.</p>
+    </details>
+    <details><summary>4. Is this table linear? If so, write the equation. When <math><mrow><mi>x</mi></mrow></math> is 1, 3, 5 and 7, <math><mrow><mi>y</mi></mrow></math> is 10, 4, −2 and −8.</summary>
+      <p>Yes. <math><mrow><mi>y</mi></mrow></math> goes down 6 each time <math><mrow><mi>x</mi></mrow></math> goes up 2, so the rate is −3. The equation is <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>13</mn></mrow></math>.</span></p>
+    </details>
+    <details><summary>5. It costs &#36;900 to set up a machine and &#36;12 to make each part. The parts sell for &#36;27 each. How many must be sold to break even?</summary>
+      <p><span class="nb"><math><mrow><mn>27</mn><mi>x</mi><mo>&#x0003D;</mo><mn>12</mn><mi>x</mi><mo>&#x0002B;</mo><mn>900</mn></mrow></math>,</span> so <math><mrow><mn>15</mn><mi>x</mi><mo>&#x0003D;</mo><mn>900</mn></mrow></math> and <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>60</mn></mrow></math> parts.</p>
+    </details>
+    <details><summary>6. Are <math><mrow><mn>5</mn><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> and <math><mrow><mi>x</mi><mo>&#x0002B;</mo><mn>5</mn><mi>y</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math> parallel, perpendicular or neither?</summary>
+      <p>The slopes are 5 and <span class="nb"><math><mrow><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math>.</span> They multiply to −1, so the lines are perpendicular.</p>
+    </details>
+    <details><summary>7. A line goes through (0, 3) and (2, −1). Write its equation.</summary>
+      <p><math><mrow><mi>m</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mn>3</mn></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mn>0</mn></mrow></mfrac></mrow></math> = −2, so <span class="nb"><math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></math>.</span></p>
+    </details>
+  </div>
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href="/slides/Math130LinesReview_2026-09-18-v3.pdf">Slides: Lines review (PDF)</a></li>
+    <li><a href="/slides/Math130Quiz3Day_2026-09-16-v4.pdf">Slides: Parallel and perpendicular paths (PDF)</a></li>
+    <li><a href="/130Test1.html">Unit 1 lesson and practice</a></li>
+    <li>Earlier reading: <a href="/courses/math130-lines-functions.html">Lines and functions</a></li>
+    <li>Next reading: <a href="/courses/math130-parabolas.html">Parabolas and maximum height</a></li>
+  </ul>
+</main>
