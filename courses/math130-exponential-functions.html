@@ -1,0 +1,170 @@
+---
+layout: hub
+title: "Exponential Functions and Interest | MATH 130 | Prof. Volk's Office"
+og_title: "MATH 130: Exponential Functions and Interest"
+description: "Reading for MATH 130: exponential functions, growth and decay, half-life, and simple, compound and continuous interest, with worked examples."
+---
+{% comment %}
+  Canvas and the course page link to this page, so do not rename the file.
+{% endcomment %}
+{% include reading-style.html %}
+<a class="hub-back" href="/courses/math130.html">{% include hub-icon.html name="back" %} MATH 130</a>
+
+<main id="main-content" class="hub-prose hub-doc">
+  <p class="hub-kicker">MATH 130 · Reading</p>
+  <h1 class="hub-title">Exponential functions and interest</h1>
+  <p>Some things grow or shrink by the same <strong>percent</strong> each time, not the same amount: money in a bank, the value of an airplane, medicine in the blood. Exponential functions describe them. This reading covers their graphs, growth and decay, and three kinds of interest. You will need a calculator.</p>
+  <ul>
+    <li><a href="#what">What an exponential function is</a></li>
+    <li><a href="#calculator">Your calculator, and the number e</a></li>
+    <li><a href="#growth">Growth and decay</a></li>
+    <li><a href="#factor">Finding the growth factor</a></li>
+    <li><a href="#half">Doubling time and half-life</a></li>
+    <li><a href="#interest">Interest</a></li>
+    <li><a href="#check">Check yourself</a></li>
+  </ul>
+  <h2 id="what">What an exponential function is</h2>
+  <p>In an exponential function, the variable is in the <strong>exponent</strong>.</p>
+  <p class="hub-formula"><span><span class="nb"><math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>b</mi><mi>x</mi></msup></mrow></math>,</span> where the base <math><mrow><mi>b</mi></mrow></math> is positive and is not 1</span></p>
+  <p>This is different from <span class="nb"><math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>,</span> where the variable is the base. When <span class="nb"><math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math>,</span> <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> is 100, but <math><mrow><msup><mn>2</mn><mi>x</mi></msup></mrow></math> is 1024.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 284 284" style="width:284px" role="img" aria-label="Two curves that both pass through (0, 1). The graph of 2 to the x rises to the right. The graph of one half to the x falls to the right. Both get close to the x axis but never touch it."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,262.5 L21.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M51.0,262.5 L51.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M81.0,262.5 L81.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M111.0,262.5 L111.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M141.0,262.5 L141.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M171.0,262.5 L171.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M201.0,262.5 L201.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M231.0,262.5 L231.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M261.0,262.5 L261.0,22.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,262.5 L261.0,262.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,232.5 L261.0,232.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,202.5 L261.0,202.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,172.5 L261.0,172.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,142.5 L261.0,142.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,112.5 L261.0,112.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,82.5 L261.0,82.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,52.5 L261.0,52.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M21.0,22.5 L261.0,22.5"/><path class="l thin" d="M12.0,262.5 L271.5,262.5"/><path class="l thin" d="M141.0,271.5 L141.0,12.0"/><path class="l hi" d="M21.0,260.6 L24.5,260.5 L28.0,260.3 L31.5,260.1 L35.0,259.9 L38.5,259.7 L42.0,259.5 L45.5,259.2 L49.0,258.9 L52.5,258.6 L56.0,258.3 L59.5,257.9 L63.0,257.6 L66.5,257.1 L70.0,256.7 L73.5,256.2 L77.0,255.7 L80.5,255.1 L84.0,254.5 L87.5,253.8 L91.0,253.1 L94.5,252.3 L98.0,251.4 L101.5,250.5 L105.0,249.4 L108.5,248.3 L112.0,247.1 L115.5,245.9 L119.0,244.5 L122.5,242.9 L126.0,241.3 L129.5,239.5 L133.0,237.6 L136.5,235.5 L140.0,233.2 L143.5,230.7 L147.0,228.0 L150.5,225.1 L154.0,222.0 L157.5,218.6 L161.0,214.9 L164.5,210.9 L168.0,206.5 L171.5,201.8 L175.0,196.7 L178.5,191.1 L182.0,185.1 L185.5,178.6 L189.0,171.6 L192.5,163.9 L196.0,155.6 L199.5,146.6 L203.0,136.8 L206.5,126.2 L210.0,114.8 L213.5,102.3 L217.0,88.8 L220.5,74.2 L224.0,58.3 L227.5,41.1 L231.0,22.5"/><path class="l " d="M51.0,22.5 L54.5,41.1 L58.0,58.3 L61.5,74.2 L65.0,88.8 L68.5,102.3 L72.0,114.8 L75.5,126.2 L79.0,136.8 L82.5,146.6 L86.0,155.6 L89.5,163.9 L93.0,171.6 L96.5,178.6 L100.0,185.1 L103.5,191.1 L107.0,196.7 L110.5,201.8 L114.0,206.5 L117.5,210.9 L121.0,214.9 L124.5,218.6 L128.0,222.0 L131.5,225.1 L135.0,228.0 L138.5,230.7 L142.0,233.2 L145.5,235.5 L149.0,237.6 L152.5,239.5 L156.0,241.3 L159.5,242.9 L163.0,244.5 L166.5,245.9 L170.0,247.1 L173.5,248.3 L177.0,249.4 L180.5,250.5 L184.0,251.4 L187.5,252.3 L191.0,253.1 L194.5,253.8 L198.0,254.5 L201.5,255.1 L205.0,255.7 L208.5,256.2 L212.0,256.7 L215.5,257.1 L219.0,257.6 L222.5,257.9 L226.0,258.3 L229.5,258.6 L233.0,258.9 L236.5,259.2 L240.0,259.5 L243.5,259.7 L247.0,259.9 L250.5,260.1 L254.0,260.3 L257.5,260.5 L261.0,260.6"/><circle class="dot" cx="141.0" cy="232.5" r="3.4"/><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="277.5" y="267.5" text-anchor="middle">x</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="v" x="153.0" y="15.5" text-anchor="middle">y</text><text x="21.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−4</text><text x="51.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−3</text><text x="81.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−2</text><text x="111.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">−1</text><text x="171.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="201.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="231.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text x="261.0" y="276.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">4</text><text x="136.0" y="236.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">1</text><text x="136.0" y="206.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">2</text><text x="136.0" y="176.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">3</text><text x="136.0" y="146.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">4</text><text x="136.0" y="116.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">5</text><text x="136.0" y="86.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">6</text><text x="136.0" y="56.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">7</text><text x="136.0" y="26.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:11px">8</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="202.5" y="78.5" text-anchor="middle">2ˣ</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="79.5" y="78.5" text-anchor="middle">(½)ˣ</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="183.0" y="231.5" text-anchor="middle">(0, 1)</text></svg></div>
+    </div>
+    <figcaption>The blue curve shows growth. The black curve shows decay.</figcaption>
+  </figure>
+  <ul>
+    <li>If <math><mrow><mi>b</mi></mrow></math> is more than 1, the graph goes up from left to right. That is <strong>growth</strong>.</li>
+    <li>If <math><mrow><mi>b</mi></mrow></math> is between 0 and 1, the graph goes down. That is <strong>decay</strong>.</li>
+    <li>Every graph of <math><mrow><msup><mi>b</mi><mi>x</mi></msup></mrow></math> goes through (0, 1), because <span class="nb"><math><mrow><msup><mi>b</mi><mn>0</mn></msup><mo>&#x0003D;</mo><mn>1</mn></mrow></math>.</span></li>
+    <li>The domain is (−∞, ∞), since you can put in any number. The range is (0, ∞), since the answer is always positive.</li>
+    <li>The curve gets closer and closer to the <math><mrow><mi>x</mi></mrow></math>-axis but never touches it. The line <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> is its <strong>horizontal asymptote</strong>.</li>
+  </ul>
+  <div class="read-example">
+    <p class="read-example__title">Example: find some values</p>
+    <p>For <span class="nb"><math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mn>4</mn><mi>x</mi></msup></mrow></math>:</span> <math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mn>16</mn></mrow></math>,</span> <math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mn>4</mn><mn>0</mn></msup></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mn>1</mn></mrow></math>,</span> and <math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mn>4</mn><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>16</mn></mrow></mfrac></mrow></math>.</span></p>
+    <p>The base is 4, so this is growth. A negative input gives a small positive answer, not a negative one.</p>
+  </div>
+  <h2 id="calculator">Your calculator, and the number e</h2>
+  <p>The number <math><mrow><mi>e</mi></mrow></math> is about 2.71828. Like <span class="nb"><math><mrow><mi>&#x003C0;</mi></mrow></math>,</span> its decimals never end. It shows up when something grows all the time instead of once a year or once a month. Look for an <math><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow></math> key on your calculator.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: three calculator values</p>
+    <p><math><mrow><msup><mn>1.06</mn><mrow><mn>10</mn></mrow></msup></mrow></math> ≈ 1.791</p>
+    <p><math><mrow><msup><mi>e</mi><mrow><mn>0.35</mn></mrow></msup></mrow></math> ≈ 1.419</p>
+    <p><math><mrow><msup><mn>2.5</mn><mrow><mo>&#x02212;</mo><mn>1.2</mn></mrow></msup></mrow></math> ≈ 0.333. Put parentheses around a negative or fraction exponent.</p>
+  </div>
+  <p>Check that each answer makes sense. A base more than 1 with a positive exponent gives more than 1. With a negative exponent, it gives less than 1.</p>
+  <h2 id="growth">Growth and decay</h2>
+  <p>Suppose an amount grows 6% each year. After one year you have all of it plus 6% more, which is 106%, or 1.06 times as much. So each year you multiply by 1.06.</p>
+  <p class="hub-formula"><span>Growth: <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math></span><span>Decay: <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>r</mi><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math></span></p>
+  <p>Here <math><mrow><mi>P</mi></mrow></math> is the starting amount, <math><mrow><mi>r</mi></mrow></math> is the rate written as a decimal, and <math><mrow><mi>t</mi></mrow></math> is the number of time periods. The number in parentheses is the <strong>growth factor</strong>.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: growth</p>
+    <p>A flight school has 240 students, and the number grows 6% each year. How many will it have in 5 years?</p>
+    <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>240</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>0.06</mn><msup><mo stretchy="false">&#x00029;</mo><mn>5</mn></msup></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>240</mn><mo stretchy="false">&#x00028;</mo><mn>1.06</mn><msup><mo stretchy="false">&#x00029;</mo><mn>5</mn></msup></mrow></math> ≈ 321 students.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: decay</p>
+    <p>An airplane is worth &#36;180,000 and loses 9% of its value each year. What is it worth after 6 years?</p>
+    <p>It keeps 91% of its value each year, so the factor is 1 − 0.09 = 0.91.</p>
+    <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>180,000</mn><mo stretchy="false">&#x00028;</mo><mn>0.91</mn><msup><mo stretchy="false">&#x00029;</mo><mn>6</mn></msup></mrow></math> ≈ 102,216. It is worth about &#36;102,216.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: read a model</p>
+    <p>What does <math><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>850</mn><mo stretchy="false">&#x00028;</mo><mn>0.94</mn><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math> tell you?</p>
+    <p>The starting amount is 850. The factor 0.94 is less than 1, so this is decay. Since 1 − 0.94 = 0.06, it loses 6% each time period.</p>
+  </div>
+  <h2 id="factor">Finding the growth factor</h2>
+  <p>If you know two amounts, you can find the factor. Divide to see how many times larger the amount got, then undo the exponent.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: two amounts</p>
+    <p>An amount is 400 when <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> and 784 when <span class="nb"><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</span> Write an exponential model.</p>
+    <p>It was multiplied by the factor <math><mrow><mi>b</mi></mrow></math> twice: <span class="nb"><math><mrow><mn>400</mn><msup><mi>b</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>784</mn></mrow></math>.</span></p>
+    <p>Divide by 400: <span class="nb"><math><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1.96</mn></mrow></math>.</span> Take the square root: <span class="nb"><math><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>1.4</mn></mrow></math>.</span></p>
+    <p>The model is <span class="nb"><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>400</mn><mo stretchy="false">&#x00028;</mo><mn>1.4</mn><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math>.</span> That is 40% growth in each time period.</p>
+    <p>Check: 400(1.4)² = 400(1.96) = 784.</p>
+  </div>
+  <h2 id="half">Doubling time and half-life</h2>
+  <p>The <strong>doubling time</strong> is how long it takes to double. The <strong>half-life</strong> is how long it takes to drop to half.</p>
+  <p class="hub-formula"><span>Doubling: <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mo>&#x000B7;</mo><msup><mn>2</mn><mrow><mi>t</mi><mo lspace="0" rspace="0">/</mo><mi>d</mi></mrow></msup></mrow></math></span><span>Half-life: <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>t</mi><mo lspace="0" rspace="0">/</mo><mi>h</mi></mrow></msup></mrow></math></span></p>
+  <p>The exponent counts how many doublings or half-lives have gone by. Here <math><mrow><mi>d</mi></mrow></math> is the doubling time and <math><mrow><mi>h</mi></mrow></math> is the half-life, in the same units as <span class="nb"><math><mrow><mi>t</mi></mrow></math>.</span></p>
+  <div class="read-example">
+    <p class="read-example__title">Example: medicine</p>
+    <p>A patient takes 640 mg of a medicine with a half-life of 5 hours. How much is left after 20 hours? After 12 hours?</p>
+    <p>20 hours is <math><mrow><mfrac><mrow><mn>20</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>4</mn></mrow></math> half-lives: <math><mrow><mn>640</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>4</mn></msup></mrow></math> = 40 mg.</p>
+    <p>12 hours is <math><mrow><mfrac><mrow><mn>12</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>2.4</mn></mrow></math> half-lives: <math><mrow><mn>640</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2.4</mn></mrow></msup></mrow></math> ≈ 121.3 mg.</p>
+  </div>
+  <h2 id="interest">Interest</h2>
+  <p>In every formula below, <math><mrow><mi>P</mi></mrow></math> is the starting amount (the <strong>principal</strong>), <math><mrow><mi>r</mi></mrow></math> is the yearly rate as a decimal, <math><mrow><mi>t</mi></mrow></math> is the time in years, and <math><mrow><mi>A</mi></mrow></math> is the final amount.</p>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>Three kinds of interest</caption><thead><tr><th scope="col">Kind</th><th scope="col">Formula</th><th scope="col">How it works</th></tr></thead><tbody>
+    <tr><td>Simple</td><td><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td><td>Interest is paid only on the principal</td></tr>
+    <tr><td>Compound</td><td><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>n</mi><mi>t</mi></mrow></msup></mrow></math></td><td>Interest is added <math><mrow><mi>n</mi></mrow></math> times a year, and then it earns interest too</td></tr>
+    <tr><td>Continuous</td><td><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow></math></td><td>Interest is added all the time</td></tr>
+  </tbody></table></div>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>What n is</caption><thead><tr><th scope="col">Compounded</th><th scope="col"><math><mrow><mi>n</mi></mrow></math></th></tr></thead><tbody>
+    <tr><td>Annually</td><td>1</td></tr>
+    <tr><td>Semiannually</td><td>2</td></tr>
+    <tr><td>Quarterly</td><td>4</td></tr>
+    <tr><td>Monthly</td><td>12</td></tr>
+    <tr><td>Daily</td><td>365</td></tr>
+  </tbody></table></div>
+  <div class="read-example">
+    <p class="read-example__title">Example: the same money, three ways</p>
+    <p>&#36;7500 is invested at 4% for 5 years. Find the final amount with each kind of interest.</p>
+    <p>Here <span class="nb"><math><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>7500</mn></mrow></math>,</span> <math><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>0.04</mn></mrow></math> and <span class="nb"><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math>.</span></p>
+    <p><strong>Simple:</strong> <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>7500</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>0.04</mn><mo>&#x000B7;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>7500</mn><mo stretchy="false">&#x00028;</mo><mn>1.2</mn><mo stretchy="false">&#x00029;</mo></mrow></math> = &#36;9000.00</p>
+    <p><strong>Compounded quarterly:</strong> <span class="nb"><math><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math>,</span> so <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>7500</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>0.04</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>4</mn><mo>&#x000B7;</mo><mn>5</mn></mrow></msup></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>7500</mn><mo stretchy="false">&#x00028;</mo><mn>1.01</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>20</mn></mrow></msup></mrow></math> ≈ &#36;9151.43</p>
+    <p><strong>Continuous:</strong> <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>7500</mn><msup><mi>e</mi><mrow><mn>0.04</mn><mo>&#x000B7;</mo><mn>5</mn></mrow></msup></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>7500</mn><msup><mi>e</mi><mrow><mn>0.2</mn></mrow></msup></mrow></math> ≈ &#36;9160.52</p>
+  </div>
+  <p>For more than one year, that order is always the same: simple earns the least, and continuous earns the most. The formulas give the final amount. If a question asks for the <strong>interest</strong>, subtract the principal. For the quarterly account, that is 9151.43 − 7500 = &#36;1651.43.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 378 264" style="width:378px" role="img" aria-label="Two curves that start at 7500 dollars. Simple interest is a straight line that reaches 19,500 dollars after 40 years. Continuous interest curves up and reaches about 37,000 dollars."><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L62.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M134.5,220.0 L134.5,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M207.0,220.0 L207.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M279.5,220.0 L279.5,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M352.0,220.0 L352.0,30.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,220.0 L352.0,220.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,172.5 L352.0,172.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,125.0 L352.0,125.0"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,77.5 L352.0,77.5"/><path style="stroke:var(--hub-border);stroke-width:1" fill="none" d="M62.0,30.0 L352.0,30.0"/><path class="l thin" d="M62.0,220.0 L360,220.0"/><path class="l thin" d="M62.0,220.0 L62.0,22"/><path class="l " d="M62.0,184.4 L207.0,155.9 L352.0,127.4"/><path class="l hi" d="M62.0,184.4 L66.8,183.4 L71.7,182.4 L76.5,181.4 L81.3,180.4 L86.2,179.3 L91.0,178.2 L95.8,177.1 L100.7,175.9 L105.5,174.7 L110.3,173.5 L115.2,172.2 L120.0,170.9 L124.8,169.6 L129.7,168.3 L134.5,166.9 L139.3,165.4 L144.2,163.9 L149.0,162.4 L153.8,160.9 L158.7,159.3 L163.5,157.6 L168.3,155.9 L173.2,154.2 L178.0,152.4 L182.8,150.6 L187.7,148.7 L192.5,146.8 L197.3,144.8 L202.2,142.8 L207.0,140.7 L211.8,138.6 L216.7,136.4 L221.5,134.1 L226.3,131.8 L231.2,129.4 L236.0,127.0 L240.8,124.4 L245.7,121.9 L250.5,119.2 L255.3,116.5 L260.2,113.7 L265.0,110.8 L269.8,107.9 L274.7,104.8 L279.5,101.7 L284.3,98.5 L289.2,95.2 L294.0,91.9 L298.8,88.4 L303.7,84.9 L308.5,81.2 L313.3,77.4 L318.2,73.6 L323.0,69.6 L327.8,65.6 L332.7,61.4 L337.5,57.1 L342.3,52.7 L347.2,48.2 L352.0,43.5"/><text x="62.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="134.5" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">10</text><text x="207.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">20</text><text x="279.5" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">30</text><text x="352.0" y="236.0" text-anchor="middle" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">40</text><text x="56.0" y="224.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">0</text><text x="56.0" y="176.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">10,000</text><text x="56.0" y="129.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">20,000</text><text x="56.0" y="81.5" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">30,000</text><text x="56.0" y="34.0" text-anchor="end" style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;font-size:12px">40,000</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="207.0" y="261" text-anchor="middle">years</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="4" y="15" text-anchor="start">final amount, dollars</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" class="hi" x="278.8" y="84.4" text-anchor="end">continuous</text><text style="paint-order:stroke;stroke:var(--hub-surface);stroke-width:3px;" x="286.8" y="160.5" text-anchor="middle">simple</text></svg></div>
+    </div>
+    <figcaption>The same 4% for 40 years. Simple interest makes a line. Compounding makes a curve that pulls away.</figcaption>
+  </figure>
+  <h2 id="mistakes">Watch out for these</h2>
+  <ul>
+    <li>Forgetting to change the percent to a decimal. 4% is 0.04, and 4.5% is 0.045.</li>
+    <li>Using the number of years for <span class="nb"><math><mrow><mi>n</mi></mrow></math>.</span> It is how many times a year the interest is added.</li>
+    <li>Multiplying before you raise to the power. In <span class="nb"><math><mrow><mn>7500</mn><mo stretchy="false">&#x00028;</mo><mn>1.01</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>20</mn></mrow></msup></mrow></math>,</span> do the power first.</li>
+    <li>Rounding in the middle. Keep all the digits, and round only the final answer.</li>
+    <li>Using <math><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi></mrow></math> for something that is losing value.</li>
+    <li>Thinking <math><mrow><msup><mi>b</mi><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></msup></mrow></math> is negative. It is <span class="nb"><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>,</span> which is positive.</li>
+  </ul>
+  <h2 id="check">Check yourself</h2>
+  <p>Try each one on paper, then open it to see the answer.</p>
+  <div class="hub-practice">
+    <details><summary>1. For <span class="nb"><math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mn>5</mn><mi>x</mi></msup></mrow></math>,</span> find <span class="nb"><math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math>,</span> <math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and <span class="nb"><math><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</span></summary>
+      <p><span class="nb"><math><mrow><mn>125</mn></mrow></math>,</span> <math><mrow><mn>1</mn></mrow></math> and <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>25</mn></mrow></mfrac></mrow></math></p>
+    </details>
+    <details><summary>2. What are the starting amount and the rate in <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>320</mn><mo stretchy="false">&#x00028;</mo><mn>1.045</mn><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math>? Is it growth or decay?</summary>
+      <p>It starts at 320 and grows 4.5% each time period.</p>
+    </details>
+    <details><summary>3. A truck costs &#36;36,000 and loses 12% of its value each year. What is it worth after 3 years?</summary>
+      <p><math><mrow><mn>36,000</mn><mo stretchy="false">&#x00028;</mo><mn>0.88</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup></mrow></math> ≈ &#36;24,532.99</p>
+    </details>
+    <details><summary>4. &#36;6000 is invested at 3.5% compounded monthly for 4 years. Find the final amount.</summary>
+      <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>6000</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>0.035</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>48</mn></mrow></msup></mrow></math> ≈ &#36;6900.24</p>
+    </details>
+    <details><summary>5. &#36;6000 is invested at 3.5% compounded continuously for 4 years. Find the final amount.</summary>
+      <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>6000</mn><msup><mi>e</mi><mrow><mn>0.14</mn></mrow></msup></mrow></math> ≈ &#36;6901.64</p>
+    </details>
+    <details><summary>6. An amount is 300 when <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> and 507 when <span class="nb"><math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</span> Write an exponential model.</summary>
+      <p><math><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>507</mn></mrow><mrow><mn>300</mn></mrow></mfrac></mrow></math> <span class="nb"><math><mrow><mo>&#x0003D;</mo><mn>1.69</mn></mrow></math>,</span> so <span class="nb"><math><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>1.3</mn></mrow></math>.</span> The model is <span class="nb"><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>300</mn><mo stretchy="false">&#x00028;</mo><mn>1.3</mn><msup><mo stretchy="false">&#x00029;</mo><mi>t</mi></msup></mrow></math>.</span></p>
+    </details>
+    <details><summary>7. A material has a half-life of 8 days. How much of a 96 gram sample is left after 24 days?</summary>
+      <p>That is 3 half-lives: <math><mrow><mn>96</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>3</mn></msup></mrow></math> = 12 grams.</p>
+    </details>
+  </div>
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href="/slides/Math130Unit2A.html">Slides: Exponential functions</a></li>
+    <li><a href="/130Test2.html">Unit 2 lesson and practice</a></li>
+    <li><a href="https://www.youtube.com/watch?v=kikGvjKFN8Q">Video: Graphing and tables</a></li>
+    <li><a href="https://www.youtube.com/watch?v=NCYNXkbTTUo">Video: Simple vs. compound interest</a></li>
+    <li><a href="https://www.youtube.com/watch?v=2S4vK30dII0">Video: Continuous compounding</a></li>
+    <li>Earlier reading: <a href="/courses/math130-parabolas.html">Parabolas and maximum height</a></li>
+    <li>Next reading: <a href="/courses/math130-logarithms.html">Logarithms</a></li>
+  </ul>
+</main>
