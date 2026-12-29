@@ -1,0 +1,240 @@
+---
+layout: hub
+title: "Circles, Radians and Cylinders | MATH 130 | Prof. Volk's Office"
+og_title: "MATH 130: Circles, Radians and Cylinders"
+description: "Reading for MATH 130: circles, radians, arc length, sector area, inscribed angles, spinning objects and cylinders, with worked examples."
+---
+{% comment %}
+  Canvas and the course page link to this page, so do not rename the file.
+{% endcomment %}
+{% include reading-style.html %}
+<a class="hub-back" href="/courses/math130.html">{% include hub-icon.html name="back" %} MATH 130</a>
+
+<main id="main-content" class="hub-prose hub-doc">
+  <p class="hub-kicker">MATH 130 · Reading</p>
+  <h1 class="hub-title">Circles, radians and cylinders</h1>
+  <p>This reading covers circles for Quiz 8 and Test 2: the parts of a circle, three ways to write an angle, arcs and sectors, angles inside a circle, spinning objects and cylinders. Work each example along with the reading, and keep your calculator close.</p>
+  <ul>
+    <li><a href="#parts">Parts of a circle</a></li>
+    <li><a href="#units">Three ways to write an angle</a></li>
+    <li><a href="#arcs">Arc length and sector area</a></li>
+    <li><a href="#inside">Angles inside a circle</a></li>
+    <li><a href="#speed">Spinning objects</a></li>
+    <li><a href="#cylinders">Cylinders</a></li>
+    <li><a href="#check">Check yourself</a></li>
+  </ul>
+  <h2 id="parts">Parts of a circle</h2>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 230 202" style="width:230px" role="img" aria-label="A circle with its center marked. A radius goes from the center to the circle. A diameter goes all the way across through the center. A chord joins two points on the circle without going through the center."><circle class="l" cx="115.0" cy="101.2" r="87.4"/><path class="l" d="M27.6,101.2 L202.4,101.2"/><path class="l hi" d="M115.0,101.2 L115.0,13.8"/><path class="l" d="M43.4,151.3 L186.6,151.3"/><circle class="dot" cx="115.0" cy="101.2" r="3.4"/><text class="hi" x="120.5" y="60.2" text-anchor="start">radius</text><text x="149.5" y="120.0" text-anchor="middle">diameter</text><text x="115.0" y="171.5" text-anchor="middle">chord</text></svg><p>Lines in a circle</p></div>
+      <div><svg viewBox="0 0 248 202" style="width:248px" role="img" aria-label="A circle with a shaded sector, the slice between two radii. The curved edge of the slice is the arc. The angle at the center is the central angle, marked theta."><circle class="l" cx="115.0" cy="101.2" r="87.4"/><path class="l fill" d="M201.1,86.0 A87.4,87.4 0 0 0 137.6,16.8 L115.0,101.2 Z"/><path class="l hi" d="M201.1,86.0 A87.4,87.4 0 0 0 137.6,16.8"/><path class="l thin" d="M137.7,97.2 A23.0,23.0 0 0 0 121.0,79.0"/><circle class="dot" cx="115.0" cy="101.2" r="3.4"/><text class="v" x="138.2" y="85.3" text-anchor="middle">θ</text><text x="162.2" y="63.7" text-anchor="middle">sector</text><text class="hi" x="186.8" y="41.6" text-anchor="start">arc</text></svg><p>A slice of a circle</p></div>
+    </div>
+  </figure>
+  <ul>
+    <li>The <strong>radius</strong> <math><mrow><mi>r</mi></mrow></math> goes from the center to the circle.</li>
+    <li>The <strong>diameter</strong> <math><mrow><mi>d</mi></mrow></math> goes all the way across, through the center. It is twice the radius.</li>
+    <li>A <strong>chord</strong> joins two points on the circle.</li>
+    <li>An <strong>arc</strong> is part of the circle’s edge. A <strong>sector</strong> is a slice, like a slice of pie.</li>
+  </ul>
+  <p class="hub-formula"><span>Circumference (the distance around): <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></math></span><span>Area: <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></span></p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a wheel</p>
+    <p>A wheel is 22 inches across. Find its circumference and area to one decimal place.</p>
+    <p>22 inches is the diameter, so the radius is 11 inches.</p>
+    <p><math><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>11</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>22</mn><mi>&#x003C0;</mi></mrow></math> ≈ 69.1 in, and <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>11</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>121</mn><mi>&#x003C0;</mi></mrow></math> ≈ 380.1 in².</p>
+  </div>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 282 185" style="width:282px" role="img" aria-label="A ring between two circles with the same center. The outer radius is 7 centimeters and the inner radius is 4 centimeters."><circle class="l fill" cx="92.4" cy="92.4" r="85.8"/><circle class="l cut" cx="92.4" cy="92.4" r="49.0"/><path class="l hi" d="M92.4,92.4 L168.2,52.1"/><path class="l" d="M92.4,92.4 L43.4,92.4"/><circle class="dot" cx="92.4" cy="92.4" r="3.4"/><text class="hi" x="173.4" y="52.7" text-anchor="start">outer: 7 cm</text><text x="68.2" y="88.6" text-anchor="middle">4 cm</text></svg></div>
+    </div>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: a ring</p>
+    <p>To find the area of a ring, subtract the small circle from the large one.</p>
+    <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>7</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>49</mn><mi>&#x003C0;</mi><mo>&#x02212;</mo><mn>16</mn><mi>&#x003C0;</mi></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>33</mn><mi>&#x003C0;</mi></mrow></math> ≈ 103.7 cm². Subtract the areas, not the radii.</p>
+  </div>
+  <h2 id="units">Three ways to write an angle</h2>
+  <h3>Degrees, minutes and seconds</h3>
+  <p>A degree can be split into 60 <strong>minutes</strong> (′), and a minute into 60 <strong>seconds</strong> (″). Pilots and navigators see this in latitude and longitude. One minute of latitude is about one nautical mile.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: decimal degrees to DMS</p>
+    <p>Write 58.3475° in degrees, minutes and seconds.</p>
+    <p>Keep the 58. Multiply the decimal part by 60: 0.3475(60) = 20.85, so there are 20 minutes.</p>
+    <p>Multiply the new decimal part by 60: 0.85(60) = 51 seconds. The answer is 58° 20′ 51″.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: DMS to decimal degrees</p>
+    <p>Write 36° 24′ 45″ as a decimal.</p>
+    <p>Divide the minutes by 60 and the seconds by 3600: <math><mrow><mn>36</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>24</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>45</mn></mrow><mrow><mn>3600</mn></mrow></mfrac></mrow></math> = 36.4125°.</p>
+  </div>
+  <p>Minutes and seconds only go up to 59. If rounding gives you 60 seconds, write 0 seconds and add one minute.</p>
+  <h3>Radians</h3>
+  <p>A <strong>radian</strong> measures an angle by comparing the arc to the radius. When the arc is as long as the radius, the angle is 1 radian, or about 57.3°. A half turn is <math><mrow><mi>&#x003C0;</mi></mrow></math> radians, and that gives us both conversions.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 226 178" style="width:226px" role="img" aria-label="A circle where the arc has the same length as the radius. The angle at the center is 1 radian."><circle class="l" cx="96.0" cy="93.6" r="76.8"/><path class="l hi" d="M96.0,93.6 L172.8,93.6"/><path class="l" d="M96.0,93.6 L137.5,29.0"/><path class="l hi" d="M172.8,93.6 A76.8,76.8 0 0 0 137.5,29.0"/><path class="l thin" d="M115.2,93.6 A19.2,19.2 0 0 0 106.4,77.4"/><circle class="dot" cx="96.0" cy="93.6" r="3.4"/><text class="hi" x="136.8" y="110.1" text-anchor="middle">r</text><text class="hi" x="171.0" y="57.7" text-anchor="start">r</text><text x="100.8" y="128.4" text-anchor="middle"></text><text x="118.0" y="86.9" text-anchor="start">1 rad</text></svg></div>
+    </div>
+    <figcaption>The arc and the radius have the same length, so the angle is 1 radian.</figcaption>
+  </figure>
+  <p class="hub-formula"><span>Degrees to radians: multiply by <math><mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>180</mn></mrow></mfrac></mrow></math></span><span>Radians to degrees: multiply by <math><mrow><mfrac><mrow><mn>180</mn></mrow><mrow><mi>&#x003C0;</mi></mrow></mfrac></mrow></math></span></p>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>Angles you will see often</caption><thead><tr><th scope="col">Degrees</th><th scope="col">Radians</th><th scope="col">Degrees</th><th scope="col">Radians</th></tr></thead><tbody>
+    <tr><td>30°</td><td><math><mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></td><td>180°</td><td><math><mrow><mi>&#x003C0;</mi></mrow></math></td></tr>
+    <tr><td>45°</td><td><math><mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></td><td>270°</td><td><math><mrow><mfrac><mrow><mn>3</mn><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></td></tr>
+    <tr><td>60°</td><td><math><mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></td><td>360°</td><td><math><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></td></tr>
+    <tr><td>90°</td><td><math><mrow><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></td><td></td><td></td></tr>
+  </tbody></table></div>
+  <div class="read-example">
+    <p class="read-example__title">Example: both directions</p>
+    <p>150° is <math><mrow><mn>150</mn><mo>&#x000B7;</mo><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>180</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>5</mn><mi>&#x003C0;</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math> ≈ 2.618 radians.</p>
+    <p><math><mrow><mfrac><mrow><mn>7</mn><mi>&#x003C0;</mi></mrow><mrow><mn>12</mn></mrow></mfrac></mrow></math> radians is <math><mrow><mfrac><mrow><mn>7</mn><mi>&#x003C0;</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mn>180</mn></mrow><mrow><mi>&#x003C0;</mi></mrow></mfrac></mrow></math> = 105°.</p>
+  </div>
+  <h2 id="arcs">Arc length and sector area</h2>
+  <p>An arc is a fraction of the circumference, and a sector is the same fraction of the area. For a central angle of 90°, that fraction is <math><mrow><mfrac><mrow><mn>90</mn></mrow><mrow><mn>360</mn></mrow></mfrac></mrow></math>, or one fourth. Radians make the formulas short.</p>
+  <div class="hub-table-wrap"><table class="hub-table"><caption>Arc length and sector area</caption><thead><tr><th scope="col"></th><th scope="col">Angle in radians</th><th scope="col">Angle in degrees</th></tr></thead><tbody>
+    <tr><td>Arc length</td><td><math><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003B8;</mi></mrow></math></td><td><math><mrow><mi>s</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>360</mn></mrow></mfrac><mo>&#x000B7;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi></mrow></math></td></tr>
+    <tr><td>Sector area</td><td><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>r</mi><mn>2</mn></msup><mi>&#x003B8;</mi></mrow></math></td><td><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>360</mn></mrow></mfrac><mo>&#x000B7;</mo><mi>&#x003C0;</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math></td></tr>
+  </tbody></table></div>
+  <p>The formulas <math><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003B8;</mi></mrow></math> and <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>r</mi><mn>2</mn></msup><mi>&#x003B8;</mi></mrow></math> work <strong>only in radians</strong>. If the angle is in degrees, convert it first or use the degree column.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 270 210" style="width:270px" role="img" aria-label="A sector with radius 12 nautical miles and a central angle of 50 degrees. The arc is marked s."><path class="l fill" d="M225.3,142.7 A180,180 0 0 0 138.0,18.1 L48.0,174.0 Z"/><path class="l hi" d="M225.3,142.7 A180,180 0 0 0 138.0,18.1"/><path class="l thin" d="M83.5,167.7 A36.0,36.0 0 0 0 66.0,142.8"/><circle class="dot" cx="48.0" cy="174.0" r="3.4"/><text x="94.7" y="146.3" text-anchor="middle">50°</text><text x="150.0" y="179.0" text-anchor="middle">12 nmi</text><text class="hi" x="202.3" y="70.9" text-anchor="start">s</text><text x="48.0" y="200.0" text-anchor="middle">station</text></svg></div>
+    </div>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: flying an arc</p>
+    <p>An airplane flies an arc that stays 12 nautical miles from a station while it turns through 50° around it. How far does it fly? How much area does the sector cover?</p>
+    <p>In radians, 50° is <math><mrow><mfrac><mrow><mn>5</mn><mi>&#x003C0;</mi></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math> ≈ 0.8727.</p>
+    <p><math><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003B8;</mi></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>12</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>5</mn><mi>&#x003C0;</mi></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math> ≈ 10.5 nautical miles.</p>
+    <p><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">&#x00028;</mo><mn>12</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x000B7;</mo><mfrac><mrow><mn>5</mn><mi>&#x003C0;</mi></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>20</mn><mi>&#x003C0;</mi></mrow></math> ≈ 62.8 square nautical miles.</p>
+  </div>
+  <p>Sometimes you know the arc or the area and need the angle or the radius. Write the formula, put in what you know, and solve.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: working backward</p>
+    <p>An arc is 18 ft long and the radius is 7.5 ft. Then <math><mrow><mn>18</mn><mo>&#x0003D;</mo><mn>7.5</mn><mi>&#x003B8;</mi></mrow></math>, so <math><mrow><mi>&#x003B8;</mi></mrow></math> = 2.4 radians, or about 137.5°.</p>
+    <p>A sector has an area of 60 m² and an angle of 1.2 radians. Then <math><mrow><mn>60</mn><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>1.2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, so <math><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></math> = 100 and <math><mrow><mi>r</mi></mrow></math> = 10 m.</p>
+  </div>
+  <h2 id="inside">Angles inside a circle</h2>
+  <p>Look for the vertex of the angle. Its place tells you the rule.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 194 200" style="width:194px" role="img" aria-label="Center C with a central angle of 96 degrees. Its arc AD is also 96 degrees."><circle class="l" cx="96.8" cy="101.2" r="74.8"/><path class="l hi" d="M41.2,151.3 A74.8,74.8 0 0 0 152.4,151.3"/><path class="l" d="M96.8,101.2 L41.2,151.3"/><path class="l" d="M96.8,101.2 L152.4,151.3"/><path class="l thin" d="M83.7,113.0 A17.6,17.6 0 0 0 109.9,113.0"/><circle class="dot" cx="96.8" cy="101.2" r="3.4"/><text x="96.8" y="137.9" text-anchor="middle">96°</text><text x="96.8" y="91.2" text-anchor="middle">C</text><text x="31.5" y="161.5" text-anchor="middle">A</text><text x="162.1" y="161.5" text-anchor="middle">D</text><text class="hi" x="96.8" y="193.3" text-anchor="middle">96°</text></svg><p>Central angle: the vertex is the center</p></div>
+      <div><svg viewBox="0 0 194 200" style="width:194px" role="img" aria-label="Point B is on the circle. The inscribed angle ABD is 48 degrees and its arc AD is 96 degrees."><circle class="l" cx="96.8" cy="101.2" r="74.8"/><path class="l hi" d="M41.2,151.3 A74.8,74.8 0 0 0 152.4,151.3"/><path class="l" d="M109.8,27.5 L41.2,151.3"/><path class="l" d="M109.8,27.5 L152.4,151.3"/><path class="l thin" d="M98.1,48.7 A24.2,24.2 0 0 0 117.7,50.4"/><circle class="dot" cx="96.8" cy="101.2" r="3.4"/><text x="104.5" y="74.3" text-anchor="middle">48°</text><text x="111.7" y="21.7" text-anchor="middle">B</text><text x="31.5" y="161.5" text-anchor="middle">A</text><text x="162.1" y="161.5" text-anchor="middle">D</text><text class="hi" x="96.8" y="193.3" text-anchor="middle">96°</text></svg><p>Inscribed angle: the vertex is on the circle</p></div>
+    </div>
+  </figure>
+  <p class="hub-formula"><span>Central angle = its arc</span><span>Inscribed angle = <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> of its arc</span><span>All the arcs around a circle add to 360°</span></p>
+  <div class="read-example">
+    <p class="read-example__title">Example: the same arc</p>
+    <p>Arc AD is 96°. The central angle ∠ACD is also 96°. The inscribed angle ∠ABD is 96° ÷ 2 = 48°.</p>
+    <p>Going the other way, an inscribed angle of 48° has an arc of 2(48°) = 96°.</p>
+  </div>
+  <p>If the ends of the arc are the ends of a diameter, the arc is 180°. So the inscribed angle is 90°, a right angle.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 237 209" style="width:237px" role="img" aria-label="Triangle ABC drawn inside a circle. Arc AB is 88 degrees and the angle at B is 58 degrees."><circle class="l" cx="126.5" cy="103.5" r="78.2"/><path class="l fill" d="M53.0,130.2 L97.2,31.0 L182.8,157.8 Z"/><path class="l hi" d="M97.2,31.0 A78.2,78.2 0 0 0 53.0,130.2"/><path class="l thin" d="M89.3,48.6 A19.3,19.3 0 0 0 108.0,47.0"/><text x="100.3" y="71.7" text-anchor="middle">58°</text><text x="40.9" y="139.7" text-anchor="middle">A</text><text x="92.4" y="24.1" text-anchor="middle">B</text><text x="192.0" y="171.8" text-anchor="middle">C</text><text class="hi" x="38.3" y="69.2" text-anchor="middle">88°</text></svg></div>
+    </div>
+  </figure>
+  <div class="read-example">
+    <p class="read-example__title">Example: a triangle in a circle</p>
+    <p>Arc AB is 88° and ∠ABC is 58°. Find ∠BAC and arc BC.</p>
+    <p>∠ACB is inscribed and its arc is AB, so ∠ACB = 88° ÷ 2 = 44°.</p>
+    <p>The angles of the triangle add to 180°, so ∠BAC = 180° − 58° − 44° = 78°.</p>
+    <p>Arc BC goes with ∠BAC, so arc BC = 2(78°) = 156°.</p>
+    <p>Check: arc AC = 2(58°) = 116°, and 88° + 156° + 116° = 360°.</p>
+  </div>
+  <h2 id="speed">Spinning objects</h2>
+  <p>When something spins, there are two speeds. <strong>Angular speed</strong> <math><mrow><mi>&#x003C9;</mi></mrow></math> (omega) tells how fast the angle changes. <strong>Linear speed</strong> <math><mrow><mi>v</mi></mrow></math> tells how fast a point on it moves along its circle.</p>
+  <p class="hub-formula"><span><math><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mi>t</mi></mrow></mfrac></mrow></math></span><span><math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003C9;</mi></mrow></math>, with <math><mrow><mi>&#x003C9;</mi></mrow></math> in radians per unit of time</span></p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 244 202" style="width:244px" role="img" aria-label="A propeller seen from the front. In the same turn, a point at the tip moves along a longer arc than a point halfway out."><circle class="l thin dash" cx="110.4" cy="105.8" r="87.4"/><path class="l hi" d="M194.8,83.2 A87.4,87.4 0 0 0 140.3,23.7"/><path class="l hi" d="M152.6,94.5 A43.7,43.7 0 0 0 125.3,64.7"/><path class="l" d="M26.0,128.4 L194.8,83.2"/><path class="l dash" d="M110.4,105.8 L140.3,23.7"/><circle class="dot" cx="110.4" cy="105.8" r="3.4"/><circle class="dot" cx="194.8" cy="83.2" r="3.4"/><circle class="dot" cx="152.6" cy="94.5" r="3.4"/><text x="201.3" y="88.2" text-anchor="start">tip</text><text x="158.1" y="114.2" text-anchor="middle">halfway</text></svg></div>
+    </div>
+    <figcaption>Both points turn through the same angle, but the tip travels twice as far. So it moves twice as fast.</figcaption>
+  </figure>
+  <p>Engine speeds are often in <strong>rpm</strong>, revolutions per minute. One revolution is <math><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math> radians, so multiply rpm by <math><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math> to get radians per minute. Divide by 60 to get radians per second.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a propeller tip</p>
+    <p>A propeller is 74 inches across and turns at 2400 rpm. How fast is the tip moving?</p>
+    <p>The radius is 37 inches. In feet, that is 37 ÷ 12 ≈ 3.0833 ft.</p>
+    <p><math><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2400</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>60</mn></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>80</mn><mi>&#x003C0;</mi></mrow></math> ≈ 251.33 radians per second.</p>
+    <p><math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003C9;</mi></mrow></math> ≈ 3.0833(251.33) ≈ 774.9 ft/s.</p>
+    <p>In miles per hour: <math><mrow><mn>774.9</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>3600</mn></mrow><mrow><mn>5280</mn></mrow></mfrac></mrow></math> ≈ 528 mph.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: from speed to rpm</p>
+    <p>An airplane taxis at 18 ft/s on a wheel with a radius of 0.75 ft. How fast does the wheel turn?</p>
+    <p><math><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math> <math><mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>18</mn></mrow><mrow><mn>0.75</mn></mrow></mfrac></mrow></math> = 24 radians per second.</p>
+    <p>In rpm: <math><mrow><mfrac><mrow><mn>24</mn><mo stretchy="false">&#x00028;</mo><mn>60</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></mfrac></mrow></math> ≈ 229 rpm.</p>
+  </div>
+  <h2 id="cylinders">Cylinders</h2>
+  <p><strong>Volume</strong> is how much a cylinder holds. <strong>Surface area</strong> is how much material covers the outside. If you cut a can open and flatten it, you get two circles and a rectangle. The rectangle is as wide as the circumference.</p>
+  <figure class="read-fig">
+    <div class="read-fig__row">
+      <div><svg viewBox="0 0 193 212" style="width:193px" role="img" aria-label="A closed cylinder with radius r and height h."><ellipse class="l fill" cx="87.4" cy="41.4" rx="59.8" ry="25.3"/><path class="l" d="M27.6,41.4 L27.6,165.6"/><path class="l" d="M147.2,41.4 L147.2,165.6"/><path class="l" d="M27.6,165.6 A59.8,25.3 0 0 0 147.2,165.6"/><path class="l dash thin" d="M27.6,165.6 A59.8,25.3 0 0 1 147.2,165.6"/><path class="l hi" d="M87.4,41.4 L147.2,41.4"/><circle class="dot" cx="87.4" cy="41.4" r="3.4"/><text class="hi" x="115.9" y="56.5" text-anchor="middle">r</text><text x="156.4" y="110.8" text-anchor="start">h</text></svg><p>Closed can</p></div>
+      <div><svg viewBox="0 0 267 239" style="width:267px" role="img" aria-label="The same can cut open and flattened: a rectangle that is 2 pi r wide and h tall, with a circle of radius r above it and another below it."><path class="l fill" d="M17.8,157.8 L249.0,157.8 L249.0,81.4 L17.8,81.4 Z"/><circle class="l fill" cx="133.4" cy="44.6" r="36.8"/><circle class="l fill" cx="133.4" cy="194.6" r="36.8"/><path class="l hi" d="M133.4,44.6 L170.2,44.6"/><circle class="dot" cx="133.4" cy="44.6" r="3.4"/><text class="hi" x="151.8" y="36.8" text-anchor="middle">r</text><text x="133.4" y="124.6" text-anchor="middle">width = 2πr</text><text x="242.1" y="124.6" text-anchor="end">h</text></svg><p>Cut open</p></div>
+    </div>
+  </figure>
+  <p class="hub-formula"><span>Volume: <math><mrow><mi>V</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><msup><mi>r</mi><mn>2</mn></msup><mi>h</mi></mrow></math></span><span>Curved side: <math><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi><mi>h</mi></mrow></math></span><span>Whole surface of a closed cylinder: <math><mrow><mi>S</mi><mi>A</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi><mi>h</mi></mrow></math></span></p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a closed tank</p>
+    <p>A tank is 3 ft across and 4 ft tall. Find its volume and surface area.</p>
+    <p>The radius is 1.5 ft.</p>
+    <p><math><mrow><mi>V</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>1.5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>9</mn><mi>&#x003C0;</mi></mrow></math> ≈ 28.3 ft³.</p>
+    <p><math><mrow><mi>S</mi><mi>A</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>1.5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>1.5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>4.5</mn><mi>&#x003C0;</mi><mo>&#x0002B;</mo><mn>12</mn><mi>&#x003C0;</mi></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>16.5</mn><mi>&#x003C0;</mi></mrow></math> ≈ 51.8 ft².</p>
+  </div>
+  <p>Volume is in cubic units and surface area is in square units. If a cylinder has no lid, count only one circle.</p>
+  <div class="read-example">
+    <p class="read-example__title">Example: a pipe</p>
+    <p>A pipe is 100 cm long. Its outer radius is 2.5 cm and its inner radius is 2 cm. How much metal is in it?</p>
+    <p>Take the outer cylinder and subtract the hole: <math><mrow><mi>V</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>2.5</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>225</mn><mi>&#x003C0;</mi></mrow></math> ≈ 706.9 cm³.</p>
+  </div>
+  <div class="read-example">
+    <p class="read-example__title">Example: ordering concrete</p>
+    <p>A round helicopter pad has a radius of 20 ft and is 6 inches thick. Concrete is sold by the whole cubic yard. How much should you order?</p>
+    <p>Match the units first: 6 inches is 0.5 ft.</p>
+    <p><math><mrow><mi>V</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>20</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo></mrow></math> <math><mrow><mo>&#x0003D;</mo><mn>200</mn><mi>&#x003C0;</mi></mrow></math> ≈ 628.3 ft³.</p>
+    <p>A cubic yard is 27 ft³, and 628.3 ÷ 27 ≈ 23.3. Round up so there is enough: 24 cubic yards.</p>
+  </div>
+  <h2 id="mistakes">Watch out for these</h2>
+  <ul>
+    <li>Using the diameter where the formula needs the radius.</li>
+    <li>Putting degrees into <math><mrow><mi>s</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003B8;</mi></mrow></math>, <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>r</mi><mn>2</mn></msup><mi>&#x003B8;</mi></mrow></math> or <math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>r</mi><mi>&#x003C9;</mi></mrow></math>. These need radians.</li>
+    <li>Reading 0.5° as 50 minutes. It is 0.5(60) = 30 minutes.</li>
+    <li>Mixing up central and inscribed angles. Find the vertex first.</li>
+    <li>Mixing inches and feet.</li>
+    <li>Rounding too early. Keep all the digits in your calculator until the last step.</li>
+  </ul>
+  <h2 id="check">Check yourself</h2>
+  <p>Try each one on paper, then open it to see the answer.</p>
+  <div class="hub-practice">
+    <details><summary>1. Write 107.63° in degrees, minutes and seconds.</summary>
+      <p>0.63(60) = 37.8 and 0.8(60) = 48, so it is 107° 37′ 48″.</p>
+    </details>
+    <details><summary>2. Write 9° 54′ 27″ as a decimal, to four decimal places.</summary>
+      <p><math><mrow><mn>9</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>54</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>27</mn></mrow><mrow><mn>3600</mn></mrow></mfrac></mrow></math> = 9.9075°</p>
+    </details>
+    <details><summary>3. Convert 220° to radians. Give the exact answer and a decimal with three places.</summary>
+      <p><math><mrow><mfrac><mrow><mn>11</mn><mi>&#x003C0;</mi></mrow><mrow><mn>9</mn></mrow></mfrac></mrow></math> ≈ 3.840 radians</p>
+    </details>
+    <details><summary>4. A circle has a radius of 6.4 m. For a central angle of 80°, find the arc length and the sector area to one decimal place.</summary>
+      <p>80° is <math><mrow><mfrac><mrow><mn>4</mn><mi>&#x003C0;</mi></mrow><mrow><mn>9</mn></mrow></mfrac></mrow></math> radians. The arc is 8.9 m, and the sector is 28.6 m².</p>
+    </details>
+    <details><summary>5. An inscribed angle is 33°. Find its arc, and the central angle for the same arc.</summary>
+      <p>Both are 66°.</p>
+    </details>
+    <details><summary>6. A wheel is 2.2 ft across and turns at 150 rpm. How fast does a point on the rim move, in feet per second?</summary>
+      <p><math><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>5</mn><mi>&#x003C0;</mi></mrow></math> ≈ 15.708 radians per second, so <math><mrow><mi>v</mi></mrow></math> = 1.1(15.708) ≈ 17.3 ft/s.</p>
+    </details>
+    <details><summary>7. A closed cylinder has a radius of 5 in and a height of 12 in. Find its volume and surface area to one decimal place.</summary>
+      <p><math><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>300</mn><mi>&#x003C0;</mi></mrow></math> ≈ 942.5 in³ and <math><mrow><mi>S</mi><mi>A</mi><mo>&#x0003D;</mo><mn>170</mn><mi>&#x003C0;</mi></mrow></math> ≈ 534.1 in².</p>
+    </details>
+  </div>
+  <h2 id="more">More help</h2>
+  <ul>
+    <li><a href="/slides/Math130Unit2D.html">Slides: Circles, radians, velocity and solids</a></li>
+    <li><a href="/130Test2.html">Unit 2 lesson and practice</a></li>
+    <li><a href="https://www.youtube.com/watch?v=FcDyaiHO4GQ">Video: DMS to decimal degrees</a></li>
+    <li><a href="https://www.youtube.com/watch?v=JmLN3QxshlE">Video: Radians and degrees</a></li>
+    <li><a href="https://www.youtube.com/watch?v=XUus6-9E9sQ">Video: Circle sectors and arc length</a></li>
+    <li>Earlier reading: <a href="/courses/math130-polygons.html">Angles and polygons</a></li>
+  </ul>
+</main>
