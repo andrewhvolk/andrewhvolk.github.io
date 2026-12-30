@@ -540,23 +540,23 @@
     }
 
     // ------------------------------------------------------- the test
-    // Question order and points of the Fall 2026 Test 2 (200 points).
+    // The question types of Test 2 and their points (200 in all).
     const TEST2 = [
         { skill: 'compound', points: 10, label: 'Compound interest', area: 'Section 4.2' },
         { skill: 'continuous', points: 10, label: 'Continuous compounding', area: 'Section 4.2' },
-        { skill: 'toLog', points: 15, label: 'Exponential to logarithmic form', area: 'Section 4.3' },
-        { skill: 'toExp', points: 15, label: 'Logarithmic to exponential form', area: 'Section 4.3' },
-        { skill: 'solveLn', points: 15, label: 'Solve ln x = c', area: 'Section 4.3' },
-        { skill: 'solveBase', points: 15, label: 'Solve bˣ = c', area: 'Section 4.3' },
-        { skill: 'parallel', points: 20, label: 'Angles across parallel lines', area: 'Angles and polygons' },
-        { skill: 'similar', points: 20, label: 'Similar triangles', area: 'Angles and polygons' },
-        { skill: 'trapezoid', points: 10, label: 'Trapezoid area', area: 'Angles and polygons' },
-        { skill: 'heron', points: 10, label: "Heron's formula", area: 'Angles and polygons' },
+        { skill: 'toLog', points: 10, label: 'Exponential to logarithmic form', area: 'Section 4.3' },
+        { skill: 'toExp', points: 10, label: 'Logarithmic to exponential form', area: 'Section 4.3' },
+        { skill: 'solveLn', points: 12, label: 'Solve ln x = c', area: 'Section 4.3' },
+        { skill: 'solveBase', points: 12, label: 'Solve bˣ = c', area: 'Section 4.3' },
+        { skill: 'parallel', points: 14, label: 'Angles across parallel lines', area: 'Angles and polygons' },
+        { skill: 'similar', points: 24, label: 'Similar triangles', area: 'Angles and polygons' },
+        { skill: 'trapezoid', points: 14, label: 'Trapezoid area', area: 'Angles and polygons' },
+        { skill: 'heron', points: 16, label: "Heron's formula", area: 'Angles and polygons' },
         { skill: 'toDms', points: 10, label: 'Decimal degrees to DMS', area: 'Degrees, minutes, seconds' },
         { skill: 'toDecimal', points: 10, label: 'DMS to decimal degrees', area: 'Degrees, minutes, seconds' },
-        { skill: 'inscribedArc', points: 20, label: 'Inscribed angle and arc length', area: 'Circles' },
+        { skill: 'inscribedArc', points: 24, label: 'Inscribed angle and arc length', area: 'Circles' },
         { skill: 'sector', points: 10, label: 'Sector area', area: 'Circles' },
-        { skill: 'speed', points: 10, label: 'Linear speed', area: 'Circles' }
+        { skill: 'speed', points: 14, label: 'Linear speed', area: 'Circles' }
     ];
     const PAGES = [[1, 2, 3, 4, 5], [6, 7, 8], [9, 10, 11, 12], [13, 14, 15]];
 

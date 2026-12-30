@@ -126,10 +126,10 @@ DECKS = [
     {
         "id": "Math130Unit1B",
         "title": "Linear Equations and Lines",
-        "section": "Review R.6 · Sections 1.1, 1.2, 1.4",
+        "section": "Sections 1.1, 1.2, and 2.4",
         "subtitle": "Solve, rearrange, interpret slope, and write line equations",
-        "assessment": "Quiz 2",
-        "aleks": "ALEKS Review R.6 and Sections 1.1, 1.2, 1.4",
+        "assessment": "Quizzes 2 and 4",
+        "aleks": "ALEKS Sections 1.1, 1.2, and 2.4",
         "objective_ids": "u1b-linear u1b-formula u1b-slope u1b-lines",
         "objectives": [
             "solve linear equations and identify special cases",
@@ -149,7 +149,7 @@ DECKS = [
             ("You try: equation-to-line chain", '<ol><li>Solve $-\\frac12x-\\frac43=\\frac{7x-7}{3}$.</li><li>Solve $d=rt$ for $t$.</li><li>Write the line through $(2,-1)$ perpendicular to $y=\\frac12x+4$.</li></ol>', '<ol><li>$x=6/17$</li><li>$t=d/r$</li><li>Slope $-2$: $y+1=-2(x-2)$, or $y=-2x+3$</li></ol>', "u1b-linear u1b-formula u1b-lines"),
         ],
         "checkpoint": (
-            "Quiz 2 checkpoint",
+            "Unit 1B checkpoint",
             [
                 "Solve $4(2x-3)=5x+9$ and check.",
                 "Solve $V=\\frac13Bh$ for $h$.",
@@ -163,10 +163,10 @@ DECKS = [
     {
         "id": "Math130Unit1C",
         "title": "Functions and Coordinate Geometry",
-        "section": "Sections 2.1, 2.2, 2.4",
+        "section": "Sections 2.1 and 2.2, plus functions",
         "subtitle": "Relations, function notation, domain and range, distance, midpoint, and circles",
         "assessment": "Quiz 3",
-        "aleks": "ALEKS Sections 2.1, 2.2, 2.4",
+        "aleks": "ALEKS Sections 2.1 and 2.2, plus functions",
         "objective_ids": "u1c-function u1c-domain u1c-coordinate u1c-circle",
         "objectives": [
             "decide whether a relation defines a function",
@@ -186,7 +186,7 @@ DECKS = [
             ("You try: connect representation and geometry", '<ol><li>For $f(x)=3x-7$, solve $f(x)=11$.</li><li>State the domain of $h(x)=\\sqrt{x+5}$.</li><li>For $A(-1,2)$ and $B(5,10)$, find midpoint and distance.</li></ol>', '<ol><li>$x=6$</li><li>$[-5,\\infty)$</li><li>Midpoint $(2,6)$; distance $10$</li></ol>', "u1c-function u1c-domain u1c-coordinate"),
         ],
         "checkpoint": (
-            "Quiz 3 checkpoint",
+            "Unit 1C checkpoint",
             [
                 "Explain why $\\{(-1,2),(0,4),(2,4)\\}$ is a function.",
                 "Find the domain of $p(x)=1/(x^2-9)$.",
@@ -200,10 +200,10 @@ DECKS = [
     {
         "id": "Math130Unit1D",
         "title": "Quadratic Equations and Applications",
-        "section": "Sections 2.5 and 3.1 learning window",
+        "section": "Sections 1.4 and 3.1",
         "subtitle": "Solve quadratics, interpret vertices, and connect solutions to context",
-        "assessment": "Quiz 4",
-        "aleks": "ALEKS Sections 2.5 and 3.1, then Test 1",
+        "assessment": "Quizzes 3 and 4",
+        "aleks": "ALEKS Sections 1.4 and 3.1",
         "objective_ids": "u1d-form u1d-solve u1d-vertex u1d-apply",
         "objectives": [
             "write a quadratic in standard form",
@@ -223,7 +223,7 @@ DECKS = [
             ("You try: solve and interpret", '<ol><li>Solve $2x^2-5x-3=0$.</li><li>Find the vertex of $f(x)=2x^2-12x+7$ and state max/min.</li><li>A height model has roots $-1$ and $6$. Which time is physically meaningful?</li></ol>', '<ol><li>$x=3$ or $x=-1/2$</li><li>Vertex $(3,-11)$; minimum</li><li>$t=6$ if time begins at $0$</li></ol>', "u1d-solve u1d-vertex u1d-apply"),
         ],
         "checkpoint": (
-            "Quiz 4 checkpoint",
+            "Unit 1D checkpoint",
             [
                 "Solve $3x^2+x-2=0$ by factoring.",
                 "Use the quadratic formula on $x^2+4x-1=0$.",

@@ -615,9 +615,9 @@
 </main>
 </div>
 
-<script src="assets/js/math130-test3-skills.js?v=20261224-spring"></script>
+<script src="assets/js/math130-test3-skills.js?v=20261229-align"></script>
 <script src="assets/js/math130-final-diagrams.js?v=20261211-skills"></script>
-<script src="assets/js/math130-final-exam.js?v=20261211-skills"></script>
+<script src="assets/js/math130-final-exam.js?v=20261229-align"></script>
 <script>
     let currentMissionIndex = 0;
     let currentProblemObj = null;
@@ -827,7 +827,7 @@
         const fields = problem.type === "multi" ? problem.fields : [{ validAnswers: problem.validAnswers }];
         if (fields.some(field => field.monomial)) return "Enter the whole expression, for example x^6*y^8/z^4. Use parentheses around a denominator with several factors. All written exponents must be positive.";
         if (fields.some(field => field.exact)) return "Enter exact fractions or radicals using sqrt(...).";
-        if (fields.some(field => field.bearing)) return "Use a compass heading or a quadrant bearing such as N 34.567 E. Follow the rounding requested in the question.";
+        if (fields.some(field => field.bearing)) return "Use a compass heading or a quadrant bearing such as N 34.5 E. Follow the rounding requested in the question.";
         const hasTextFields = fields.some(field => field.validAnswers);
         const hasNumericFields = problem.type === "numeric" || fields.some(field => !field.validAnswers);
 

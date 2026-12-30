@@ -10,9 +10,9 @@ const trig={sin:Math.sin,cos:Math.cos};
 const variants=[new Set(),new Set(),new Set(),new Set(),new Set(),new Set()];
 for(let seed=0;seed<1000;seed++){
     const quiz=skills.buildSection53Rehearsal(skills.mulberry32(seed));
-    assert.deepEqual(quiz.map(q=>q.points),[20,20,10,15,15,25]);
+    assert.deepEqual(quiz.map(q=>q.points),[18,18,10,15,15,24]);
     assert.deepEqual(quiz.map(q=>q.number),[1,2,3,4,5,6]);
-    assert.equal(quiz.reduce((sum,q)=>sum+q.points,0),105);
+    assert.equal(quiz.reduce((sum,q)=>sum+q.points,0),100);
     quiz.forEach((q,i)=>{
         variants[i].add(q.q);
         for(const text of [q.q,q.solution]){
@@ -72,6 +72,6 @@ assert.ok(!hub.includes('Aviation practice: Quiz 11 format'));
 assert.ok(!hub.includes('Nov 16: Quiz 11 practice with worked answers'));
 const page=fs.readFileSync(path.join(root,'130Test3.html'),'utf8');
 assert.match(page,/params.get\('practice'\) === 'quiz11'/);
-assert.match(page,/math130-test3-skills\.js\?v=20261224-spring/,'Refresh cached shared code when publishing the new blueprint');
+assert.match(page,/math130-test3-skills\.js\?v=20261229-align/,'Refresh cached shared code when publishing the new blueprint');
 assert.ok(!page.includes('Aviation practice — Spring Quiz 11 format'));
-console.log('PASS: 1,000 complete paper blueprints; exact forms, both equation units, sign pairs, integer radii, six ratios, and intentional 105/100 scoring.');
+console.log('PASS: 1,000 complete paper blueprints; exact forms, both equation units, sign pairs, integer radii, six ratios, and 100-point scoring.');

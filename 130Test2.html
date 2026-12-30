@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
   <link rel="stylesheet" href="/styles.css?v=20261023-1">
 <script src="theme.js?v=20260928-1"></script>
-<script src="assets/js/math130-test2-skills.js?v=20261028-3"></script>
+<script src="assets/js/math130-test2-skills.js?v=20261229-align"></script>
 <title>Math 130 — Test 2 Review (Spring 2027)</title>
 
 <!-- KaTeX for Math Rendering (CDN first, local fallback) -->
@@ -901,7 +901,7 @@
     <article class="learning-step">
       <div class="learning-step__meta">Step 3 · Unit 2C · Quiz 7</div>
       <h3>Geometry foundations and polygons</h3>
-      <p>Use the two-session HTML deck for angles, parallel lines, triangles, polygon area, and similarity before the eight-question checkpoint.</p>
+      <p>Use the two-session HTML deck for angles, parallel lines, triangles, polygon area, and similarity before the six-question checkpoint.</p>
       <div class="learning-step__actions">
         <a class="learning-action--primary" href="slides/Math130Unit2C.html" target="_blank" rel="noopener">Learn with 2C</a>
         <button type="button" onclick="openUnitPractice()">Targeted practice</button>
@@ -911,12 +911,13 @@
     <article class="learning-step">
       <div class="learning-step__meta">Step 4 · Unit 2D · Quiz 8</div>
       <h3>Circles, radians, and solids</h3>
-      <p>Radians, arc length, sectors, speed, and cylinder volume and surface area. The DMS practice converts decimal degrees to degrees, minutes, and seconds.</p>
+      <p>Radians, arc length, sectors, circle angles, speed, and degrees, minutes, and seconds. The cylinder lesson is an extra topic.</p>
       <div class="learning-step__actions">
         <a class="learning-action--primary" href="slides/Math130Unit2D.html" target="_blank" rel="noopener">Learn with 2D</a>
         <a href="slides/math130-solids-after-quiz8-2026-10-21.html" target="_blank" rel="noopener">Cylinder lesson</a>
         <button type="button" onclick="openUnitPractice()">Targeted practice</button>
-        <button type="button" onclick="launchUnitCheckpoint(8)">DMS practice</button>
+        <button type="button" onclick="launchUnitCheckpoint(8)">Quiz 8 checkpoint</button>
+        <button type="button" onclick="launchUnitCheckpoint('dms')">DMS practice</button>
       </div>
     </article>
     <article class="learning-step learning-step--assessment">
@@ -1077,11 +1078,11 @@
 <div class="formula-math dual-line">$$A = \sqrt{s(s-a)(s-b)(s-c)}$$ $$s = \frac{a+b+c}{2}$$</div>
 <div class="formula-vars">Printed on Test 2 for the three-side triangle problem, with the semiperimeter $s$.</div>
 </div>
-<div class="formula-card memorize-card">
-<div class="formula-badge status-memorize">Memorize</div>
+<div class="formula-card useful-card">
+<div class="formula-badge status-supplemental">Useful</div>
 <div class="formula-title">Parallel Lines / Segment Proportions</div>
 <div class="formula-math">$$\frac{AC}{CE} = \frac{BD}{DE}$$</div>
-<div class="formula-vars">When parallel lines cut transversals, corresponding segments are proportional. Match top-to-top and bottom-to-bottom segments.</div>
+<div class="formula-vars">When parallel lines cut transversals, corresponding segments are proportional. Match top-to-top and bottom-to-bottom segments. Extra practice with proportions.</div>
 </div>
 <div class="formula-card useful-card">
 <div class="formula-badge status-supplemental">Useful</div>
@@ -1137,11 +1138,11 @@
 <div class="formula-math compact-math">$$m(\angle\,\text{inscribed}) = \frac{1}{2}m(\text{intercepted arc})$$</div>
 <div class="formula-vars">An inscribed angle is half of its intercepted arc</div>
 </div>
-<div class="formula-card memorize-card">
-<div class="formula-badge status-memorize">Memorize</div>
+<div class="formula-card useful-card">
+<div class="formula-badge status-supplemental">Useful</div>
 <div class="formula-title">Intersecting Chords Angle Theorem</div>
 <div class="formula-math dual-line compact-math">$$m\angle = \frac{1}{2}\big(m(\text{arc }1)+m(\text{arc }2)\big)$$</div>
-<div class="formula-vars">For angles formed by two chords intersecting inside a circle</div>
+<div class="formula-vars">Extra topic, for angles formed by two chords that cross inside a circle</div>
 </div>
 <div class="formula-card memorize-card">
 <div class="formula-badge status-memorize">Memorize</div>
@@ -1173,7 +1174,7 @@
 <!-- Mock Exam CTA -->
 <div id="exam-cta" class="review-callout review-callout--exam review-callout--highlight">
 <h3 class="review-callout__title review-callout__title--exam">🎯 Test 2 Readiness Check</h3>
-<p class="review-callout__body review-callout__body--md">The 15 question types and point values of Test 2 (200 points), in a random order with new numbers every time: interest (20), logarithms (60), angles and polygons (60), DMS (20) and circles (40). Both interest formulas, change of base and Heron's formula are printed on Test 2; every other formula is from memory.</p>
+<p class="review-callout__body review-callout__body--md">The 15 question types and point values of Test 2 (200 points), in a random order with new numbers every time: interest (20), logarithms (44), angles and polygons (68), DMS (20) and circles (48). Both interest formulas, change of base and Heron's formula are printed on Test 2; every other formula is from memory.</p>
 <button class="btn-primary" id="btn-start-exam" onclick="startMockExam()">Start Test 2 Checkpoint</button>
 </div>
 <!-- Mock Quiz CTA -->
@@ -1187,13 +1188,17 @@
 </button>
 <button class="btn-secondary review-option-button" onclick="startMockQuiz(6)">
 <div class="review-option-title">Topic practice — Section 4.3</div>
-<div class="review-option-copy">Logarithms</div>
+<div class="review-option-copy">Switching forms, evaluating logs, a missing base, and equations with a log or an exponential on one or both sides (8 questions)</div>
 </button>
 <button class="btn-secondary review-option-button" onclick="startMockQuiz(7)">
-<div class="review-option-title">Topic practice — Polygon geometry (8 questions)</div>
-<div class="review-option-copy">Similar Triangles, Parallel Lines, Triangle/Polygon Areas, Degrees ↔ DMS Conversions</div>
+<div class="review-option-title">Topic practice — Polygon geometry (6 questions)</div>
+<div class="review-option-copy">Similar triangles, parallel lines, and areas of trapezoids, parallelograms, and triangles</div>
 </button>
 <button class="btn-secondary review-option-button" onclick="startMockQuiz(8)">
+<div class="review-option-title">Topic practice — Circles and conversions (9 questions)</div>
+<div class="review-option-copy">Arcs, sectors, central and inscribed angles, degrees ↔ radians, DMS conversions, and speed</div>
+</button>
+<button class="btn-secondary review-option-button" onclick="startMockQuiz('dms')">
 <div class="review-option-title">Skill practice — Decimal Degrees → DMS</div>
 <div class="review-option-copy">Convert decimal degree measures to degrees, minutes, and seconds to the nearest second.</div>
 </button>
@@ -2945,28 +2950,109 @@
 
                 if (type < 0.33) {
                     return {
-                        q: `Condense into a single logarithm: $\log_{${b}}(${x}) + \log_{${b}}(${y})$`,
-                        entryNote: `Condense into a single logarithm. Enter only the argument of the final logarithm. Example: if the result is $\log_{${b}}(21)$, enter <strong>21</strong>.`,
+                        q: `Condense into a single logarithm: $\\log_{${b}}(${x}) + \\log_{${b}}(${y})$`,
+                        entryNote: `Condense into a single logarithm. Enter only the argument of the final logarithm. Example: if the result is $\\log_{${b}}(21)$, enter <strong>21</strong>.`,
                         inputType: 'log_argument', a: x * y, tol: 0.1, displayBase: b,
-                        solution: `Use the Product Rule: $\log_b(M) + \log_b(N) = \log_b(MN)$. <br> $\log_{${b}}(${x} \cdot ${y}) = \log_{${b}}(${x * y})$`
+                        solution: `Use the Product Rule: $\\log_b(M) + \\log_b(N) = \\log_b(MN)$. <br> $\\log_{${b}}(${x} \\cdot ${y}) = \\log_{${b}}(${x * y})$`
                     };
                 } else if (type < 0.66) {
                     const k = Math.floor(Math.random() * 4) + 2;
                     return {
-                        q: `Rewrite as a single logarithm: $${k}\log_{${b}}(${x})$`,
-                        entryNote: `Rewrite as one logarithm. Enter only the argument of the final logarithm. Example: if the result is $\log_{${b}}(16)$, enter <strong>16</strong>.`,
+                        q: `Rewrite as a single logarithm: $${k}\\log_{${b}}(${x})$`,
+                        entryNote: `Rewrite as one logarithm. Enter only the argument of the final logarithm. Example: if the result is $\\log_{${b}}(16)$, enter <strong>16</strong>.`,
                         inputType: 'log_argument', a: Math.pow(x, k), tol: 0.1, displayBase: b,
-                        solution: `Use the Power Rule: $k\log_b(M) = \log_b(M^k)$. <br> $\log_{${b}}(${x}^{${k}}) = \log_{${b}}(${Math.pow(x, k)})$`
+                        solution: `Use the Power Rule: $k\\log_b(M) = \\log_b(M^k)$. <br> $\\log_{${b}}(${x}^{${k}}) = \\log_{${b}}(${Math.pow(x, k)})$`
                     };
                 } else {
                     const big = x * y;
                     return {
-                        q: `Condense into a single logarithm: $\log_{${b}}(${big}) - \log_{${b}}(${y})$`,
-                        entryNote: `Condense into a single logarithm. Enter only the argument of the final logarithm. Example: if the result is $\log_{${b}}(7)$, enter <strong>7</strong>.`,
+                        q: `Condense into a single logarithm: $\\log_{${b}}(${big}) - \\log_{${b}}(${y})$`,
+                        entryNote: `Condense into a single logarithm. Enter only the argument of the final logarithm. Example: if the result is $\\log_{${b}}(7)$, enter <strong>7</strong>.`,
                         inputType: 'log_argument', a: x, tol: 0.1, displayBase: b,
-                        solution: `Use the Quotient Rule: $\log_b(M) - \log_b(N) = \log_b\left(\frac{M}{N}\right)$. <br> $\log_{${b}}\left(\frac{${big}}{${y}}\right) = \log_{${b}}(${x})$`
+                        solution: `Use the Quotient Rule: $\\log_b(M) - \\log_b(N) = \\log_b\\left(\\frac{M}{N}\\right)$. <br> $\\log_{${b}}\\left(\\frac{${big}}{${y}}\\right) = \\log_{${b}}(${x})$`
                     };
                 }
+            }
+        },
+        {
+            id: 'log_exact', section: 'Section 4.3',
+            label: 'Evaluate Logs Without a Calculator',
+            generate: () => {
+                const pick = list => list[Math.floor(Math.random() * list.length)];
+                const kind = Math.floor(Math.random() * 4);
+                if (kind === 0) {
+                    const [b, m] = pick([[2, 5], [2, 6], [3, 4], [5, 3], [6, 3], [7, 2], [10, 4]]);
+                    return { q: `Evaluate $\\log_{${b}} ${b ** m}$ without a calculator.`, inputType: 'number', a: m, tol: 0,
+                        solution: `Ask what power of ${b} gives ${b ** m}. Since $${b}^{${m}} = ${b ** m}$, the answer is ${m}.` };
+                }
+                if (kind === 1) {
+                    const [b, m] = pick([[2, 3], [2, 4], [3, 2], [4, 2], [5, 2], [6, 2], [10, 3]]);
+                    return { q: `Evaluate $\\log_{${b}} \\frac{1}{${b ** m}}$ without a calculator.`, inputType: 'number', a: -m, tol: 0,
+                        solution: `$${b}^{-${m}} = \\frac{1}{${b ** m}}$, so the answer is $-${m}$.` };
+                }
+                if (kind === 2) {
+                    const m = pick([2, 3, 4, 6, 7, 8]), below = Math.random() < 0.5;
+                    return { q: `Evaluate $\\ln\\left(${below ? `\\frac{1}{e^{${m}}}` : `e^{${m}}`}\\right)$ without a calculator.`, inputType: 'number', a: below ? -m : m, tol: 0,
+                        solution: `${below ? `$\\frac{1}{e^{${m}}} = e^{-${m}}$, and the` : 'The'} natural log undoes base $e$, so the answer is $${below ? '-' : ''}${m}$.` };
+                }
+                const b = pick([3, 5, 6, 7, 12, 15]), one = Math.random() < 0.5;
+                return { q: `Evaluate $\\log_{${b}} ${one ? 1 : b}$ without a calculator.`, inputType: 'number', a: one ? 0 : 1, tol: 0,
+                    solution: one ? `$${b}^0 = 1$, so the answer is 0.` : `$${b}^1 = ${b}$, so the answer is 1.` };
+            }
+        },
+        {
+            id: 'log_base', section: 'Section 4.3',
+            label: 'Find a Missing Base',
+            generate: () => {
+                const pick = list => list[Math.floor(Math.random() * list.length)];
+                const [b, m] = pick([[6, 2], [9, 2], [11, 2], [13, 2], [14, 2], [4, 3], [6, 3], [7, 3], [8, 3], [9, 3], [11, 3], [3, 4], [5, 4]]);
+                return { q: `Solve $\\log_x ${b ** m} = ${m}$. Rewrite it in exponential form first.`, inputType: 'number', a: b, tol: 0,
+                    solution: `Exponential form is $x^{${m}} = ${b ** m}$, so $x = \\sqrt[${m}]{${b ** m}} = ${b}$.${m % 2 ? '' : ` The base must be positive, so $-${b}$ is not a solution.`}` };
+            }
+        },
+        {
+            id: 'log_solve_form', section: 'Section 4.3',
+            label: 'Rewrite, Then Solve',
+            generate: variant => {
+                const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+                const kind = ['ln-multiple', 'e-shifted', 'power-of-ten'].includes(variant) ? variant : ['ln-multiple', 'e-shifted', 'power-of-ten'][int(0, 2)];
+                if (kind === 'ln-multiple') {
+                    const m = int(2, 9), c = int(2, 5), ans = Math.exp(c) / m;
+                    return { q: `Solve $\\ln ${m}x = ${c}$. Rewrite it in exponential form first. Round to 3 decimal places.`, inputType: 'number', a: ans, tol: 0.0005,
+                        solution: `Exponential form is $${m}x = e^{${c}}$. Divide by ${m}: $x = \\frac{e^{${c}}}{${m}} \\approx ${ans.toFixed(3)}$.` };
+                }
+                if (kind === 'e-shifted') {
+                    const s = int(1, 8), N = int(5, 60), plus = Math.random() < 0.5, ans = Math.log(N) + (plus ? -s : s);
+                    return { q: `Solve $e^{x ${plus ? '+' : '-'} ${s}} = ${N}$. Rewrite it in logarithmic form first. Round to 3 decimal places.`, inputType: 'number', a: ans, tol: 0.0005,
+                        solution: `Logarithmic form is $x ${plus ? '+' : '-'} ${s} = \\ln ${N}$, so $x = \\ln ${N} ${plus ? '-' : '+'} ${s} \\approx ${ans.toFixed(3)}$.` };
+                }
+                const N = int(12, 980) * 5 + int(1, 4), ans = Math.log10(N);
+                return { q: `Solve $10^x = ${N}$. Rewrite it in logarithmic form first. Round to 3 decimal places.`, inputType: 'number', a: ans, tol: 0.0005,
+                    solution: `Logarithmic form is $x = \\log ${N} \\approx ${ans.toFixed(3)}$.` };
+            }
+        },
+        {
+            id: 'log_equal', section: 'Section 4.3',
+            label: 'A Log on Both Sides',
+            generate: () => {
+                const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+                const b = [2, 3, 4, 6, 7, 10][int(0, 5)], p = int(1, 6), q = p + int(1, 5), m = int(2, 9);
+                // x^2 + mx = (m + p + q)x - pq has the two allowed solutions p and q.
+                return { q: `Solve $\\log_{${b}}(x^2 + ${m}x) = \\log_{${b}}(${m + p + q}x - ${p * q})$.`, inputType: 'multi',
+                    fields: [{ id: 'inp-lo', label: 'Smaller solution', answer: p, tolerance: 0 }, { id: 'inp-hi', label: 'Larger solution', answer: q, tolerance: 0 }],
+                    solution: `The bases match, so the insides are equal: $x^2 + ${m}x = ${m + p + q}x - ${p * q}$. Then $x^2 - ${p + q}x + ${p * q} = 0$, which factors as $(x - ${p})(x - ${q}) = 0$. Both make the insides positive, so $x = ${p}$ or $x = ${q}$.` };
+            }
+        },
+        {
+            id: 'exp_equal', section: 'Section 4.3',
+            label: 'The Same Base on Both Sides',
+            generate: () => {
+                const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+                let x; do { x = int(-6, 7); } while (!x);
+                const base = ['e', '2', '3', '5', '7'][int(0, 4)], m = int(2, 6), k = int(1, 3), s = int(1, 9), c = (m + k) * x + s;
+                // base^(mx + s) = base^(c - kx)
+                return { q: `Solve $${base}^{${m}x + ${s}} = ${base}^{${c} - ${k === 1 ? '' : k}x}$.`, inputType: 'number', a: x, tol: 0,
+                    solution: `The bases match, so the exponents are equal: $${m}x + ${s} = ${c} - ${k === 1 ? '' : k}x$. Then $${m + k}x = ${c - s}$ and $x = ${x}$.` };
             }
         }
     ];
@@ -3003,6 +3089,8 @@
         basic_circles: ['circle-area-circumference'], transversals: ['parallel-segment-proportions'],
         circles: ['arc-length', 'inverse-arc-length', 'sector-area', 'inverse-sector-area'], speed: ['angular-speed-degrees-per-second', 'linear-speed-feet-per-second'],
         logexp: ['logarithmic-equations', 'change-of-base'], eval_log: ['evaluate-logarithms'],
+        log_exact: ['evaluate-logarithms'], log_base: ['logarithmic-equations'], log_solve_form: ['logarithmic-equations', 'exponential-equations'],
+        log_equal: ['logarithmic-equations'], exp_equal: ['exponential-equations'],
         log_props: ['logarithm-properties'], right_triangle_area: ['pythagorean-theorem', 'triangle-area'],
         quiz8_arc_multi: ['arc-length', 'inverse-arc-length'],
         quiz8_central_multi: ['central-angle', 'inscribed-angle', 'intercepted-arc'],
@@ -3015,14 +3103,15 @@
     const GENERATOR_ASSESSMENTS = {
         interest: ['test2'], interest_table: [],
         logexp_conv: ['test2'], logexp: ['test2'],
-        dms: ['quiz7', 'quiz8', 'test2'], dms_to_dec: ['quiz7', 'test2'],
+        log_exact: ['quiz6'], log_base: ['quiz6'], log_solve_form: ['quiz6'], log_equal: ['quiz6'], exp_equal: ['quiz6'],
+        dms: ['quiz8', 'test2'], dms_to_dec: ['quiz8', 'test2'],
         basic_areas: ['quiz7', 'test2'], herons: ['quiz7', 'test2'],
         quiz7_similar_multi: ['quiz7', 'test2'], quiz7_parallel_multi: ['quiz7', 'test2'],
         right_triangle_area: ['quiz7'],
-        quiz8_arc_multi: ['test2'], quiz8_central_multi: ['test2'],
-        quiz8_inscribed_multi: [], quiz8_theorems_multi: [],
-        quiz8_sector_multi: ['test2'], rad_deg: [],
-        quiz8_speed_multi: ['test2'], circle_multi: []
+        quiz8_arc_multi: ['quiz8', 'test2'], quiz8_central_multi: ['quiz8', 'test2'],
+        quiz8_inscribed_multi: ['quiz8'], quiz8_theorems_multi: [],
+        quiz8_sector_multi: ['quiz8', 'test2'], rad_deg: ['quiz8'],
+        quiz8_speed_multi: ['quiz8', 'test2'], circle_multi: []
     };
     // The Test 2 question types come from assets/js/math130-test2-skills.js, shared
     // with the full practice test: stated n, the test's
@@ -3207,6 +3296,10 @@
                 }
             }
         }
+
+        const practice = new URLSearchParams(window.location.search).get('practice');
+        const practiceQuiz = { quiz5: 5, quiz6: 6, quiz7: 7, quiz8: 8, dms: 'dms' }[practice];
+        if (practiceQuiz) launchUnitCheckpoint(practiceQuiz);
 
         document.getElementById('btn-submit').addEventListener('click', checkAnswer);
         document.getElementById('btn-next').addEventListener('click', loadQuestion);
@@ -4089,25 +4182,43 @@
         },
         6: {
             label: 'Quiz 6 — Section 4.3',
-            section: 'Section 4.3',
-            sectionKey: 'section43',
-            count: 5
+            blueprint: [
+                { id: 'logexp_conv', points: 20 },
+                { id: 'log_exact', points: 20 },
+                { id: 'log_base', points: 10 },
+                { id: 'log_solve_form', variant: 'power-of-ten', points: 10 },
+                { id: 'log_solve_form', variant: 'ln-multiple', points: 10 },
+                { id: 'log_solve_form', variant: 'e-shifted', points: 10 },
+                { id: 'log_equal', points: 10 },
+                { id: 'exp_equal', points: 10 }
+            ]
         },
         7: {
             label: 'Quiz 7 — Triangles, Lines & Areas',
-            // Matches the other section's quiz structure and 100-point weighting.
             blueprint: [
                 { id: 'quiz7_similar_multi', points: 20 },
                 { id: 'quiz7_parallel_multi', points: 20 },
-                { id: 'basic_areas', variant: 'trapezoid', points: 10 },
-                { id: 'basic_areas', variant: 'parallelogram', points: 10 },
-                { id: 'right_triangle_area', points: 10 },
-                { id: 'herons', points: 10 },
-                { id: 'dms', points: 10 },
-                { id: 'dms_to_dec', variant: 'integer-seconds', points: 10 }
+                { id: 'basic_areas', variant: 'trapezoid', points: 15 },
+                { id: 'basic_areas', variant: 'parallelogram', points: 15 },
+                { id: 'right_triangle_area', points: 15 },
+                { id: 'herons', points: 15 }
             ]
         },
         8: {
+            label: 'Quiz 8 — Circles & Angle Conversions',
+            blueprint: [
+                { id: 'quiz8_arc_multi', points: 20 },
+                { id: 'quiz8_central_multi', points: 10 },
+                { id: 'quiz8_inscribed_multi', points: 10 },
+                { id: 'rad_deg', points: 5 },
+                { id: 'rad_deg', variant: 'decimal-radians-to-degrees', points: 5 },
+                { id: 'dms', points: 5 },
+                { id: 'dms_to_dec', points: 5 },
+                { id: 'quiz8_sector_multi', points: 20 },
+                { id: 'quiz8_speed_multi', points: 20 }
+            ]
+        },
+        dms: {
             label: 'Decimal Degrees to DMS practice',
             practiceGenerator: 'dms'
         }

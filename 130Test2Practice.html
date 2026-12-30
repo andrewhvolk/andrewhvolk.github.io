@@ -24,7 +24,7 @@ function loadLocalKatex() {
     });
 }
 </script>
-<script src="assets/js/math130-test2-skills.js?v=20261028-3"></script>
+<script src="assets/js/math130-test2-skills.js?v=20261229-align"></script>
 <style>
 .pt-page { max-width: 980px; padding-bottom: 4rem; }
 .pt-intro { margin: 1rem 0 1.25rem; }
@@ -120,7 +120,7 @@ function loadLocalKatex() {
 <header class="course-header course-header--unit">
   <div class="container">
     <h1>Practice Test 2</h1>
-    <p class="subtitle">A full practice test built like Friday's Test 2: 15 questions, 200 points, 50 minutes. Every new version has new numbers.</p>
+    <p class="subtitle">A full practice test built like Test 2: 15 questions, 200 points, 50 minutes. Every new version has new numbers.</p>
   </div>
 </header>
 
@@ -229,7 +229,7 @@ function loadLocalKatex() {
               <div class="pt-correct">Answer: ${fmt(f.answer)}</div>
             </div>`).join('');
         const lines = q.fields.map(f => `<div class="pt-line">${f.label}</div>`).join('');
-        const tall = q.points >= 20;                              // two-part questions get more print space
+        const tall = q.fields.length > 1 && q.points > 10; // two-part questions get more print space
         return `
           <article class="pt-q${tall ? ' tall' : ''}" id="q${q.n}" data-n="${q.n}">
             <div class="pt-q__head">
