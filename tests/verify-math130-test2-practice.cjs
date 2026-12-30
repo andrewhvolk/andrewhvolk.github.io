@@ -94,8 +94,9 @@ const page = fs.readFileSync(path.join(__dirname, '..', '130Test2Practice.html')
 assert.ok(page.includes('assets/js/math130-test2-skills.js'), 'practice page does not load the skills module');
 const review = fs.readFileSync(path.join(__dirname, '..', '130Test2.html'), 'utf8');
 assert.ok(review.includes('assets/js/math130-test2-skills.js'), 'review page does not load the skills module');
-// The practice test is unlisted: shared by URL only, never linked or indexed.
-assert.ok(!review.includes('130Test2Practice'), 'review page links the unlisted practice test');
+// The course page links the practice test (since December 29, 2026). It stays out of search results.
+const hub = fs.readFileSync(path.join(__dirname, '..', '_data', 'math130.yml'), 'utf8');
+assert.ok(hub.includes('url: /130Test2Practice.html'), 'course page does not link the practice test');
 assert.ok(page.includes('noindex'), 'practice page is missing noindex');
 
 console.log(`OK: ${TRIALS} practice tests, ${checked} questions checked.`);
