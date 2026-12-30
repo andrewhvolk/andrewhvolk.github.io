@@ -351,8 +351,7 @@
         return shuffleInPlace(result,r);
     }
 
-    // Parallel practice, in the paper's order. Do not use the Spring aviation
-    // quiz-number mapping to select this Fall Section 5.3 blueprint.
+    // Parallel practice, in the paper's order: six questions, 100 points.
     function buildSection53Rehearsal(r = Math.random) {
         const field = (id, label, answer, answerText = String(answer)) => ({id, label, answer, answerText, tolerance: 0});
         const plain = tex => tex.replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)')
@@ -413,7 +412,7 @@
                 solution:`$r=\\sqrt{${paren(x)}^2+${paren(y)}^2}=${hyp}$. ${trigNames.map(fn=>`$\\${fn}\\theta=${fraction(...ratios[fn])}$`).join('; ')}.`,
                 hint:'Find the positive distance from the origin. Use signed x and y in the three ratios and then take their reciprocals.',parameters:{x,y,hyp,quadrant}}
         ];
-        return questions.map((question,i)=>({...question,number:i+1,points:[20,20,10,15,15,25][i],
+        return questions.map((question,i)=>({...question,number:i+1,points:[18,18,10,15,15,24][i],
             q:`<strong>Question ${i+1} · ${[20,20,10,15,15,25][i]} points</strong><br>${question.q}`}));
     }
 
@@ -881,9 +880,15 @@
         {id:'aviation_climb_time',section:'Section 7.1',label:'Aviation: Time to Reach Altitude',generate:(r=Math.random)=>{
             const speed=int(r,11,24)*20,angle=int(r,4,16),altitude=int(r,6,16)/2;
             const minutes=60*altitude/(speed*Math.sin(angle*Math.PI/180));
-            return {q:`An airplane climbs at $${angle}^\\circ$ at an average airspeed of ${speed} mph along its flight path. How long will it take to gain ${altitude} miles of altitude? Round to the nearest minute.`,inputType:'number',a:roundTo(minutes),tol:0,
-                entryNote:'Sketch the triangle. Enter the whole number of minutes, not hours.',
-                solution:`Vertical speed is $${speed}\\sin(${angle}^\\circ)$ miles/hour. Thus $t=\\frac{${altitude}}{${speed}\\sin(${angle}^\\circ)}$ hours, or $60t\\approx${fixed(minutes,3)}$ minutes. Rounded answer: ${roundTo(minutes)} minutes.`,parameters:{speed,angle,altitude}};
+            return {q:`An airplane climbs at $${angle}^\\circ$ at an average airspeed of ${speed} mph along its flight path. How long will it take to gain ${altitude} miles of altitude? Round to the nearest tenth of a minute.`,inputType:'number',a:roundTo(minutes,1),tol:0,
+                entryNote:'Sketch the triangle. Enter minutes, not hours, to one decimal place.',
+                solution:`Vertical speed is $${speed}\\sin(${angle}^\\circ)$ miles/hour. Thus $t=\\frac{${altitude}}{${speed}\\sin(${angle}^\\circ)}$ hours, or $60t\\approx${fixed(minutes,3)}$ minutes. Rounded answer: ${fixed(minutes,1)} minutes.`,parameters:{speed,angle,altitude}};
+        }},
+        {id:'aviation_climb_altitude',section:'Section 7.1',label:'Aviation: Altitude After a Climb',generate:(r=Math.random)=>{
+            const speed=int(r,60,95)*100,angle=int(r,5,14),minutes=pick(r,[1,1.5,2,2.5,3]),distance=speed*minutes,altitude=distance*Math.sin(angle*Math.PI/180);
+            return {q:`An airplane leaves the runway at an angle of climb of $${angle}^\\circ$ with an airspeed of ${speed} feet per minute along its flight path. Find its altitude after ${minutes} ${minutes===1?'minute':'minutes'}. Round to the nearest foot.`,inputType:'number',a:roundTo(altitude),tol:0,
+                entryNote:'Enter whole feet. The airspeed is already in feet per minute, so there is nothing to convert.',
+                solution:`The plane flies $${speed}(${minutes})=${distance}$ feet along its path, which is the hypotenuse. Altitude is $${distance}\\sin(${angle}^\\circ)\\approx${fixed(altitude,2)}$ feet. Rounded answer: ${roundTo(altitude)} feet.`,parameters:{speed,angle,minutes}};
         }},
         {id:'aviation_descent_loss',section:'Section 7.1',label:'Aviation: Altitude Lost in Minutes',generate:(r=Math.random)=>{
             const speed=int(r,8,16)*20,angle=int(r,2,8),minutes=int(r,3,12),distance=speed*minutes/60,loss=distance*Math.sin(angle*Math.PI/180);
@@ -1049,6 +1054,17 @@
                 solutionSvg: additionSvg(ux,uy,k*vx,k*vy).svg
             };
         }},
+        {id: 'vector_unit', section: 'Section 8.4', label: 'Unit Vector in a Given Direction', generate: r => {
+            const [a, b, c] = pick(r, [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [6, 8, 10], [9, 12, 15], [1, 2, 0], [1, 3, 0], [2, 3, 0], [2, 5, 0], [3, 5, 0], [4, 5, 0], [2, 4, 0], [3, 6, 0], [4, 6, 0]]);
+            const swap = r() < 0.5, x = (swap ? b : a) * (r() < 0.5 ? -1 : 1), y = (swap ? a : b) * (r() < 0.5 ? -1 : 1), squared = a * a + b * b;
+            const length = c ? String(c) : `sqrt(${squared})`, tex = c ? String(c) : `\\sqrt{${squared}}`, part = n => c ? fraction(n, c) : `${n < 0 ? '-' : ''}\\frac{${Math.abs(n)}}{${tex}}`;
+            return {
+                q: `Find a unit vector in the direction of $\\vec w=\\langle ${x},${y}\\rangle$. Leave exact answers.`,
+                inputType: 'parts', exactOnly: true, entryNote: 'Use exact fractions and sqrt(...), for example -2/sqrt(13).',
+                fields: [exactField('x', 'x-component', x / Math.sqrt(squared), `${x}/${length}`), exactField('y', 'y-component', y / Math.sqrt(squared), `${y}/${length}`)],
+                solution: `The magnitude is $\\sqrt{${paren(x)}^2+${paren(y)}^2}=${tex}$. Divide both components by it: $\\left\\langle ${part(x)},${part(y)}\\right\\rangle$.`
+            };
+        }},
         {id: 'test3_vector_from_graph', section: 'Section 8.4', label: 'Read a Vector and Find Its Magnitude and Direction', generate: r => {
             const x0 = int(r, -3, 3), y0 = int(r, -3, 3);
             const x = pick(r, [-1, 1]) * int(r, 2, 5), y = pick(r, [-1, 1]) * int(r, 1, 5);
@@ -1065,7 +1081,7 @@
     const TEST3_FOCUS_IDS = [
         'test3_angle_degrees', 'test3_angle_radians', 'test3_exact_from_ratio', 'test3_exact_lengths',
         'trig_values_from_point', 'solve_trig_equation_special', 'test3_rotation_speed', 'test3_triangle_pair',
-        'angle_of_elevation', 'aviation_bearing_displacement', 'oblique_triangle_area',
+        'aviation_climb_altitude', 'aviation_bearing_displacement', 'oblique_triangle_area',
         'test3_vector_from_graph', 'test3_vector_graph', 'test3_vector_resultant', 'vector_from_mag_dir'
     ];
 
@@ -1106,6 +1122,8 @@
     "test3_vector_from_graph":"Subtract tail coordinates from head coordinates before calculating magnitude or direction.",
     "trig_values_from_point":"Find the positive distance r using the Pythagorean theorem. Use signed x and y in the ratios and their reciprocals.",
     "aviation_climb_time":"The vertical component of airspeed uses sine. Divide the required altitude by vertical speed, then convert the time to minutes.",
+    "aviation_climb_altitude":"Multiply speed by time to get the distance along the flight path. The altitude is the opposite leg, so use sine.",
+    "vector_unit":"Find the magnitude first, then divide each component by it. Keep the signs.",
     "aviation_descent_loss":"Convert the time to hours, find distance along the flight path, then take its vertical component with sine.",
     "aviation_bearing_displacement":"First multiply knots by hours. Bearings are measured from north or south: the component along that axis uses cosine; the other uses sine.",
     "aviation_return_to_origin":"Compute each leg with distance = speed × time. Use a right triangle for the direct distance, then reverse both compass directions to head back.",

@@ -85,6 +85,10 @@ function recompute(g,p) {
         assert.ok(skills.grade(p,alternate).correct);
         return;
     }
+    if (g.id === 'vector_unit') {
+        const [x,y]=q.match(/langle (-?\d+),(-?\d+)/).slice(1).map(Number),r=Math.hypot(x,y);
+        checkFields([x/r,y/r]);assert.ok(Math.abs(Math.hypot(...p.fields.map(f=>f.answer))-1)<1e-12);return;
+    }
     if (g.id === 'test3_rotation_speed') {
         const radius=num(q,/is ([\d.]+) ft/), rpm=num(q,/turns (\d+) revolutions/), omega=2*Math.PI*rpm;
         checkFields([omega,omega*radius,omega*radius*60/5280].map(tenth)); return;
@@ -129,7 +133,8 @@ function recompute(g,p) {
             const radius=Math.hypot(d.x,d.y),v={r:radius,sin:d.y/radius,cos:d.x/radius,tan:d.y/d.x,csc:radius/d.y,sec:radius/d.x,cot:d.x/d.y};
             for(const f of p.fields)close(f.answer,v[f.id],g.id+'.'+f.id);return;
         }
-        if(g.id==='aviation_climb_time')answer=roundUnit(d.altitude/(d.speed*Math.sin(deg(d.angle)))*60);
+        if(g.id==='aviation_climb_time')answer=tenth(d.altitude/(d.speed*Math.sin(deg(d.angle)))*60);
+        if(g.id==='aviation_climb_altitude'){assert.ok(q.includes(`${d.speed} feet per minute`)&&q.includes(`after ${d.minutes} minute`));answer=roundUnit(d.speed*d.minutes*Math.sin(deg(d.angle)));}
         if(g.id==='aviation_descent_loss')answer=d.speed*(d.minutes/60)*Math.sin(deg(d.angle));
         if(g.id==='aviation_bearing_displacement'){
             close(p.fields[0].answer,roundUnit(d.speed*d.hours*Math.cos(deg(d.angle))),g.id+'.vertical');
@@ -331,7 +336,7 @@ function validate(g,p){
     }
 }
 
-const ids=new Set(skills.generators.map(g=>g.id));assert.equal(ids.size,46);
+const ids=new Set(skills.generators.map(g=>g.id));assert.equal(ids.size,48);
 const focus=skills.buildTest3Focus(skills.generators);
 assert.equal(focus.length,15);
 assert.equal(new Set(focus.map(g=>g.id)).size,15);
@@ -456,24 +461,24 @@ for(const shared of [true,false]){
             if(i+1<total)vm.runInContext('loadQuestion()',ctx);
         }
         if(checkpoint===6){
-            assert.equal(vm.runInContext('examState.points',ctx),105);
+            close(vm.runInContext('examState.points',ctx),100,'Paper points');
             vm.runInContext('showExamResults()',ctx);
-            assert.match(document.getElementById('exam-score-display').innerHTML,/105%/);
-            assert.match(document.getElementById('exam-score-display').innerHTML,/100-point scale/);
-            assert.equal(vm.runInContext('state.history[0].examScore',ctx),105);
+            assert.match(document.getElementById('exam-score-display').innerHTML,/100%/);
+            assert.match(document.getElementById('exam-score-display').innerHTML,/100 of 100 points/);
+            assert.equal(vm.runInContext('state.history[0].examScore',ctx),100);
         }
     }
     console.log(`100 complete runs of all checkpoints passed (${shared?'shared file':'offline fallback'}).`);
     // Partial answers contribute once, using paper weights, without turning
-    // incomplete questions into fully-correct questions or capping at 100.
+    // incomplete questions into fully-correct questions.
     vm.runInContext('startMockQuiz(6)',ctx);
     const partial=vm.runInContext('currentQuestion',ctx);
     entries(partial).forEach((entry,i)=>document.getElementById('inp-part-'+i).value=i===2?'999':entry);
     vm.runInContext('checkAnswer()',ctx);
-    close(vm.runInContext('examState.points',ctx),40/3,'Paper partial credit');
+    close(vm.runInContext('examState.points',ctx),12,'Paper partial credit');
     assert.equal(vm.runInContext('examState.score',ctx),0);
     vm.runInContext('checkAnswer()',ctx);
-    close(vm.runInContext('examState.points',ctx),40/3,'Repeated submit must not add points');
+    close(vm.runInContext('examState.points',ctx),12,'Repeated submit must not add points');
     // Real page feedback progression: hint, opt-in reveal, no correct-history credit.
     for(const generator of skills.generators){
         ctx.generatorId=generator.id;

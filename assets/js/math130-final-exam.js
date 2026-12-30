@@ -113,11 +113,11 @@
             const ew = sign() * pick([18, 24, 28, 36, 42, 48]), ns = sign() * pick([12, 16, 20, 22, 32]);
             const distance = Math.hypot(ew, ns), angle = Math.atan2(Math.abs(ew), Math.abs(ns)) / RAD;
             const heading = (Math.atan2(-ew, -ns) / RAD + 360) % 360;
-            return problem(`You are ${Math.abs(ew)} miles ${ew < 0 ? 'west' : 'east'} and ${Math.abs(ns)} miles ${ns < 0 ? 'south' : 'north'} of an airport. Find the direct bearing and distance from your position to the airport. Round to three decimal places.`,
-                [{ id: 'bearing', label: 'Bearing to the airport', answer: heading, bearing: true, tolerance: 0.0005 }, numeric('distance', 'Distance (miles)', distance)],
+            return problem(`You are ${Math.abs(ew)} miles ${ew < 0 ? 'west' : 'east'} and ${Math.abs(ns)} miles ${ns < 0 ? 'south' : 'north'} of an airport. Find the direct bearing and distance from your position to the airport. Round to one decimal place.`,
+                [{ id: 'bearing', label: 'Bearing to the airport', answer: heading, bearing: true, tolerance: 0.05 }, numeric('distance', 'Distance (miles)', distance, 1)],
                 `From your position the airport is ${Math.abs(ew)} mi ${ew < 0 ? 'east' : 'west'} and ${Math.abs(ns)} mi ${ns < 0 ? 'north' : 'south'}. ` +
-                `The angle from the ${ns < 0 ? 'north' : 'south'} axis is arctan(${Math.abs(ew)}/${Math.abs(ns)}) = ${round(angle)}°, so the bearing is ${ns < 0 ? 'N' : 'S'} ${round(angle)}° ${ew < 0 ? 'E' : 'W'} ` +
-                `(heading ${round(heading)}°). Distance = √(${Math.abs(ew)}² + ${Math.abs(ns)}²) = ${round(distance)} miles.`,
+                `The angle from the ${ns < 0 ? 'north' : 'south'} axis is arctan(${Math.abs(ew)}/${Math.abs(ns)}) = ${round(angle, 1)}°, so the bearing is ${ns < 0 ? 'N' : 'S'} ${round(angle, 1)}° ${ew < 0 ? 'E' : 'W'} ` +
+                `(heading ${round(heading, 1)}°). Distance = √(${Math.abs(ew)}² + ${Math.abs(ns)}²) = ${round(distance, 1)} miles.`,
                 { diagram: D.bearing(ew, ns), parameters: { ew, ns } });
         });
         add('vectors', 'Vector Sum, Magnitude and Direction', 'trig', 'Add components. Use the Pythagorean theorem for magnitude. Find the reference angle, then place θ in the resultant’s quadrant, between 0° and 360°.', () => {

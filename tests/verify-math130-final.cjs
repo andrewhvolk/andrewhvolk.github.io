@@ -14,7 +14,7 @@ assert.ok(missions.every(m => !('points' in m) && !('examNumber' in m)), 'Skills
 
 // Response count and rounding for each skill. Null denotes notation or an exact entry.
 const fieldPrecision = {
-    'exact-trig': [null, null, null, null, null, null], 'right-triangles': [1, 1, 1, 1], descent: [1], bearing: [null, 3], vectors: [0, 0, 1, 1],
+    'exact-trig': [null, null, null, null, null, null], 'right-triangles': [1, 1, 1, 1], descent: [1], bearing: [null, 1], vectors: [0, 0, 1, 1],
     'arc-length': [3], 'angular-speed': [3], 'rad-to-deg': [3], dms: [4], 'deg-to-rad': [3], 'sector-area': [3], areas: [1, 1], 'parallel-lines': [0, 0],
     intervals: [null, null], exponents: [null], quadratic: [3, 3], 'rational-equation': [3], coordinates: [3, 3, 3, null],
     'compound-interest': [3], 'log-to-exp': [null, 2], 'exp-to-log': [null, 2]
@@ -60,11 +60,11 @@ for (let sample = 0; sample < 160; sample++) for (const mission of missions) {
             near(f[3].answer, Math.atan(p.a / p.b) * 180 / Math.PI, .051); break;
         case 'descent': near(f[0].answer, Math.atan(p.loss / 6076) * 180 / Math.PI, .051); break;
         case 'bearing': {
-            near(f[1].answer, Math.hypot(p.ew, p.ns));
+            const miles = Math.hypot(p.ew, p.ns); near(f[1].answer, miles, .051);
             const heading = f[0].answer * Math.PI / 180;
-            near(Math.sin(heading) * f[1].answer, -p.ew, .001); near(Math.cos(heading) * f[1].answer, -p.ns, .001);
+            near(Math.sin(heading) * miles, -p.ew, .001); near(Math.cos(heading) * miles, -p.ns, .001);
             const [direction] = q.solution.match(/[NS] [\d.]+° [EW]/);
-            near(skills.bearingHeading(direction), f[0].answer, .001);
+            near(skills.bearingHeading(direction), f[0].answer, .051);
             seen('bearing quadrants').add(quadrant(-p.ew, -p.ns)); break;
         }
         case 'vectors': {

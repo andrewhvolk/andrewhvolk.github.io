@@ -142,11 +142,26 @@ function verifyBlueprint(quizNum, expectedCount, expectedPoints) {
     return config.blueprint.map(entry => typeof entry === 'string' ? entry : entry.id);
 }
 
-assert.deepEqual(verifyBlueprint(7, 8, 100), [
-    'quiz7_similar_multi', 'quiz7_parallel_multi', 'basic_areas', 'basic_areas',
-    'right_triangle_area', 'herons', 'dms', 'dms_to_dec'
+assert.deepEqual(verifyBlueprint(6, 8, 100), [
+    'logexp_conv', 'log_exact', 'log_base', 'log_solve_form', 'log_solve_form', 'log_solve_form', 'log_equal', 'exp_equal'
 ]);
-assert.equal(quizConfig[8].practiceGenerator, 'dms', 'Quiz 8 practice must focus only on decimal degrees to DMS.');
+// Degrees-minutes-seconds moved from Quiz 7 to Quiz 8 in Spring 2027.
+assert.deepEqual(verifyBlueprint(7, 6, 100), [
+    'quiz7_similar_multi', 'quiz7_parallel_multi', 'basic_areas', 'basic_areas', 'right_triangle_area', 'herons'
+]);
+assert.deepEqual(verifyBlueprint(8, 9, 100), [
+    'quiz8_arc_multi', 'quiz8_central_multi', 'quiz8_inscribed_multi', 'rad_deg', 'rad_deg', 'dms', 'dms_to_dec',
+    'quiz8_sector_multi', 'quiz8_speed_multi'
+]);
+assert.equal(quizConfig[8].blueprint[4].variant, 'decimal-radians-to-degrees', 'Quiz 8 converts both ways.');
+assert.equal(quizConfig.dms.practiceGenerator, 'dms', 'The DMS drill must focus only on decimal degrees to DMS.');
+for (const target of ["launchUnitCheckpoint(8)", "launchUnitCheckpoint('dms')", "startMockQuiz(8)", "startMockQuiz('dms')"]) assert.ok(html.includes(target), `No button runs ${target}.`);
+assert.ok(html.includes('interest (20), logarithms (44), angles and polygons (68), DMS (20) and circles (48)'), 'The readiness check must state the current points.');
+{
+    const area = {};
+    for (const item of window.Math130Test2Skills.TEST2) area[item.area] = (area[item.area] || 0) + item.points;
+    assert.deepEqual(area, { 'Section 4.2': 20, 'Section 4.3': 44, 'Angles and polygons': 68, 'Degrees, minutes, seconds': 20, 'Circles': 48 });
+}
 // The default practice view is the 15 Test 2 question types, in test order, by page.
 const testTypes = metadata.generators.filter(gen => gen.testQuestion).sort((a, b) => a.testQuestion - b.testQuestion);
 assert.deepEqual(testTypes.map(gen => gen.id), window.Math130Test2Skills.TEST2.map(item => `test2_${item.skill}`), 'Every Test 2 question type needs a generator.');
@@ -159,7 +174,6 @@ for (const id of ['interest_table', 'right_triangle_area', 'quiz8_inscribed_mult
 }
 assert.equal(checklist.find(item => item.id === 'geo_18b').practiceId, 'quiz8_central_multi');
 assert.equal(checklist.find(item => item.id === 'geo_18c').practiceId, 'quiz8_inscribed_multi');
-assert.equal(quizConfig[7].blueprint.find(entry => entry.id === 'dms_to_dec').variant, 'integer-seconds', 'Quiz 7 must retain its integer-second format.');
 
 function near(actual, expected, label) {
     assert.ok(Math.abs(actual - expected) < 1e-8, `${label}: expected ${expected}, received ${actual}.`);
@@ -234,6 +248,35 @@ for (let sample = 0; sample < 40; sample++) {
     const speedGiven = speed.q.match(/diameter (\d+) ft rotates at (\d+) rpm/);
     near(speed.fields[0].answer, Number(speedGiven[2]) * 6, 'Quiz 8 angular speed');
     near(speed.fields[1].answer, Math.PI * Number(speedGiven[1]) * Number(speedGiven[2]) / 60, 'Quiz 8 linear speed');
+}
+
+// Section 4.3 generators, solved again from the printed question.
+for (let sample = 0; sample < 1500; sample++) {
+    let m, q = generate('log_exact');
+    if ((m = q.q.match(/log_\{(\d+)\} \\frac\{1\}\{(\d+)\}/))) near(q.a, -Math.round(Math.log(m[2]) / Math.log(m[1])), 'log of a reciprocal');
+    else if ((m = q.q.match(/log_\{(\d+)\} (\d+)/))) near(Number(m[1]) ** q.a, Number(m[2]), 'exact log');
+    else if ((m = q.q.match(/\\frac\{1\}\{e\^\{(\d+)\}\}/))) near(q.a, -Number(m[1]), 'ln of a reciprocal');
+    else near(q.a, Number(q.q.match(/e\^\{(\d+)\}/)[1]), 'ln of a power of e');
+
+    q = generate('log_base'); m = q.q.match(/log_x (\d+) = (\d+)/);
+    near(q.a ** Number(m[2]), Number(m[1]), 'missing base');
+
+    q = generate('log_solve_form', 'ln-multiple'); m = q.q.match(/ln (\d+)x = (\d+)/);
+    assert.ok(Math.abs(Math.log(Number(m[1]) * q.a) - Number(m[2])) < 1e-9);
+    q = generate('log_solve_form', 'e-shifted'); m = q.q.match(/x ([+-]) (\d+)\} = (\d+)/);
+    assert.ok(Math.abs(Math.exp(q.a + (m[1] === '+' ? 1 : -1) * Number(m[2])) - Number(m[3])) < 1e-8);
+    q = generate('log_solve_form', 'power-of-ten'); m = q.q.match(/10\^x = (\d+)/);
+    assert.ok(Math.abs(10 ** q.a - Number(m[1])) < 1e-6 && !Number.isInteger(q.a));
+
+    q = generate('log_equal'); m = q.q.match(/x\^2 \+ (\d+)x\) = \\log_\{(\d+)\}\((\d+)x - (\d+)\)/); const n = m.slice(1).map(Number);
+    assert.ok(q.fields[0].answer < q.fields[1].answer);
+    for (const { answer: x } of q.fields) { near(x * x + n[0] * x, n[2] * x - n[3], 'log on both sides'); assert.ok(n[2] * x - n[3] > 0, 'Both solutions must be allowed'); }
+
+    q = generate('exp_equal'); m = q.q.match(/\^\{(\d+)x \+ (\d+)\} = \w\^\{(-?\d+) - (\d*)x\}/);
+    near(Number(m[1]) * q.a + Number(m[2]), Number(m[3]) - Number(m[4] || 1) * q.a, 'exponential on both sides');
+
+    q = generate('log_props');
+    assert.ok(q.q.includes('\\log_') && !/[^\\]log_|\f/.test(q.q + q.solution), 'Logarithm-law problems must keep their backslashes');
 }
 
 const originalRandom = Math.random;
@@ -392,4 +435,4 @@ for (let sample = 0; sample < 100; sample++) {
     assert.ok(Math.abs(earned - 200) < 1e-9, 'A fully correct Test 2 checkpoint must earn 200/200.');
 }
 
-process.stdout.write(`Math 130 Test 2 checks passed: ${generatorDefinitions.length} generators × 100 samples; Test 2 question types by page; 100 fully graded 200-point Test 2 checkpoints; Quiz 7 blueprint; DMS carries, major sectors, diagram arcs, weighted partial credit, and practice hints.\n`);
+process.stdout.write(`Math 130 Test 2 checks passed: ${generatorDefinitions.length} generators × 100 samples; Test 2 question types by page; 100 fully graded 200-point Test 2 checkpoints; Quiz 6, 7 and 8 blueprints; Section 4.3 equations solved again; DMS carries, major sectors, diagram arcs, weighted partial credit, and practice hints.\n`);
